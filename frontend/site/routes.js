@@ -9,9 +9,18 @@ export const NAV_GROUPS = [
       { href: "/", key: "home", icon: "home" },
       { href: "/courses", key: "courses", icon: "school" },
       { href: "/tds", key: "tds", icon: "exam" },
+      { href: "/lab", key: "lab", icon: "science" },
+    ],
+  },
+  {
+    key: "tools",
+    icon: "apps",
+    items: [
       { href: "/soki-ai", key: "sokiAi", icon: "sparkle" },
       { href: "/whiteboard", key: "whiteboard", icon: "whiteboard" },
-      { href: "/lab", key: "lab", icon: "science" },
+      { href: "/planner", key: "planner", icon: "checklist" },
+      { href: "/nearby", key: "nearby", icon: "devices", appOnly: true },
+      { href: "/offline", key: "offline", icon: "cloudDone", appOnly: true },
     ],
   },
   {
@@ -21,16 +30,6 @@ export const NAV_GROUPS = [
       { href: "/messages", key: "messages", icon: "chat" },
       { href: "/arena", key: "arena", icon: "swords" },
       { href: "/challenges", key: "challenges", icon: "trophy" },
-    ],
-  },
-  {
-    key: "explore",
-    icon: "explore",
-    items: [
-      { href: "/download", key: "download", icon: "download" },
-      { href: "/planner", key: "planner", icon: "checklist" },
-      { href: "/nearby", key: "nearby", icon: "devices", appOnly: true },
-      { href: "/offline", key: "offline", icon: "cloudDone", appOnly: true },
     ],
   },
 ];
@@ -43,6 +42,7 @@ export const NAV = NAV_GROUPS.flatMap((g) => g.items);
 export const ACCOUNT_NAV = [
   { href: "/profile", key: "profile", icon: "person" },
   { href: "/settings", key: "settings", icon: "settings" },
+  { href: "/download", key: "download", icon: "download" },
 ];
 
 export const ADMIN_NAV = { href: "/admin", key: "admin", icon: "shield" };

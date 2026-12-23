@@ -15,5 +15,5 @@ Uses: admin, auth, challenges, components, core, courses, credits, home, i18n, l
 - `app/not-found.jsx` (8) metadata:3 NotFound:5
 - `app/robots.js` (10) robots:3
 - `app/sitemap.js` (11) sitemap:3
-- `frontend/site/routes.js` (65) NAV_GROUPS:4 FULL_PAGE:37 groupsFor:39 NAV:41 ACCOUNT_NAV:43 ADMIN_NAV:48 ME_GROUP:50 ME_EXTRA:52 +4
+- `frontend/site/routes.js` (65) NAV_GROUPS:4 FULL_PAGE:36 groupsFor:38 NAV:40 ACCOUNT_NAV:42 ADMIN_NAV:48 ME_GROUP:50 ME_EXTRA:52 +4
 - `frontend/site/SiteContext.jsx` (21) SiteProvider:9 useSite:13 useNavGroups:15

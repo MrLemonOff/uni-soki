@@ -119,7 +119,7 @@ def programmation(d):
     d.line((545, 622, 480, 762), fill=(255, 206, 84, 255), width=32)
 
 
-def build(draw):
+def full(draw):
     obj, d = layer()
     draw(d)
     hands, h = layer()
@@ -128,9 +128,38 @@ def build(draw):
     obj.alpha_composite(hands)
     out = head()
     out.alpha_composite(sticker(obj, 15))
-    return out.resize((256, 256), Image.LANCZOS)
+    return out
+
+
+def icon(draw):
+    return full(draw).resize((256, 256), Image.LANCZOS)
+
+
+LAB_COLOURS = {"mecanique": (46, 150, 108), "electrostatique": (185, 127, 14), "programmation": (90, 95, 199)}
+
+
+def band(draw, colour):
+    w, h, k = 540, 372, 3
+    tint = tuple(round(c * 0.67 + 255 * 0.33) for c in colour) + (255,)
+    dome = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(dome)
+    box = (34 * k, 88 * k, 506 * k, 560 * k)
+    d.pieslice(box, 180, 360, fill=tint)
+    d.arc(box, 180, 360, fill=INK, width=9 * k)
+    dome = dome.resize((w, h), Image.LANCZOS)
+
+    cat = full(draw).resize((366, 366), Image.LANCZOS)
+    placed = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    placed.alpha_composite(cat, (87, 6))
+    shade = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    shade.paste((0, 0, 0, 70), (0, 6), placed.getchannel("A"))
+    dome.alpha_composite(shade.filter(ImageFilter.GaussianBlur(5)))
+    dome.alpha_composite(placed)
+    return dome
 
 
 if __name__ == "__main__":
     for draw in (analyse, algebre, electrostatique, mecanique, architecture, programmation):
-        build(draw).save(os.path.join(ROOT, draw.__name__ + ".png"))
+        icon(draw).save(os.path.join(ROOT, draw.__name__ + ".png"))
+    for draw in (mecanique, electrostatique, programmation):
+        band(draw, LAB_COLOURS[draw.__name__]).save(os.path.join(ROOT, "band", draw.__name__ + ".png"))

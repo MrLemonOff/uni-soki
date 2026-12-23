@@ -3649,7 +3649,7 @@ const en = {
     hint_profile: "You and your progress",
     hint_settings: "Look, language, privacy",
     hint_screenTime: "How long you studied",
-    hint_admin: "Manage the site", tds: "TDs", lab: "Lab", hint_tds: "Tutorial sheets", hint_lab: "Try experiments",
+    hint_admin: "Manage the site", tds: "TDs", lab: "Lab", hint_tds: "Tutorial sheets", hint_lab: "Try experiments", group_tools: "Tools",
   },
   pages: {
     comingTitle: "Coming soon",

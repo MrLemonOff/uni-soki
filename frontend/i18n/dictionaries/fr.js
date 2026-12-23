@@ -3649,7 +3649,7 @@ const fr = {
     hint_profile: "Toi et tes progrès",
     hint_settings: "Thème, langue, vie privée",
     hint_screenTime: "Ton temps de révision",
-    hint_admin: "Gérer le site", tds: "TD", lab: "Labo", hint_tds: "Feuilles de travaux dirigés", hint_lab: "Fais des expériences",
+    hint_admin: "Gérer le site", tds: "TD", lab: "Labo", hint_tds: "Feuilles de travaux dirigés", hint_lab: "Fais des expériences", group_tools: "Outils",
   },
   pages: {
     comingTitle: "Bientôt disponible",

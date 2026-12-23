@@ -3648,7 +3648,7 @@ const ar = {
     hint_profile: "أنت وتقدمك",
     hint_settings: "المظهر واللغة والخصوصية",
     hint_screenTime: "كم درست",
-    hint_admin: "تدبير الموقع", tds: "الأعمال الموجهة", lab: "المختبر", hint_tds: "تمارين الأعمال الموجهة", hint_lab: "جرّب التجارب",
+    hint_admin: "تدبير الموقع", tds: "الأعمال الموجهة", lab: "المختبر", hint_tds: "تمارين الأعمال الموجهة", hint_lab: "جرّب التجارب", group_tools: "الأدوات",
   },
   pages: {
     comingTitle: "قريباً",
