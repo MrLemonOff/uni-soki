@@ -33,7 +33,7 @@ Up to five (`ADMIN_1` to `ADMIN_5`). The account is created, or its password upd
 
 Analysis, algebra, electrostatics, point mechanics, computer architecture, algorithms and programming. They are empty for now, like the TDs page.
 
-The Lab has three rooms (point mechanics, electrostatics, programming). Add experiments in `frontend/features/lab/experiments.js`; a lesson that has one gets a Lab tab.
+The Lab has a graphing calculator and three rooms (point mechanics, electrostatics, programming). Add experiments in `frontend/features/lab/experiments.js`; a lesson that has one gets a Lab tab.
 
 ## Notifications
 

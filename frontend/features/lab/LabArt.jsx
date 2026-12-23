@@ -1,4 +1,21 @@
 const ART = {
+  fonctions: (
+    <>
+      <rect x="20" y="14" width="200" height="122" rx="8" fill="#ffffff" />
+      <g stroke="#dcdcdc" strokeWidth="1">
+        {[50, 80, 110, 140, 170, 200].map((x) => (
+          <line key={x} x1={x} y1="14" x2={x} y2="136" />
+        ))}
+        {[40, 62, 84, 106, 128].map((y) => (
+          <line key={y} x1="20" y1={y} x2="220" y2={y} />
+        ))}
+      </g>
+      <line x1="20" y1="84" x2="220" y2="84" stroke="#555" strokeWidth="1.4" />
+      <line x1="120" y1="14" x2="120" y2="136" stroke="#555" strokeWidth="1.4" />
+      <path d="M26 128 Q70 -20 120 84 T214 20" fill="none" stroke="#2d70b3" strokeWidth="3" />
+      <path d="M26 50 C70 150 90 20 120 84 S180 150 214 100" fill="none" stroke="#c74440" strokeWidth="3" />
+    </>
+  ),
   mecanique: (
     <>
       <rect x="20" y="14" width="200" height="122" rx="8" fill="#1d2433" />

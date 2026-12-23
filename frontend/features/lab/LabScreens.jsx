@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useI18n } from "../../i18n/I18nProvider";
@@ -42,6 +43,25 @@ export function LabHome() {
         ))}
       </div>
     </motion.div>
+  );
+}
+
+const Graph = dynamic(() => import("./graph/Graph"), { ssr: false, loading: () => <div className={styles.stage} /> });
+
+export function FunctionsRoom() {
+  const { t } = useI18n();
+  return (
+    <div className={styles.workspace}>
+      <header className={styles.bar}>
+        <Link href="/lab" className={styles.round} aria-label={t("lab.title")}>
+          <Icon name="arrowBack" size={22} flipRtl />
+        </Link>
+        <h1 className="title-medium">{t("lab.labs.fonctions.name")}</h1>
+      </header>
+      <div className={styles.stage}>
+        <Graph />
+      </div>
+    </div>
   );
 }
 

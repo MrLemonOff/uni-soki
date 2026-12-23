@@ -33,7 +33,7 @@ export const NAV_GROUPS = [
     ],
   },
 ];
-export const FULL_PAGE = ["/whiteboard/", "/soki-ai", "/messages"];
+export const FULL_PAGE = ["/whiteboard/", "/soki-ai", "/messages", "/lab/fonctions"];
 
 export const groupsFor = (app) => (app ? NAV_GROUPS : NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.appOnly) })));
 

@@ -1,4 +1,5 @@
 export const LABS = [
+  { id: "fonctions", color: "#2d70b3", tool: true },
   { id: "mecanique", color: "#e8710a" },
   { id: "electrostatique", color: "#8a5cf5" },
   { id: "programmation", color: "#1f9a78" },
