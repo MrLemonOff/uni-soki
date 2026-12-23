@@ -11,6 +11,8 @@ Update this file at the end of a task. Keep it under 30 lines.
 - Messages need friendship. AI falls back to the user's other keys when a model is busy.
 - Notifications: web push (`backend/notifications/webpush.js`), switch in Settings, Android job `NotifyJob.java`.
 - Apps have the server address built in (default https://soki.awtadlabs.com, `SOKI_SITE_URL` to change).
+- Menu (2026-12-23): study = home, lessons, TDs, Soki AI, whiteboard, lab; social = messages, arena, challenges; explore = download, planner; me.
+- Git: private repo MrLemonOff/uni-soki, branch main. `data/`, `.env*` and built apps are ignored.
 
 ## Open
 - Not deployed. soki.awtadlabs.com still serves sokidoki: the address of this version is not decided.
