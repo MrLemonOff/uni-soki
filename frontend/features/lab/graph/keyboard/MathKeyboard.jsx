@@ -157,7 +157,7 @@ export function Keyboard({ target, collapsed, setCollapsed, onClose, t, tabs = M
           <Icon name={collapsed ? "expandLess" : "expand"} size={22} />
         </button>
         )}
-        {!inline && (
+        {onClose && (
         <button type="button" className={styles.icon} onClick={onClose} aria-label={t("exams.kb.close")} title={t("exams.kb.close")}>
           <Icon name="keyboardHide" size={22} />
         </button>

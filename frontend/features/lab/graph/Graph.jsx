@@ -117,7 +117,6 @@ export default function Graph() {
   useEffect(() => {
     setRows(loadRows());
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (window.innerWidth <= 760) setPanelOpen(false);
     try {
       const saved = localStorage.getItem(KB_KEY);
       setKbOpen(saved === null ? !coarse : saved === "1");
@@ -195,6 +194,7 @@ export default function Graph() {
         showCopyright: false,
         showNavigation: false,
         keepAspectRatio: true,
+        resize: { enabled: false },
         pan: { enabled: true, needTwoFingers: false },
         zoom: { wheel: true, factorX: 1.15, factorY: 1.15, needShift: false },
         defaultAxes: {
@@ -210,8 +210,18 @@ export default function Graph() {
       });
       observer = new ResizeObserver(() => {
         if (!boardRef.current || !hostRef.current) return;
-        boardRef.current.resizeContainer(hostRef.current.clientWidth, hostRef.current.clientHeight, false, true);
-        boardRef.current.update();
+        const b = boardRef.current;
+        const width = hostRef.current.clientWidth;
+        const height = hostRef.current.clientHeight;
+        if (!width || !height) return;
+        const [x1, y1, x2, y2] = b.getBoundingBox();
+        const cx = (x1 + x2) / 2;
+        const cy = (y1 + y2) / 2;
+        const hw = width / b.unitX / 2;
+        const hh = height / b.unitY / 2;
+        b.resizeContainer(width, height, true, true);
+        b.setBoundingBox([cx - hw, cy + hh, cx + hw, cy - hh], false);
+        b.update();
       });
       observer.observe(el);
       setBoardTick((n) => n + 1);
@@ -384,15 +394,18 @@ export default function Graph() {
     const mf = insert && at >= 0 && parsed[at].kind !== "var" && parsed[at].kind !== "def" && fields.current[kbId];
     if (mf) mf.insert(name, { focus: true, format: "latex" });
     setMenu(false);
+    setPanelOpen(true);
   };
 
   const addTemplate = (kind) => {
     setMenu(false);
+    setPanelOpen(true);
     addAfter(null, TEMPLATES[kind]);
   };
 
   const loadExample = (key) => {
     setMenu(false);
+    setPanelOpen(true);
     setRows(makeRows(EXAMPLES[key]));
   };
 
@@ -402,6 +415,11 @@ export default function Graph() {
   };
 
   const toggleKb = () => {
+    if (!panelOpen) {
+      setPanelOpen(true);
+      setKbOpen(true);
+      return;
+    }
     setKbOpen((v) => {
       try {
         localStorage.setItem(KB_KEY, v ? "0" : "1");
@@ -436,6 +454,7 @@ export default function Graph() {
     setRanges(item.ranges || {});
     setRows(item.rows.map((r) => ({ id: rowId++, text: r.text, latex: r.latex ?? null, hidden: r.hidden, ci: r.ci, points: r.points })));
     setSavedOpen(false);
+    setPanelOpen(true);
   };
 
   const deleteGraph = (id) => writeSaved(saved.filter((g) => g.id !== id));
@@ -477,6 +496,20 @@ export default function Graph() {
   const onFocus = (id, mf) => {
     setKbId(id);
     if (window.matchMedia("(pointer: coarse)").matches) setKbOpen(true);
+    setTimeout(() => {
+      const item = mf.closest("li");
+      const list = item?.parentElement;
+      if (!list) return;
+      const a = item.getBoundingClientRect();
+      const b = list.getBoundingClientRect();
+      if (a.top < b.top) list.scrollTop -= b.top - a.top;
+      else if (a.bottom > b.bottom) list.scrollTop += Math.min(a.bottom - b.bottom, a.top - b.top);
+    }, 80);
+  };
+
+  const closeKb = () => {
+    fields.current[kbId]?.blur();
+    toggleKb();
   };
 
   const blank = rows.length === 1 && rows[0].text.trim() === "";
@@ -491,7 +524,7 @@ export default function Graph() {
   return (
     <div className={styles.desmos} dir="ltr">
       <link rel="stylesheet" href="/studio/jsxgraph.css" precedence="default" />
-      <aside className={styles.panel} data-open={panelOpen || undefined}>
+      <aside className={styles.panel} data-open={panelOpen || undefined} data-kb={(kbOpen && !!target) || undefined}>
         <div className={styles.panelBar}>
           <div className={styles.addWrap} ref={menuRef}>
             <button type="button" className={styles.add} onClick={() => setMenu((v) => !v)} aria-expanded={menu} title={t("studio.graph.add")}>
@@ -562,6 +595,9 @@ export default function Graph() {
           <button type="button" className={styles.barBtn} onClick={clearAll} title={t("studio.graph.clear")}>
             <Icon name="delete" size={20} />
           </button>
+          <button type="button" className={`${styles.barBtn} ${styles.fold}`} onClick={() => setPanelOpen((v) => !v)} title={t("studio.graph.togglePanel")} aria-label={t("studio.graph.togglePanel")} aria-expanded={panelOpen}>
+            <Icon name={panelOpen ? "expand" : "expandLess"} size={24} />
+          </button>
         </div>
         <ol className={styles.rows}>
           {mlReady && rows.map((row, i) => {
@@ -616,7 +652,7 @@ export default function Graph() {
             target={target}
             collapsed={false}
             setCollapsed={() => {}}
-            onClose={toggleKb}
+            onClose={closeKb}
             t={t}
             tabs={GRAPH_TABS}
             inline

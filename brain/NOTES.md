@@ -138,3 +138,4 @@
 - Awtad panel uploads are queued and can take minutes each: do not reload the page until they appear in the tree.
 - After removing a module, a missing named import only shows as a 500 at runtime: open every page once.
 - Desktop `cargo check` needs `C:\Users\hp\winlibs\mingw64\bin` on PATH (dlltool).
+- JSXGraph resizeContainer writes a fixed px size on the board; keep resize disabled and dontset true in features/lab/graph/Graph.jsx
