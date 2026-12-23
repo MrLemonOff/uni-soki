@@ -7,6 +7,7 @@ import { riseItem, stagger } from "../../motion/springs";
 import Icon from "../../components/Icon";
 import SokiMascot from "../../mascot/SokiMascot";
 import { LABS, experimentsOfLab } from "./experiments";
+import LabArt from "./LabArt";
 import styles from "./Lab.module.css";
 
 export function LabHome() {
@@ -22,24 +23,23 @@ export function LabHome() {
         </p>
       </motion.header>
       <div className={styles.grid}>
-        {LABS.map((lab) => {
-          const count = experimentsOfLab(lab.id).length;
-          return (
-            <motion.div key={lab.id} variants={riseItem}>
-              <Link href={`/lab/${lab.id}`} className={styles.card} style={{ "--c": lab.color }}>
-                <span className={styles.band}>
-                  <span className={styles.floor} aria-hidden="true" />
-                  <img className={styles.art} src={`/subjects/band/${lab.art}.png?v=1`} alt="" width={180} height={124} />
-                  <span className={styles.chip}>{count ? t("lab.count", { n: count }) : t("lab.soon")}</span>
+        {LABS.map((lab) => (
+          <motion.div key={lab.id} variants={riseItem}>
+            <Link href={`/lab/${lab.id}`} className={styles.card} style={{ "--c": lab.color }}>
+              <span className={styles.art}>
+                <LabArt id={lab.id} className={styles.artSvg} />
+              </span>
+              <span className={styles.text}>
+                <span className={styles.name}>{t(`lab.labs.${lab.id}.name`)}</span>
+                <span className={styles.desc}>{t(`lab.labs.${lab.id}.body`)}</span>
+                <span className={styles.open}>
+                  <Icon name="play" size={18} />
+                  {t("lab.open")}
                 </span>
-                <span className={styles.text}>
-                  <span className="title-medium">{t(`lab.labs.${lab.id}.name`)}</span>
-                  <span className="body-small muted">{t(`lab.labs.${lab.id}.body`)}</span>
-                </span>
-              </Link>
-            </motion.div>
-          );
-        })}
+              </span>
+            </Link>
+          </motion.div>
+        ))}
       </div>
     </motion.div>
   );

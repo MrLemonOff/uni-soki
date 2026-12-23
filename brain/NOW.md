@@ -12,7 +12,7 @@ Update this file at the end of a task. Keep it under 30 lines.
 - Notifications: web push (`backend/notifications/webpush.js`), switch in Settings, Android job `NotifyJob.java`.
 - Apps have the server address built in (default https://soki.awtadlabs.com, `SOKI_SITE_URL` to change).
 - Menu: study = home, lessons, TDs, lab; tools = Soki AI, whiteboard, planner; social = messages, arena, challenges; me = profile, screen time, settings, download.
-- Lab covers: `public/subjects/band/`, drawn by `tools/make-subject-icons.py`.
+- Lab cards copy the old Studio card style; their pictures are SVG scenes in `frontend/features/lab/LabArt.jsx`.
 - Git: private repo MrLemonOff/uni-soki, branch main. `data/`, `.env*` and built apps are ignored.
 
 ## Open

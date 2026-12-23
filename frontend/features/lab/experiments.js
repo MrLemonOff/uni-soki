@@ -1,7 +1,7 @@
 export const LABS = [
-  { id: "mecanique", art: "mecanique", color: "#2e966c" },
-  { id: "electrostatique", art: "electrostatique", color: "#b97f0e" },
-  { id: "programmation", art: "programmation", color: "#5a5fc7" },
+  { id: "mecanique", color: "#e8710a" },
+  { id: "electrostatique", color: "#8a5cf5" },
+  { id: "programmation", color: "#1f9a78" },
 ];
 
 export const EXPERIMENTS = [];

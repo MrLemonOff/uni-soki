@@ -19,7 +19,7 @@ Find things: `node tools/brain/ask.mjs <word>`. Open ONE area file below only if
 | [friends](map/friends.md) | 2 | route.js, route.js |
 | [home](map/home.md) | 1 | HomeScreen.jsx |
 | [i18n](map/i18n.md) | 2 | I18nProvider.jsx, languages.js |
-| [lab](map/lab.md) | 5 | experiments.js, LabScreens.jsx, TdsScreen.jsx |
+| [lab](map/lab.md) | 6 | experiments.js, LabScreens.jsx, LabArt.jsx |
 | [learn](map/learn.md) | 1 | progressStore.js |
 | [legal](map/legal.md) | 4 | owner.js, docs.js, meta.js |
 | [messages](map/messages.md) | 41 | messages.js, msgUtils.js, privacy.js |
