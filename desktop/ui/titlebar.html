@@ -1,0 +1,59 @@
+<!doctype html>
+<html dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+:root { --bar: #1d2022; --text: #e1e2e5; --muted: #bec8d0; --line: #40484d; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { display: flex; align-items: center; background: var(--bar); color: var(--text); border-bottom: 1px solid var(--line); font: 600 13px "Segoe UI", Tahoma, system-ui, sans-serif; user-select: none; cursor: default; }
+button { display: grid; place-items: center; flex: none; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: background .15s, color .15s; }
+button:hover { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tool { width: 30px; height: 30px; margin-left: 2px; border-radius: 999px; }
+.home { margin-left: 8px; }
+.home img { width: 22px; height: 22px; }
+.name { margin: 0 10px 0 6px; font-size: 14px; }
+.drag { flex: 1; align-self: stretch; }
+.win { width: 46px; align-self: stretch; }
+.win svg { width: 11px; height: 11px; stroke-width: 1.1; }
+#close:hover { background: #c42b1c; color: #fff; }
+</style>
+</head>
+<body data-tauri-drag-region>
+<button class="tool home" data-nav="home" data-word="home"><img src="icon.png" alt=""></button>
+<span class="name" data-tauri-drag-region>Soki</span>
+<button class="tool" data-nav="back" data-word="back"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+<button class="tool" data-nav="reload" data-word="reload"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5V5h-2.5"/></svg></button>
+<div class="drag" data-tauri-drag-region></div>
+<button class="win" id="minimize" data-word="minimize"><svg viewBox="0 0 11 11"><path d="M1 5.5h9"/></svg></button>
+<button class="win" id="toggle_maximize" data-word="maximize"><svg viewBox="0 0 11 11"><path id="max-shape" d="M1.5 1.5h8v8h-8z"/></svg></button>
+<button class="win" id="close" data-word="close"><svg viewBox="0 0 11 11"><path d="m1.5 1.5 8 8m0-8-8 8"/></svg></button>
+<script>
+const { invoke } = window.__TAURI_INTERNALS__;
+const WORDS = {
+  ar: { home: "الصفحة الرئيسية", back: "رجوع", reload: "إعادة التحميل", minimize: "تصغير", maximize: "تكبير", close: "إغلاق" },
+  fr: { home: "Accueil", back: "Retour", reload: "Actualiser", minimize: "Réduire", maximize: "Agrandir", close: "Fermer" },
+  en: { home: "Home", back: "Back", reload: "Reload", minimize: "Minimize", maximize: "Maximize", close: "Close" },
+};
+window.sokiTheme = (theme) => {
+  const root = document.documentElement;
+  for (const name of ["bar", "text", "muted", "line"]) root.style.setProperty(`--${name}`, theme[name]);
+  const words = WORDS[theme.lang] || WORDS[navigator.language.slice(0, 2)] || WORDS.ar;
+  for (const button of document.querySelectorAll("[data-word]")) {
+    button.title = words[button.dataset.word];
+    button.setAttribute("aria-label", words[button.dataset.word]);
+  }
+};
+for (const button of document.querySelectorAll("[data-nav]")) button.onclick = () => invoke("nav", { action: button.dataset.nav });
+for (const button of document.querySelectorAll(".win")) button.onclick = () => invoke(`plugin:window|${button.id}`, { label: "main" });
+const shape = document.getElementById("max-shape");
+const refresh = () => invoke("plugin:window|is_maximized", { label: "main" }).then((max) => shape.setAttribute("d", max ? "M1.5 3.5h6v6h-6zM3.5 3.5v-2h6v6h-2" : "M1.5 1.5h8v8h-8z"));
+addEventListener("resize", refresh);
+addEventListener("contextmenu", (event) => event.preventDefault());
+invoke("get_state").then((state) => window.sokiTheme(state.theme));
+refresh();
+</script>
+</body>
+</html>

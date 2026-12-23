@@ -1,0 +1,52 @@
+{
+ "packs": [
+  {
+   "id": "mochi",
+   "count": 24,
+   "size": [
+    33,
+    33
+   ],
+   "chat": 99,
+   "picker": 66,
+   "pixel": true,
+   "name": {
+    "en": "Mochi cats",
+    "fr": "Chats mochi",
+    "ar": "قطط موتشي"
+   }
+  },
+  {
+   "id": "doodle",
+   "count": 40,
+   "size": [
+    80,
+    80
+   ],
+   "chat": 80,
+   "picker": 60,
+   "pixel": false,
+   "name": {
+    "en": "Doodle cats",
+    "fr": "Chats griffonnés",
+    "ar": "قطط مرسومة"
+   }
+  },
+  {
+   "id": "dummy",
+   "count": 29,
+   "size": [
+    192,
+    192
+   ],
+   "chat": 112,
+   "picker": 64,
+   "pixel": false,
+   "name": {
+    "en": "Dummy Cat",
+    "fr": "Dummy Cat",
+    "ar": "Dummy Cat"
+   }
+  }
+ ]
+}

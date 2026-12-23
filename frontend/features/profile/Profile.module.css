@@ -1,0 +1,345 @@
+.page {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 0 32px;
+}
+
+
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 24px;
+  padding: 24px;
+  border-radius: var(--md-shape-xl);
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant);
+}
+
+.avatarBtn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.cameraBadge {
+  position: absolute;
+  bottom: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--md-sys-color-surface-container-low);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-top: 6px;
+}
+.name {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.handle {
+  margin: 0;
+}
+
+.bio {
+  max-width: 520px;
+  margin: 10px 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.addBio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border: 1.5px dashed var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+.addBio:hover {
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 12px;
+  line-height: 1.3;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 14px;
+  font-weight: 600;
+}
+.metaText {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0 4px;
+  line-height: 1.3;
+}
+.chip > svg,
+.metaText > svg {
+  flex-shrink: 0;
+}
+
+@container (max-width: 700px) {
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .editBtn {
+    grid-column: 2;
+    padding-top: 0;
+  }
+}
+
+.editBtn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 18px 20px 20px;
+  border-radius: var(--md-shape-xl);
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant);
+}
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+}
+.streak .statIcon {
+  background: var(--app-streak-soft);
+  color: var(--app-streak);
+}
+.lessons .statIcon {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.screen {
+  grid-column: 1 / -1;
+}
+.screen .statIcon {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.screenHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  width: 100%;
+}
+.screenMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, 28px);
+  gap: 10px;
+}
+.barCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.barTrack {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 96px;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-highest);
+  overflow: hidden;
+}
+.bar {
+  width: 100%;
+  border-radius: 8px;
+  background: var(--md-sys-color-secondary);
+  transition: height 0.4s ease;
+}
+.barCol[data-today] .bar {
+  background: var(--md-sys-color-primary);
+}
+.barCol[data-today] .dayLabel {
+  color: var(--md-sys-color-primary);
+}
+.statValue {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  margin-top: 12px;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.dayDot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--md-sys-color-surface-container-highest);
+}
+.day[data-done] .dayDot {
+  background: var(--app-streak);
+  color: #fff;
+}
+.day[data-restored] .dayDot {
+  background: #38bdf8;
+  color: #fff;
+}
+.day[data-today] .dayDot {
+  box-shadow: 0 0 0 2px var(--app-streak);
+}
+.dayLabel {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+}
+.day[data-today] .dayLabel {
+  color: var(--md-sys-color-tertiary);
+}
+
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.groupLabel {
+  margin: 4px 0 -2px;
+}
+
+.formError {
+  margin: 0;
+  color: var(--md-sys-color-error);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inlineLink {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+}
+
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 12px;
+    padding: 24px 16px 20px;
+    text-align: center;
+  }
+  .identity {
+    align-items: center;
+    padding-top: 0;
+  }
+  .meta {
+    justify-content: center;
+  }
+  .editBtn {
+    grid-column: auto;
+    justify-content: center;
+    padding-top: 0;
+  }
+  .stats {
+    gap: 10px;
+  }
+  .stat {
+    padding: 16px 14px 18px;
+  }
+  .dayDot {
+    width: 22px;
+    height: 22px;
+  }
+  .bars {
+    width: 100%;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .barTrack {
+    height: 72px;
+  }
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--md-sys-color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}

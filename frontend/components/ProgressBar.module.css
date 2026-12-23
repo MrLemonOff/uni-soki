@@ -1,0 +1,23 @@
+.track {
+  flex: 1;
+  height: 16px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container-highest);
+  overflow: hidden;
+}
+
+.fill {
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--md-sys-color-primary);
+}
+
+.shine {
+  position: absolute;
+  top: 4px;
+  inset-inline: 8px;
+  height: 4px;
+  border-radius: var(--md-shape-full);
+  background: color-mix(in srgb, var(--md-sys-color-on-primary) 35%, transparent);
+}

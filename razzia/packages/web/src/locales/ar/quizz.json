@@ -1,0 +1,105 @@
+{
+  "addAnswerPlaceholder": "أضف إجابة...",
+  "addQuestion": "إضافة سؤال",
+  "answersCountSuffix": " إجابات",
+  "deleteQuestion": "حذف السؤال",
+  "gameMode": {
+    "quiz": "اختبار",
+    "survey": "استطلاع"
+  },
+  "noQuestionYet": "لا يوجد سؤال بعد",
+  "question": {
+    "addMediaHint": "أضف صورة أو فيديو أو صوتا إلى سؤالك",
+    "config": {
+      "answerTime": "وقت الإجابة",
+      "answerTimeHint": "المدة المتاحة للاعبين للإجابة",
+      "noTimeLimit": "بلا حد زمني",
+      "noTimeLimitHint": "تُمنح النقاط حسب ترتيب الإجابة. لا يوجد حد زمني للإجابة.",
+      "questionDisplay": "عرض السؤال",
+      "questionDisplayHint": "المدة قبل ظهور الإجابات",
+      "timings": "التوقيت",
+      "answerMode": "نمط الإجابة",
+      "category": "الفئة",
+      "categoryPlaceholder": "مثال: الجغرافيا",
+      "categoryHint": "الأسئلة المتتالية من الفئة نفسها تشكل جولة. لا يظهر الترتيب إلا عند تغير الفئة.",
+      "scoring": "احتساب النقاط",
+      "maxPoints": "أقصى نقاط",
+      "maxPointsHint": "أقصى عدد من النقاط للإجابة الصحيحة",
+      "penalty": "العقوبة",
+      "penaltyHint": "النقاط المخصومة عند الإجابة الخاطئة (لا ينزل المجموع تحت 0)",
+      "scoringMode": "نمط الاحتساب",
+      "scoringMode.strict": "صارم",
+      "scoringMode.balanced": "متوازن",
+      "scoringMode.lenient": "متساهل",
+      "scoringModeHint.strict": "نقاط كاملة فقط إذا اخترت كل الإجابات الصحيحة ولا شيء خاطئ",
+      "scoringModeHint.balanced": "نقاط جزئية: الاختيارات الصحيحة ناقص الخاطئة",
+      "scoringModeHint.lenient": "نقاط لكل إجابة صحيحة، دون عقوبة على الخاطئة",
+      "estimation": {
+        "title": "التقدير",
+        "inputMode": "نوع الإدخال",
+        "inputModes": {
+          "slider": "شريط تمرير",
+          "input": "إدخال حر"
+        },
+        "inputModeHint": {
+          "slider": "يختار اللاعبون قيمة بشريط تمرير بين الحدين",
+          "input": "يكتب اللاعبون رقما بين الحدين"
+        },
+        "min": "الحد الأدنى",
+        "max": "الحد الأقصى",
+        "step": "الخطوة",
+        "stepHint": "دقة شريط التمرير والإجابة المتوقعة",
+        "margin": "الهامش",
+        "marginHint": "الإجابات ضمن هذا البعد عن الإجابة الصحيحة تنال من 100% (مطابقة) إلى 50%. الإجابات خارجه لا تنال شيئا."
+      }
+    },
+    "deleteQuestion": "حذف السؤال",
+    "deleteQuestionConfirm": "هل تريد حذف هذا السؤال؟",
+    "media": {
+      "audio": "صوت",
+      "image": "صورة",
+      "video": "فيديو"
+    },
+    "mediaUrlPlaceholder": "أدخل الرابط...",
+    "placeholder": "ابدأ بكتابة سؤالك...",
+    "note": "شرح",
+    "notePlaceholder": "أضف شرحا يظهر عند كشف الإجابة",
+    "estimation": {
+      "correctAnswer": "الإجابة الصحيحة"
+    }
+  },
+  "questionHasErrors": "يحتوي هذا السؤال على أخطاء",
+  "questionType": {
+    "single": "اختيار واحد",
+    "multi": "اختيار متعدد",
+    "estimation": "تقدير"
+  },
+  "quizzSaved": "تم حفظ الاختبار",
+  "quizzUpdated": "تم تحديث الاختبار",
+  "titleQuizzPlaceholder": "عنوان الاختبار...",
+  "media": {
+    "delete": "حذف الوسائط",
+    "deleteConfirm": "حذف \"{{name}}\"؟ ستُزال من هذا الاختبار، ولن تتمكن الاختبارات الأخرى التي تستخدمها من عرضها.",
+    "library": "مكتبة الوسائط",
+    "libraryEmpty": "مكتبتك فارغة",
+    "upload": "رفع",
+    "uploadHint": "صور أو صوت أو فيديو، حتى {{size}} م.ب",
+    "search": "ابحث في الوسائط...",
+    "filter": {
+      "all": "الكل"
+    },
+    "use": "استخدام",
+    "dropHint": "أفلت ملفات الصور والصوت والفيديو هنا، أو استعمل زر الرفع",
+    "dropHere": "أفلت للرفع",
+    "noResults": "لا توجد وسائط تطابق بحثك",
+    "fromUrl": "إضافة من رابط",
+    "view": {
+      "grid": "عرض شبكي",
+      "list": "عرض قائمة"
+    },
+    "filterByType": "تصفية حسب النوع"
+  },
+  "addAnswer": "إضافة إجابة",
+  "removeAnswer": "حذف الإجابة",
+  "markCorrect": "تعيين {{label}} كإجابة صحيحة"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "official-python-basics",
+  "official": true,
+  "cover": "/quiz/python-basics.jpg",
+  "gameMode": "quiz",
+  "subject": "Python basics",
+  "questions": [
+    {
+      "question": "What does print(2 ** 3) show?",
+      "answers": [
+        "6",
+        "8",
+        "9",
+        "5"
+      ],
+      "solutions": [
+        1
+      ],
+      "note": "** is the power operator: 2 to the power 3 is 8.",
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Which keyword defines a function in Python?",
+      "answers": [
+        "func",
+        "def",
+        "function",
+        "lambda"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "What is the type of 3.14?",
+      "answers": [
+        "int",
+        "str",
+        "float",
+        "bool"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "What does len(\"soki\") return?",
+      "answers": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Which of these are valid variable names?",
+      "answers": [
+        "my_var",
+        "2fast",
+        "total",
+        "class"
+      ],
+      "solutions": [
+        0,
+        2
+      ],
+      "note": "A name cannot start with a digit and cannot be a keyword such as class.",
+      "cooldown": 5,
+      "time": 25
+    },
+    {
+      "question": "What does \"ab\" * 3 give?",
+      "answers": [
+        "ababab",
+        "ab ab ab",
+        "ab3",
+        "An error"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "How do you start a comment in Python?",
+      "answers": [
+        "#",
+        "//",
+        "/*",
+        "--"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "What does 7 // 2 give?",
+      "answers": [
+        "3.5",
+        "3",
+        "4",
+        "2"
+      ],
+      "solutions": [
+        1
+      ],
+      "note": "// is floor division: it drops the decimal part.",
+      "cooldown": 5,
+      "time": 20
+    }
+  ]
+}

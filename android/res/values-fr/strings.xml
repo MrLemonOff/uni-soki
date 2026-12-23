@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">Impossible de joindre Soki</string>
+    <string name="offline_body">Vérifie ta connexion, puis réessaie.</string>
+    <string name="saved">Enregistré : %1$s</string>
+    <string name="save_failed">Le fichier n\'a pas pu être enregistré.</string>
+    <string name="update_title">Soki a besoin d\'une mise à jour</string>
+    <string name="old_webview_body">Ce téléphone affiche les sites avec une ancienne version d\'Android System WebView ou de Chrome. Mets-la à jour pour utiliser Soki.</string>
+    <string name="old_android_body">Cette version d\'Android est trop ancienne pour bien afficher Soki. Soki a besoin d\'Android 7 ou plus récent.</string>
+    <string name="update_now">Mettre à jour</string>
+    <string name="open_anyway">Ouvrir quand même</string>
+    <string name="retry">Réessayer</string>
+</resources>

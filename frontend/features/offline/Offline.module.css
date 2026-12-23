@@ -1,0 +1,140 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.head h1 {
+  margin: 0 0 4px;
+}
+
+.head p {
+  margin: 0;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.usage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.usage > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  font-size: 1.15rem;
+}
+
+.section p {
+  margin: 0;
+}
+
+.group {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
+  padding: 0 14px;
+}
+
+.group[open] {
+  padding-bottom: 10px;
+}
+
+.group summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  cursor: pointer;
+}
+
+.groupName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+
+.size {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 170px);
+  min-height: 460px;
+}
+
+.tool > * {
+  flex: 1;
+  min-height: 0;
+}

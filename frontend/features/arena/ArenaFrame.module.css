@@ -1,0 +1,29 @@
+.frame {
+  display: block;
+  width: 100%;
+  height: calc(100svh - 120px);
+  min-height: 520px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+  background: var(--md-sys-color-surface);
+}
+
+.down {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.cat {
+  width: 120px;
+  height: auto;
+}
+
+@media (max-width: 899px) {
+  .frame {
+    height: calc(100svh - 190px - env(safe-area-inset-bottom));
+    border-radius: 20px;
+  }
+}

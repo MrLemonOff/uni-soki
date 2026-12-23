@@ -1,0 +1,179 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.head h1,
+.head p,
+.card p {
+  margin: 0;
+}
+.note,
+.card {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container);
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.problem {
+  color: var(--md-sys-color-error);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.row select,
+.composer input[type="text"],
+.composer > input {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 12px;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+}
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+.person:hover {
+  background: var(--md-sys-color-surface-container);
+}
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.face {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+}
+.face[data-near]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 1px;
+  inset-inline-end: 1px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--md-sys-color-surface);
+  border-radius: 50%;
+  background: #1a73e8;
+}
+.unread {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  text-align: center;
+  line-height: 22px;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.bubble {
+  display: flex;
+  align-self: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 18px;
+  background: var(--md-sys-color-surface-container-high);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble[data-mine] {
+  align-self: flex-end;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.bubble img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.composer > input {
+  flex: 1;
+  min-width: 0;
+}
+.attach {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.attach:hover,
+.attach:focus-within {
+  background: var(--md-sys-color-surface-container-high);
+}
+.attach input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.scores {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.scores li span {
+  margin-inline-end: 10px;
+}

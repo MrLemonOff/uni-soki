@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soki · Mascot Studio</title>
+<link rel="icon" href="./uploads/soki-logo.webp">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#EAF2F8;color:#17242F;font-family:'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2D6F9A}a:hover{color:#17242F}
+button{font-family:inherit}
+</style>
+</helmet>
+<div ref="{{ root }}" style="min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(900px 600px at 50% 40%,#F7FBFE,#EAF2F8 70%);color:#17242F">
+  <header style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 36px 0;gap:16px;flex-wrap:wrap">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <span style="font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1;color:#2D6F9A">Soki</span>
+      <span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#4A5B69">Mascot Studio</span>
+    </div>
+    <span style="font-size:12px;color:#4A5B69;letter-spacing:0.04em">Press 1–9 and 0 to switch states</span>
+  </header>
+
+  <main style="flex:1;display:flex;align-items:center;justify-content:center;padding:8px 24px">
+    <svg id="mascot-scene" viewBox="140 150 980 960" style="width:100%;max-width:480px;max-height:64vh;height:auto;overflow:visible;display:block" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="7"></feDisplacementMap>
+        </filter>
+        <path id="sparkle-shape" fill="#D4AF37" d="M0,-26 C2,-9 9,-2 26,0 C9,2 2,9 0,26 C-2,9 -9,2 -26,0 C-9,-2 -2,-9 0,-26Z"></path>
+        <path id="heart-shape" d="M0,14 C-26,-4 -22,-26 -8,-26 C-2,-26 0,-20 0,-18 C0,-20 2,-26 8,-26 C22,-26 26,-4 0,14Z"></path>
+        <clipPath id="mouth-clip" clipPathUnits="userSpaceOnUse"><path id="mouth-clip-path" d="M600 704 L640 704 L620 708 Z"></path></clipPath>
+        <g id="paw-shape">
+          <path d="M-4,-50 C40,-52 56,-10 44,22 C30,54 -30,56 -46,22 C-58,-6 -44,-48 -4,-50Z M-30,-2 C-18,-10 -8,2 -16,12" fill="#FBFDFF" stroke="#17242F" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></path>
+        </g>
+      </defs>
+
+      <g id="mascot">
+        <g id="mascotFloat">
+          <g filter="url(#crayon)" fill="none" stroke="#17242F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+
+            <g id="body" opacity="0">
+              <path id="body-fill" fill="#FBFDFF" stroke="none" d=""></path>
+              <path id="neck-lines" stroke-width="20" d=""></path>
+            </g>
+
+            <g id="head">
+              <path id="head-fill" fill="#FBFDFF" stroke="none" opacity="0" d="M347 548 C334 472 304 404 293 356 C362 376 440 410 500 446 L738 438 C792 400 846 362 884 334 C900 402 910 480 912 548 C922 620 918 700 888 762 C830 830 730 850 630 850 C530 850 430 830 372 762 C342 700 338 620 347 548 Z"></path>
+              <path id="jaw" opacity="0" d="M347 548 C338 620 342 700 372 762 C430 830 530 850 630 850 C730 850 830 830 888 762 C918 700 922 620 912 548"></path>
+              <g id="earLeft"><path d="M347 548 C334 472 304 404 293 356 C362 376 440 410 500 446"></path></g>
+              <path d="M524 434 C590 428 650 428 714 432"></path>
+              <g id="earRight"><path d="M738 438 C792 400 846 362 884 334 C900 402 910 480 912 548"></path></g>
+              <g id="whiskersLeft" stroke-width="18"><path d="M262 604 L330 588 M282 638 L334 622"></path></g>
+              <g id="whiskersRight" stroke-width="18"><path d="M896 588 L962 592 M900 622 L960 636"></path></g>
+
+              <g id="blush" opacity="0" stroke="none" fill="#F08AA0">
+                <ellipse cx="440" cy="690" rx="34" ry="16" opacity="0.55"></ellipse>
+                <ellipse cx="800" cy="690" rx="34" ry="16" opacity="0.55"></ellipse>
+              </g>
+
+              <g id="eyes">
+                <g id="eyeLeft" transform="translate(518 596)">
+                  <path class="eye-open" d="M0 -22 L0 22"></path>
+                  <path class="eye-happy" d="M-26 12 Q0 -26 26 12" opacity="0"></path>
+                  <circle class="eye-wide" r="20" stroke-width="16" opacity="0"></circle>
+                  <path class="eye-closed" d="M-24 0 Q0 18 24 0" opacity="0"></path>
+                  <circle class="eye-pupil" r="8" fill="#17242F" stroke="none" opacity="0"></circle>
+                  <path class="eye-heart" transform="translate(0 6)" d="M0 14 C-26 -4 -22 -26 -8 -26 C-2 -26 0 -20 0 -18 C0 -20 2 -26 8 -26 C22 -26 26 -4 0 14Z" fill="#E8506E" stroke-width="8" opacity="0"></path>
+                </g>
+                <g id="eyeRight" transform="translate(716 596)">
+                  <path class="eye-open" d="M0 -22 L0 22"></path>
+                  <path class="eye-happy" d="M-26 12 Q0 -26 26 12" opacity="0"></path>
+                  <circle class="eye-wide" r="20" stroke-width="16" opacity="0"></circle>
+                  <path class="eye-closed" d="M-24 0 Q0 18 24 0" opacity="0"></path>
+                  <circle class="eye-pupil" r="8" fill="#17242F" stroke="none" opacity="0"></circle>
+                  <path class="eye-heart" transform="translate(0 6)" d="M0 14 C-26 -4 -22 -26 -8 -26 C-2 -26 0 -20 0 -18 C0 -20 2 -26 8 -26 C22 -26 26 -4 0 14Z" fill="#E8506E" stroke-width="8" opacity="0"></path>
+                </g>
+              </g>
+
+              <g id="glasses" stroke-width="24">
+                <path d="M384 552 Q382 542 394 541 L626 544 Q640 545 640 558 L636 642 Q635 656 621 656 L400 654 Q387 654 386 641 Z M652 556 Q652 544 665 544 L846 543 Q858 543 858 556 L854 638 Q853 652 840 652 L668 654 Q655 654 655 641 Z"></path>
+                <path d="M640 572 Q646 566 652 572 M384 574 L368 572 M858 572 L872 570"></path>
+                <g id="shine" opacity="0" stroke="#FFFFFF" stroke-width="12">
+                  <path d="M420 600 L450 566 M446 612 L462 594"></path>
+                  <path d="M690 600 L720 566 M716 612 L732 594"></path>
+                </g>
+              </g>
+
+              <path id="nose" d="M596 684 L620 656 L646 684" stroke-width="18"></path>
+              <path id="mouth" d="M596 712 Q620 722 644 712" stroke-width="14" opacity="0"></path>
+              <ellipse id="mouth-open" cx="620" cy="716" rx="12" ry="2" fill="#17242F" stroke="none" opacity="0"></ellipse>
+              <g id="mouth-talk" opacity="0">
+                <path id="mouth-talk-shape" fill="#3A1F2B" stroke-width="12" d="M600 704 L640 704 L620 708 Z"></path>
+                <ellipse id="mouth-tongue" clip-path="url(#mouth-clip)" cx="620" cy="730" rx="14" ry="8" fill="#F08AA0" stroke="none"></ellipse>
+              </g>
+              <path id="mouth-cat" d="M596 708 Q608 724 620 710 Q632 724 644 708" stroke-width="13" opacity="0"></path>
+              <path id="mouth-wavy" d="M584 720 q9 -10 18 0 t18 0 t18 0 t18 0" stroke-width="12" opacity="0"></path>
+
+              <g id="sweat" opacity="0" stroke-width="10" fill="#9FD3F2">
+                <path d="M930 430 C946 456 956 470 956 484 A26 26 0 0 1 904 484 C904 470 914 456 930 430Z"></path>
+              </g>
+              <g id="sweat2" opacity="0" stroke-width="9" fill="#9FD3F2">
+                <path d="M300 470 C313 491 321 503 321 514 A21 21 0 0 1 279 514 C279 503 287 491 300 470Z"></path>
+              </g>
+              <g id="shiver" opacity="0" stroke-width="10">
+                <path d="M238 420 q-16 22 0 44 M210 404 q-26 38 0 76"></path>
+                <path d="M1000 420 q16 22 0 44 M1028 404 q26 38 0 76"></path>
+              </g>
+
+              <g id="bang">
+                <path d="M966 276 L944 352" stroke-width="30"></path>
+                <path d="M1030 330 L972 374" stroke-width="26"></path>
+              </g>
+            </g>
+
+            <g id="book">
+              <path d="M342 690 L600 752 L898 690 L906 940 L640 992 L392 926 Z" fill="#FBFDFF" stroke="none"></path>
+              <path stroke-width="20" d="M342 692 C430 706 520 726 600 752 C690 724 790 704 898 690 M342 692 L392 926 C470 948 560 970 640 992 C730 974 820 956 906 940 L898 690 M600 752 L640 992 M346 712 L340 690 M360 682 C440 696 525 714 600 736 C690 708 790 690 880 680"></path>
+              <path id="book-lines" stroke-width="20" d="M715 822 L800 806 M732 846 L808 832"></path>
+              <path id="page" stroke-width="16" fill="#FBFDFF" opacity="0" d="M612 758 L886 704 L894 930 L644 980 Z"></path>
+              <g id="book-error" opacity="0">
+                <g stroke="#5A6672" stroke-width="7">
+                  <path d="M380 724 C420 732 470 742 520 756 M384 748 C420 756 452 762 492 772"></path>
+                  <path d="M650 770 C700 760 760 748 830 734 M654 794 C700 786 740 778 790 770"></path>
+                </g>
+                <g stroke="#D7263D" stroke-width="8">
+                  <path d="M376 716 L512 782 M508 724 L392 790"></path>
+                  <path d="M654 760 C700 790 760 780 840 744 M650 806 L800 760"></path>
+                </g>
+                <g font-family="'Permanent Marker', 'Comic Sans MS', cursive" fill="#D7263D" stroke="none">
+                  <text x="0" y="0" font-size="132" transform="translate(372 888) rotate(13)">ERR</text>
+                  <text x="0" y="0" font-size="140" transform="translate(624 908) rotate(-12)">OR</text>
+                  <text x="0" y="0" font-size="132" opacity="0.45" transform="translate(378 884) rotate(14)">ERR</text>
+                  <text x="0" y="0" font-size="140" opacity="0.45" transform="translate(629 903) rotate(-11)">OR</text>
+                  <text x="0" y="0" font-size="120" transform="translate(826 860) rotate(-6)">!!</text>
+                </g>
+                <g stroke="#D7263D" stroke-width="9">
+                  <path d="M384 916 l24 -4 l20 18 l22 -12 l20 20 l24 -10 l22 22 l24 -6 l20 18"></path>
+                  <path d="M650 948 l26 -14 l20 12 l26 -16 l20 10 l26 -18 l22 10 l24 -16"></path>
+                  <path d="M434 956 c-36 -6 -22 -40 14 -34 c36 6 28 40 -8 38 c-40 -2 -30 -54 12 -50"></path>
+                  <path d="M880 972 C860 950 840 944 812 946 M812 946 l18 -16 M812 946 l20 12"></path>
+                </g>
+                <g font-family="'Permanent Marker', 'Comic Sans MS', cursive" fill="#17242F" stroke="none">
+                  <text x="0" y="0" font-size="56" transform="translate(520 972) rotate(16)">???</text>
+                  <text x="0" y="0" font-size="44" fill="#D7263D" transform="translate(700 988) rotate(-14)">!?</text>
+                </g>
+                <path stroke="none" fill="#17242F" opacity="0.85" d="M852 726 c14 -10 34 -6 38 8 c6 4 10 14 2 22 c-2 10 -14 14 -22 8 c-4 14 -2 30 -8 30 c-6 0 -4 -16 -6 -26 c-12 2 -20 -8 -16 -18 c-6 -8 2 -22 12 -24 Z"></path>
+                <circle cx="820" cy="760" r="6" fill="#17242F" stroke="none"></circle>
+                <circle cx="902" cy="790" r="4" fill="#17242F" stroke="none"></circle>
+              </g>
+            </g>
+
+            <g id="bookHug" opacity="0">
+              <path fill="#FBFDFF" stroke-width="20" d="M478 748 L772 722 Q794 720 796 742 L812 990 Q814 1012 792 1014 L504 1034 Q482 1035 480 1013 Z"></path>
+              <path stroke-width="16" d="M516 746 L540 1030"></path>
+              <path fill="#E8506E" stroke-width="12" transform="translate(668 896) scale(2.6)" d="M0 14 C-26 -4 -22 -26 -8 -26 C-2 -26 0 -20 0 -18 C0 -20 2 -26 8 -26 C22 -26 26 -4 0 14Z"></path>
+            </g>
+
+            <g id="pawLeft"><use href="#paw-shape"></use></g>
+            <g id="pawRight"><g transform="scale(-1 1)"><use href="#paw-shape"></use></g></g>
+          </g>
+
+          <g id="prop-bubble" opacity="0">
+            <path d="M-150 -96 L150 -96 Q178 -96 178 -68 L178 52 Q178 80 150 80 L-70 80 L-150 136 L-118 80 L-150 80 Q-178 80 -178 52 L-178 -68 Q-178 -96 -150 -96 Z" fill="#FFFFFF" stroke="#17242F" stroke-width="12" stroke-linejoin="round"></path>
+            <g stroke="#2D6F9A" stroke-width="16" stroke-linecap="round" fill="none">
+              <path class="bubble-line" d="M-120 -44 L120 -44"></path>
+              <path class="bubble-line" d="M-120 -6 L64 -6"></path>
+              <path class="bubble-line" d="M-120 32 L98 32"></path>
+            </g>
+          </g>
+          <g id="prop-question" opacity="0">
+            <text x="0" y="0" text-anchor="middle" font-family="Rubik, sans-serif" font-size="220" font-weight="800" fill="#2D6F9A">?</text>
+          </g>
+          <g id="prop-zzz" opacity="0">
+            <text id="zzz-1" text-anchor="middle" font-family="Rubik, sans-serif" font-size="96" font-weight="800" fill="#2D6F9A">Z</text>
+            <text id="zzz-2" text-anchor="middle" font-family="Rubik, sans-serif" font-size="96" font-weight="800" fill="#2D6F9A">Z</text>
+            <text id="zzz-3" text-anchor="middle" font-family="Rubik, sans-serif" font-size="96" font-weight="800" fill="#2D6F9A">Z</text>
+          </g>
+          <g id="prop-dots" opacity="0" fill="#2D6F9A">
+            <circle class="think-dot" r="18" cx="760" cy="300"></circle>
+            <circle class="think-dot" r="18" cx="830" cy="300"></circle>
+            <circle class="think-dot" r="18" cx="900" cy="300"></circle>
+          </g>
+          <g id="prop-bulb" opacity="0">
+            <g stroke="#D4AF37" stroke-width="14" stroke-linecap="round">
+              <path d="M0 -150 L0 -186 M-96 -112 L-120 -138 M96 -112 L120 -138 M-128 -20 L-164 -20 M128 -20 L164 -20"></path>
+            </g>
+            <path d="M0 -112 C-62 -112 -92 -64 -86 -20 C-80 18 -46 34 -40 70 L40 70 C46 34 80 18 86 -20 C92 -64 62 -112 0 -112Z" fill="#FFE27A" stroke="#17242F" stroke-width="16" stroke-linejoin="round"></path>
+            <path d="M-38 92 L38 92 M-28 114 L28 114" stroke="#17242F" stroke-width="16" stroke-linecap="round"></path>
+          </g>
+          <g id="prop-hearts" opacity="0">
+            <use class="heart" href="#heart-shape" fill="#F08AA0"></use>
+            <use class="heart" href="#heart-shape" fill="#E8506E"></use>
+            <use class="heart" href="#heart-shape" fill="#FFB3C4"></use>
+            <use class="heart" href="#heart-shape" fill="#E8506E"></use>
+            <use class="heart" href="#heart-shape" fill="#F08AA0"></use>
+            <use class="heart" href="#heart-shape" fill="#FFB3C4"></use>
+          </g>
+          <g id="prop-sparkles" opacity="0">
+            <use class="sparkle" href="#sparkle-shape" transform="translate(300 330)"></use>
+            <use class="sparkle" href="#sparkle-shape" transform="translate(1000 480)"></use>
+            <use class="sparkle" href="#sparkle-shape" transform="translate(250 760)"></use>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </main>
+
+  <footer style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 24px 36px">
+    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center">
+      <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#4A5B69">State</span>
+      <span id="state-label" style="font-size:28px;font-weight:800;letter-spacing:-0.5px;line-height:1">{{ label }}</span>
+      <span style="font-size:13px;color:#4A5B69">{{ description }}</span>
+    </div>
+    <div id="emotion-selector" style="display:flex;gap:6px;padding:6px;border:1px solid #9CC3DE;border-radius:999px;background:#FBFDFF;flex-wrap:wrap;justify-content:center;max-width:980px">
+      <sc-for list="{{ buttons }}" as="b" hint-placeholder-count="10">
+        <button onClick="{{ b.select }}" style="border:1px solid transparent;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;letter-spacing:0.01em;cursor:pointer;transition:background .35s ease,color .35s ease;min-width:84px;background: {{ b.bg }};color: {{ b.fg }}" style-hover="border-color:#2D6F9A">{{ b.label }}</button>
+      </sc-for>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;transitionMs&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:900,&quot;min&quot;:300,&quot;max&quot;:2000,&quot;step&quot;:50,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;motionScale&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { emotion: 'reading', list: [] };
+  root = React.createRef();
+  clock = 0; wall = 0; last = 0; t0 = 0; blink = { next: 2, start: -1 };
+
+  componentDidMount() {
+    window.soki = this;
+    this.last = performance.now();
+    this.raf = requestAnimationFrame(this.tick);
+    this.fallback = setInterval(() => { const n = performance.now(); if (n - this.last > 300) this.tick(n); }, 80);
+    this.loadEmotions().catch(err => console.error('Soki: emotion table failed to load', err));
+  }
+
+  async loadEmotions() {
+    const mod = await import(new URL('./emotions.js', document.baseURI).href);
+    this.BASE = mod.BASE; this.EMOTIONS = mod.EMOTIONS; this.ORDER = mod.ORDER;
+    this.cur = { ...mod.BASE, ...mod.EMOTIONS.reading.values };
+    this.from = { ...this.cur }; this.to = { ...this.cur };
+    this.setState({ list: mod.ORDER });
+    this.onKey = (e) => { const n = e.key === '0' ? 10 : Number(e.key); const k = mod.ORDER[n - 1]; if (k) this.setEmotion(k); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.fallback); window.removeEventListener('keydown', this.onKey); }
+
+  cacheEls() {
+    const r = this.root.current || document.getElementById('mascot-scene') || document;
+    const q = (id) => r.querySelector('#' + id);
+    const parts = (eye) => ({
+      open: eye.querySelector('.eye-open'), happy: eye.querySelector('.eye-happy'),
+      wide: eye.querySelector('.eye-wide'), closed: eye.querySelector('.eye-closed'),
+      pupil: eye.querySelector('.eye-pupil'), heart: eye.querySelector('.eye-heart'),
+    });
+    this.el = {
+      mascot: q('mascot'), float: q('mascotFloat'), head: q('head'),
+      body: q('body'), bodyFill: q('body-fill'), neckLines: q('neck-lines'), headFill: q('head-fill'), jaw: q('jaw'),
+      nose: q('nose'), mouthTalk: q('mouth-talk'), mouthTalkShape: q('mouth-talk-shape'), mouthClip: q('mouth-clip-path'),
+      tongue: q('mouth-tongue'), mouthCat: q('mouth-cat'), mouthWavy: q('mouth-wavy'),
+      sweat2: q('sweat2'), shiver: q('shiver'), bookError: q('book-error'), bookHug: q('bookHug'),
+      bubble: q('prop-bubble'), bubbleLines: [...r.querySelectorAll('.bubble-line')],
+      earL: q('earLeft'), earR: q('earRight'), whL: q('whiskersLeft'), whR: q('whiskersRight'),
+      eyes: q('eyes'), eyeL: q('eyeLeft'), eyeR: q('eyeRight'),
+      glasses: q('glasses'), shine: q('shine'), blush: q('blush'), sweat: q('sweat'),
+      mouth: q('mouth'), mouthOpen: q('mouth-open'), bang: q('bang'),
+      book: q('book'), page: q('page'), bookLines: q('book-lines'),
+      pawL: q('pawLeft'), pawR: q('pawRight'),
+      question: q('prop-question'), zzz: q('prop-zzz'), zs: [q('zzz-1'), q('zzz-2'), q('zzz-3')],
+      dots: q('prop-dots'), dotList: [...r.querySelectorAll('.think-dot')],
+      bulb: q('prop-bulb'), hearts: q('prop-hearts'), heartList: [...r.querySelectorAll('.heart')],
+      sparkles: q('prop-sparkles'), sparkList: [...r.querySelectorAll('.sparkle')],
+    };
+    if (this.el.eyeL) { this.el.eyeLP = parts(this.el.eyeL); this.el.eyeRP = parts(this.el.eyeR); }
+    if (this.el.sparkList.length) this.el.sparkHome = this.el.sparkList.map(s => s.getAttribute('transform'));
+  }
+
+  setEmotion = (key) => {
+    if (!this.EMOTIONS || !this.EMOTIONS[key] || key === this.state.emotion) return;
+    window.__sokiReq = { key, t: performance.now() };
+    this.setState({ emotion: key });
+  };
+
+  syncRequest(now) {
+    const req = window.__sokiReq;
+    const want = req ? req.key : this.state.emotion;
+    if (!this.EMOTIONS[want] || want === this.appliedKey) return;
+    this.appliedKey = want;
+    this.from = { ...this.cur };
+    this.to = { ...this.BASE, ...this.EMOTIONS[want].values };
+    this.t0 = now;
+    if (this.state.emotion !== want) this.setState({ emotion: want });
+  }
+
+  tick = (now) => {
+    this.raf = requestAnimationFrame(this.tick);
+    if (!this.cur) { this.last = now; return; }
+    if (!this.el || !this.el.head) { this.cacheEls(); if (!this.el.head) { this.last = now; return; } }
+    const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
+    this.syncRequest(now);
+    const dur = this.props.transitionMs ?? 900;
+    const x = Math.min(1, (now - this.t0) / dur);
+    const p = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const v = this.cur;
+    for (const k in this.to) v[k] = this.from[k] + (this.to[k] - this.from[k]) * p;
+    this.clock += dt * v.floatSpeed;
+    this.wall += dt;
+
+    const em = this.EMOTIONS[this.state.emotion], s = now / 1000;
+    let bp = 0;
+    if (this.blink.start < 0 && s > this.blink.next) this.blink.start = s;
+    if (this.blink.start >= 0) {
+      const q = (s - this.blink.start) / em.blink.duration;
+      if (q >= 1) { this.blink.start = -1; this.blink.next = s + em.blink.every * (0.7 + Math.random() * 0.6); }
+      else bp = Math.sin(q * Math.PI);
+    }
+    this.apply(v, bp, this.props.motionScale ?? 1);
+  };
+
+  apply(v, bp, m) {
+    const e = this.el, c = this.clock, w = this.wall, sin = Math.sin, cos = Math.cos;
+    const clamp01 = (n) => Math.max(0, Math.min(1, n));
+
+    const jx = v.shake * 7 * sin(w * 31) * m;
+    const sway = v.sway * sin(w * 1.7) * 5 * m;
+    e.float.setAttribute('transform', `translate(${jx} ${sin(c) * v.floatAmp * m}) rotate(${v.bodyRot + sway + sin(c * 0.7) * 0.6 * m} 630 900)`);
+
+    const hash = (n) => { const x = sin(n * 91.7) * 4398.5; return x - Math.floor(x); };
+    const PH = 3.4, pt = w % PH, phrase = Math.floor(w / PH), speaking = pt < 2.6;
+    const sylF = pt * 6.2, syl = Math.floor(sylF), sylT = sylF - syl;
+    const beat = speaking ? Math.pow(Math.max(0, sin(pt * Math.PI * 1.15 + hash(phrase) * 2)), 10) : 0;
+
+    const nod = v.talk * (beat * 7 + sin(w * 2.7) * 1.5) * m;
+    const hy = v.headY + nod + sin(c * 1.3 + 0.5) * v.headBob * m;
+    const hr = v.headRot + nod * 0.4 - sway * 0.6 + sin(c * 0.9) * 0.7 * m;
+    e.head.setAttribute('transform', `translate(${v.headX} ${hy}) rotate(${hr} 630 720)`);
+
+    const rad = hr * Math.PI / 180, cs = cos(rad), sn = sin(rad);
+    const toWorld = (px, py) => [630 + (px - 630) * cs - (py - 720) * sn + v.headX, 720 + (px - 630) * sn + (py - 720) * cs + hy];
+    const [lx, ly] = toWorld(560, 836), [rx, ry] = toWorld(700, 836);
+    e.body.setAttribute('opacity', v.neck);
+    e.headFill.setAttribute('opacity', v.neck);
+    e.jaw.setAttribute('opacity', v.neck);
+    e.neckLines.setAttribute('d', `M${lx} ${ly} C${lx - 4} ${ly + 40} 552 900 546 936 C520 960 440 968 404 1020 L380 1100 M${rx} ${ry} C${rx + 4} ${ry + 40} 708 900 714 936 C740 960 820 968 856 1020 L880 1100`);
+    e.bodyFill.setAttribute('d', `M${lx} ${ly} C${lx - 4} ${ly + 40} 552 900 546 936 C520 960 440 968 404 1020 L380 1100 L880 1100 L856 1020 C820 968 740 960 714 936 C708 900 ${rx + 4} ${ry + 40} ${rx} ${ry} Z`);
+    e.nose.setAttribute('opacity', v.nose);
+
+    const flick = Math.pow(Math.max(0, sin(w * 0.9)), 30) * 8 * m;
+    e.earL.setAttribute('transform', `rotate(${v.earL - flick} 500 446)`);
+    e.earR.setAttribute('transform', `rotate(${v.earR + flick * 0.6} 738 438)`);
+    const tw = v.whisker * sin(w * 9) * 3 * m;
+    e.whL.setAttribute('transform', `rotate(${tw} 340 610)`);
+    e.whR.setAttribute('transform', `rotate(${-tw} 890 610)`);
+
+    let scanX = 0;
+    if (v.scan > 0.01) { const ph = (w * 0.45) % 1; scanX = (ph < 0.85 ? -18 + (ph / 0.85) * 36 : 18 - ((ph - 0.85) / 0.15) * 36) * v.scan; }
+    e.eyes.setAttribute('transform', `translate(${v.eyeX + scanX} ${v.eyeY})`);
+    const openW = clamp01(1 - v.eyeHappy - v.eyeWide - v.eyeClosed - v.heartEyes);
+    const thump = 1 + 0.14 * Math.pow(Math.max(0, sin(w * 5.2)), 6) * m;
+    const pj = v.pupils * 2.2 * m;
+    [[e.eyeL, e.eyeLP, 518], [e.eyeR, e.eyeRP, 716]].forEach(([g, parts, cx]) => {
+      g.setAttribute('transform', `translate(${cx} 596) scale(${v.eyeScale})`);
+      parts.open.setAttribute('opacity', openW);
+      parts.open.setAttribute('transform', `scale(1 ${Math.max(0.08, 1 - bp)})`);
+      parts.happy.setAttribute('opacity', v.eyeHappy);
+      parts.wide.setAttribute('opacity', v.eyeWide);
+      parts.wide.setAttribute('transform', `scale(1 ${Math.max(0.1, 1 - bp)})`);
+      parts.closed.setAttribute('opacity', v.eyeClosed);
+      parts.heart.setAttribute('opacity', v.heartEyes);
+      parts.heart.setAttribute('transform', `translate(0 6) scale(${(0.8 + 0.4 * v.heartEyes) * thump})`);
+      parts.pupil.setAttribute('opacity', v.pupils);
+      parts.pupil.setAttribute('transform', `translate(${sin(w * 37 + cx) * pj} ${cos(w * 41 + cx) * pj}) scale(${Math.max(0.1, 1 - bp)})`);
+    });
+
+    e.glasses.setAttribute('transform', `translate(0 ${v.glassesY}) rotate(${v.glassesRot} 620 600)`);
+    e.shine.setAttribute('opacity', v.shine * (0.4 + 0.6 * Math.abs(sin(w * 2.2))));
+
+    e.blush.setAttribute('opacity', v.blush);
+    e.sweat.setAttribute('opacity', v.sweat);
+    e.sweat.setAttribute('transform', `translate(0 ${v.sweat * 10 * sin(w * 2) * m})`);
+    e.sweat2.setAttribute('opacity', v.sweat2);
+    e.sweat2.setAttribute('transform', `translate(0 ${v.sweat2 * 8 * sin(w * 2.4 + 1) * m})`);
+    e.shiver.setAttribute('opacity', v.shiver * (0.55 + 0.45 * Math.abs(sin(w * 6))));
+    e.shiver.setAttribute('transform', `translate(${sin(w * 29) * 3 * v.shiver * m} 0)`);
+
+    e.mouth.setAttribute('d', `M596 712 Q620 ${712 + v.mouthCurve} 644 712`);
+    const others = clamp01(v.talk + v.catMouth + v.wavy);
+    e.mouth.setAttribute('opacity', v.mouth * (1 - others) * (1 - v.gasp));
+    e.mouthOpen.setAttribute('opacity', v.gasp);
+    e.mouthOpen.setAttribute('ry', 2 + v.gasp * 16);
+    e.mouthOpen.setAttribute('rx', 12 + v.gasp * 4);
+
+    const loud = 0.45 + 0.55 * hash(syl + phrase * 31) + beat * 0.4;
+    const target = speaking ? clamp01(loud * Math.pow(sin(sylT * Math.PI), 0.8)) : 0;
+    this.mt = (this.mt ?? 0) + (target - (this.mt ?? 0)) * 0.38;
+    const open = this.mt * v.talk;
+    const round = hash(syl * 3.1 + phrase) > 0.68 ? 1 : 0;
+    this.mr = (this.mr ?? 0) + (round - (this.mr ?? 0)) * 0.25;
+    const wd = 30 - this.mr * 11 * open, h = 5 + open * 42;
+    const smile = (1 - open) * 6;
+    const top = 704 - smile * 0.4;
+    const md = `M${620 - wd} ${top} Q620 ${top + 4 - smile} ${620 + wd} ${top} C${620 + wd} ${top + h * 0.85} ${620 + wd * 0.45} ${top + h} 620 ${top + h} C${620 - wd * 0.45} ${top + h} ${620 - wd} ${top + h * 0.85} ${620 - wd} ${top} Z`;
+    e.mouthTalk.setAttribute('opacity', v.talk);
+    e.mouthTalkShape.setAttribute('d', md);
+    e.mouthClip.setAttribute('d', md);
+    e.tongue.setAttribute('cy', top + h * 0.86);
+    e.tongue.setAttribute('rx', wd * 0.6);
+    e.tongue.setAttribute('ry', 4 + h * 0.26);
+    e.tongue.setAttribute('opacity', clamp01((h - 12) / 12));
+
+    e.mouthCat.setAttribute('opacity', v.catMouth);
+    e.mouthWavy.setAttribute('opacity', v.wavy);
+    e.mouthWavy.setAttribute('transform', `translate(${sin(w * 33) * 2 * v.wavy * m} ${cos(w * 27) * 1.5 * v.wavy * m})`);
+
+    const bs = v.bang * (1 + 0.12 * sin(w * 9) * m);
+    e.bang.setAttribute('opacity', v.bang);
+    e.bang.setAttribute('transform', `translate(955 360) scale(${bs}) translate(-955 -360)`);
+
+    const bookBob = sin(c * 1.1 + 0.4) * 3 * m;
+    e.book.setAttribute('opacity', v.bookOp);
+    e.bookError.setAttribute('opacity', v.errBook);
+    e.bookLines.setAttribute('opacity', 1 - v.errBook);
+    e.bookHug.setAttribute('opacity', v.hug);
+    e.bookHug.setAttribute('transform', `translate(0 ${(1 - v.hug) * 80 + bookBob}) rotate(-5 640 880)`);
+    e.book.setAttribute('transform', `translate(0 ${v.bookY + bookBob}) rotate(${v.bookRot} 620 900)`);
+    const ph = (w * 0.22) % 1;
+    const flipping = v.pageFlip > 0.01 && ph > 0.82;
+    if (flipping) {
+      const f = (ph - 0.82) / 0.18;
+      e.page.setAttribute('opacity', v.pageFlip * Math.min(1, sin(f * Math.PI) * 3));
+      e.page.setAttribute('transform', `translate(620 0) scale(${cos(f * Math.PI)} 1) translate(-620 0)`);
+    } else e.page.setAttribute('opacity', 0);
+
+    const waveRot = v.wave * sin(w * 7) * 14 * m + v.gesture * (-22 * beat + (speaking ? 0 : 10)) * m;
+    const jab = v.gesture * (-18 * beat + (speaking ? 0 : 14)) * m;
+    e.pawL.setAttribute('transform', `translate(${332 + v.pawLX} ${860 + v.bookY + bookBob + v.pawLY})`);
+    e.pawR.setAttribute('transform', `translate(${896 + v.pawRX} ${860 + v.bookY + bookBob + v.pawRY + jab}) rotate(${v.pawRRot + waveRot})`);
+
+    const bb = v.bubble;
+    e.bubble.setAttribute('opacity', bb);
+    e.bubble.setAttribute('transform', `translate(${1010 + v.headX} ${300 + hy * 0.5 + sin(c * 1.4) * 5 * m}) scale(${0.6 + 0.4 * bb + beat * 0.03 * bb})`);
+    e.bubbleLines.forEach((ln, i) => {
+      const len = ln.getTotalLength ? ln.getTotalLength() : 240;
+      const f = clamp01((pt - i * 0.8) / 0.8);
+      ln.setAttribute('stroke-dasharray', `${len} ${len}`);
+      ln.setAttribute('stroke-dashoffset', len * (1 - f));
+      ln.setAttribute('opacity', pt > 3.1 ? clamp01((3.4 - pt) / 0.3) : 1);
+    });
+
+    const qs = v.question, over = 1 + 0.16 * sin(qs * Math.PI);
+    e.question.setAttribute('opacity', qs);
+    e.question.setAttribute('transform', `translate(${980 + 10 * qs} ${430 - 30 * qs + sin(c * 1.6) * 8 * m * qs}) rotate(${-40 * (1 - qs) + sin(c * 1.2) * 6 * m * qs}) scale(${(0.35 + 0.65 * qs) * over})`);
+
+    e.zzz.setAttribute('opacity', v.zzz);
+    e.zs.forEach((z, i) => {
+      const zp = (w * 0.3 + i / 3) % 1;
+      const ease = zp * zp * (3 - 2 * zp);
+      z.setAttribute('opacity', Math.pow(sin(zp * Math.PI), 0.7) * 0.95);
+      z.setAttribute('transform', `translate(${900 + ease * 120 + sin(zp * 7) * 10} ${380 - ease * 200}) rotate(${6 + ease * 16}) scale(${0.42 + ease * 0.72})`);
+    });
+
+    e.dots.setAttribute('opacity', v.dots);
+    e.dotList.forEach((d, i) => {
+      let dp = (w * 0.85 * v.dotRun - i * 0.18) % 1; if (dp < 0) dp += 1;
+      const hop = Math.pow(Math.max(0, sin(dp * Math.PI)), 2.2);
+      d.setAttribute('transform', `translate(0 ${-hop * 26 * m})`);
+      d.setAttribute('opacity', 0.45 + 0.55 * hop);
+    });
+
+    const bl = v.bulb;
+    e.bulb.setAttribute('opacity', bl);
+    e.bulb.setAttribute('transform', `translate(${620 + v.headX} ${250 + hy + (1 - bl) * 40}) scale(${0.5 + 0.5 * bl + 0.04 * sin(w * 4) * bl})`);
+
+    e.hearts.setAttribute('opacity', v.hearts);
+    const n = e.heartList.length;
+    e.heartList.forEach((h, i) => {
+      const hp = (w * (0.28 + 0.05 * (i % 3)) + i / n) % 1;
+      const sx = [300, 960, 240, 1010, 350, 900][i % 6], size = [1.6, 1.1, 2.0, 0.9, 1.3, 1.5][i % 6];
+      const pop = hp < 0.12 ? 0.4 + 0.8 * Math.sin((hp / 0.12) * Math.PI / 2) * 1.15 : 1;
+      h.setAttribute('opacity', Math.pow(sin(hp * Math.PI), 0.7));
+      h.setAttribute('transform', `translate(${sx + sin(hp * 7 + i * 1.3) * 34} ${760 - hp * 560}) rotate(${sin(hp * 5 + i) * 18}) scale(${size * pop * (0.85 + hp * 0.5)})`);
+    });
+
+    e.sparkles.setAttribute('opacity', v.sparkle);
+    e.sparkList.forEach((sp, i) => {
+      const tw2 = 0.6 + 0.4 * sin(w * 3 + i * 2.1);
+      sp.setAttribute('transform', `${e.sparkHome[i]} scale(${tw2}) rotate(${w * 30 + i * 40})`);
+    });
+  }
+
+  renderVals() {
+    const em = this.EMOTIONS && this.EMOTIONS[this.state.emotion];
+    return {
+      root: this.root,
+      label: em ? em.label : 'Reading',
+      description: em ? em.description : 'Nose in the book like the logo: eyes follow the lines, pages turn.',
+      buttons: this.state.list.map(k => {
+        const on = k === this.state.emotion;
+        return { key: k, label: this.EMOTIONS[k].label, bg: on ? '#2D6F9A' : 'transparent', fg: on ? '#FFFFFF' : '#4A5B69', select: () => this.setEmotion(k) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

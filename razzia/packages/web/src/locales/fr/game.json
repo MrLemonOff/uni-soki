@@ -1,0 +1,95 @@
+{
+  "answerNoted": "Merci, c'est noté",
+  "confirm": "Valider",
+  "correct": "Bravo !",
+  "gamePinLabel": "PIN de la partie :",
+  "generatedUsernameNotice": "Un pseudo aléatoire te sera attribué en rejoignant.",
+  "hud": {
+    "answers": "Réponses",
+    "time": "Temps"
+  },
+  "media": {
+    "showImage": "Voir l'image",
+    "showVideo": "Voir la vidéo"
+  },
+  "question": {
+    "show": "Afficher la question"
+  },
+  "joinInstruction": "Rejoins la partie sur",
+  "leaderboard": "Classement",
+  "lock": {
+    "lock": "Verrouiller la salle",
+    "unlock": "Déverrouiller la salle"
+  },
+  "pinLabel": "Code PIN",
+  "playerConnectionLost": "Connexion perdue",
+  "playerReconnecting": "En attente de reconnexion",
+  "playersJoined": "Joueurs connectés",
+  "questionPrefix": "Question n°",
+  "rank_ordinal_one": "{{count}}er",
+  "rank_ordinal_other": "{{count}}ème place",
+  "reconnect": "Reconnecter",
+  "reconnectTitle": "Vous étiez dans une partie",
+  "resultBehind": ", derrière ",
+  "resultTop": "Tu es ",
+  "settings": {
+    "autoAdvance": {
+      "hint": "Enchaîner tout seul après la révélation et le classement.",
+      "label": "Avance automatique",
+      "leaderboardDelay": "Classement",
+      "responsesDelay": "Résultat"
+    },
+    "generatedUsernames": {
+      "label": "Générer les pseudos",
+      "hint": "Les joueurs choisissent parmi des pseudos générés au lieu de les saisir."
+    },
+    "answersOnly": {
+      "label": "Réponses seules",
+      "hint": "Les joueurs ne voient que les boutons de réponse, avec un bouton pour relire la question."
+    },
+    "title": "Réglages de la partie",
+    "hideScores": {
+      "label": "Classement secret",
+      "hint": "Aucun point, rang ni classement sur aucun écran. Les joueurs voient seulement juste ou faux. Les gagnants n'apparaissent que lorsque tu appuies sur Révéler les gagnants à la fin."
+    }
+  },
+  "startGame": "Démarrer",
+  "summary": {
+    "title": "Sondage terminé",
+    "participants": "Participants",
+    "questions": "Questions"
+  },
+  "usernamePlaceholder": "Pseudo",
+  "waitingForAnswers": "En attente des réponses des joueurs",
+  "waitingForPlayers": "En attente des joueurs",
+  "wrong": "Dommage",
+  "estimation": {
+    "yourAnswer": "Ta réponse",
+    "rangeHint": "Entre {{min}} et {{max}}"
+  },
+  "showQrCode": "Afficher le QR code",
+  "streak": "Série de bonnes réponses",
+  "pinDigit": "Chiffre {{position}} du code PIN",
+  "lobby": {
+    "options": "Options pour {{name}}",
+    "kickShort": "Exclure de la partie",
+    "banShort": "Bannir de mes parties"
+  },
+  "revealWinners": "Révéler les gagnants",
+  "waitingForReveal": "En attente que l'animateur révèle les gagnants",
+  "reveal": {
+    "title": "Toutes les questions sont terminées",
+    "hint": "Personne ne connaît encore le classement. Appuie sur Révéler les gagnants quand tu es prêt."
+  },
+  "leave": {
+    "button": "Quitter",
+    "title": "Quitter cette partie ?",
+    "description": "Tu retourneras à la page pour rejoindre et ton score dans cette partie sera supprimé.",
+    "confirm": "Quitter"
+  },
+  "endGame": {
+    "title": "Terminer la partie ?",
+    "description": "La partie s'arrête pour tous les joueurs et ils retournent tous à la page pour rejoindre.",
+    "confirm": "Terminer"
+  }
+}

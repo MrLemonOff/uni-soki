@@ -1,0 +1,45 @@
+# messages
+
+Uses: admin, auth, components, core, friends, i18n, notifications, offline, social
+
+- `app/(app)/messages/[id]/page.jsx` (16) metadata:6 ConversationPage:8
+- `app/(app)/messages/layout.jsx` (12) Layout:6
+- `app/(app)/messages/page.jsx` (8) metadata:3 MessagesPage:5
+- `app/api/messages/blocks/route.js` (26) GET/POST /api/messages/blocks
+- `app/api/messages/c/[id]/messages/[mid]/route.js` (22) PATCH/DELETE /api/messages/c/[id]/messages/[mid]
+- `app/api/messages/c/[id]/messages/route.js` (35) GET/POST /api/messages/c/[id]/messages
+- `app/api/messages/c/[id]/read/route.js` (14) POST /api/messages/c/[id]/read
+- `app/api/messages/c/[id]/route.js` (31) GET/PATCH/DELETE /api/messages/c/[id]
+- `app/api/messages/c/[id]/since/route.js` (13) GET /api/messages/c/[id]/since
+- `app/api/messages/c/[id]/typing/route.js` (13) POST /api/messages/c/[id]/typing
+- `app/api/messages/files/[file]/route.js` (25) GET /api/messages/files/[file]
+- `app/api/messages/images/[file]/route.js` (20) GET /api/messages/images/[file]
+- `app/api/messages/moderation/route.js` (21) GET/POST /api/messages/moderation
+- `app/api/messages/privacy/route.js` (16) GET/PATCH /api/messages/privacy
+- `app/api/messages/report/route.js` (12) POST /api/messages/report
+- `app/api/messages/route.js` (18) GET/POST /api/messages
+- `app/api/messages/sync/route.js` (12) POST /api/messages/sync
+- `app/api/messages/unread/route.js` (10) GET /api/messages/unread
+- `backend/messages/attachments.js` (106) ATTACH:5 isAttachmentFile:18 attachmentConv:19 validSticker:21 cleanFileName:28 extOf:42 sniffAudio:47 saveUpload:71 +3
+- `backend/messages/messages.js` (1077) LIMITS:19 REACTIONS:33 reactionOf:35 REASONS:36 listConversations:184 unreadSummary:196 getMemberConv:308 openConversation:320 +20 | data: users,conversations,messageReports,messageDevices
+- `backend/messages/people.js` (103) findByUsername:19 searchPeople:26 getPublicProfile:47 | data: users
+- `backend/messages/privacy.js` (126) DM_MODES:6 CHALLENGE_MODES:7 SEE_MODES:8 COMMUNITY_SEE_MODES:9 DEFAULT_PRIVACY:10 getPrivacy:30 privacyMap:35 setPrivacy:41 +7 | data: privacy,blocks,users
+- `frontend/features/messages/ActionSheet.jsx` (71) ActionSheet:13
+- `frontend/features/messages/Composer.jsx` (249) Composer:18
+- `frontend/features/messages/FriendBar.jsx` (70) FriendBar:12
+- `frontend/features/messages/FriendsView.jsx` (254) FriendsView:51
+- `frontend/features/messages/GroupDialog.jsx` (175) GroupDialog:21
+- `frontend/features/messages/local.js` (210) LOCAL_EVENT:4 bindStore:10 deviceId:18 view:80 saveMessages:113 listMessages:125 trim:131 saveThread:141 +11
+- `frontend/features/messages/Message.jsx` (278) DaySeparator:21 SystemLine:29 Message:277
+- `frontend/features/messages/MessageReports.jsx` (132) MessageReports:18
+- `frontend/features/messages/MessagesHome.jsx` (8) MessagesHome:5
+- `frontend/features/messages/MessagesLayout.jsx` (189) useInbox:17 MessagesLayout:25
+- `frontend/features/messages/msgUtils.js` (124) useClientReady:4 LIMITS:6 REACTIONS:7 ALL_REACTIONS:8 FILE_LIMIT:9 VOICE_LIMIT:10 REPORT_REASONS:11 UNREAD_EVENT:12 +15
+- `frontend/features/messages/NewMessageDialog.jsx` (80) NewMessageDialog:17
+- `frontend/features/messages/parts.jsx` (166) ConvAvatar:14 Confirm:42 PeoplePicker:74 Lightbox:143
+- `frontend/features/messages/Reactions.jsx` (154) ReactionGlyph:21 ReactionPanel:85 ReactionMenu:108
+- `frontend/features/messages/Stickers.jsx` (75) useStickerPacks:9 useDpr:29 crispSize:31 StickerImage:36 StickerPicker:46
+- `frontend/features/messages/Thread.jsx` (746) Thread:50
+- `frontend/features/messages/useMessageSync.js` (59) syncMessages:31 useMessageSync:39
+- `frontend/features/messages/useUnreadMessages.js` (77) useUnreadMessages:12
+- `frontend/features/messages/Voice.jsx` (265) canRecord:12 useRecorder:28 Waveform:134 VoicePlayer:180 RecorderBar:242

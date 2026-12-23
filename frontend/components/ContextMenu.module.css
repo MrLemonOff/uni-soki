@@ -1,0 +1,70 @@
+.menu {
+  position: fixed;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 6px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow:
+    0 4px 10px color-mix(in srgb, var(--md-sys-color-shadow) 14%, transparent),
+    0 16px 40px color-mix(in srgb, var(--md-sys-color-shadow) 22%, transparent);
+  transform-origin: top left;
+}
+
+:global([dir="rtl"]) .menu {
+  transform-origin: top right;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.item span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item:hover,
+.item[data-active] {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 9%, transparent);
+}
+
+.item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.danger {
+  color: var(--md-sys-color-error);
+}
+
+.danger:hover,
+.danger[data-active] {
+  background: color-mix(in srgb, var(--md-sys-color-error) 12%, transparent);
+}
+
+.sep {
+  height: 1px;
+  margin: 4px 8px;
+  border: 0;
+  background: var(--md-sys-color-outline-variant);
+}

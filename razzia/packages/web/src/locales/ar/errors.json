@@ -1,0 +1,89 @@
+{
+  "api": {
+    "notFound": "المورد المطلوب غير موجود",
+    "serverError": "حدث خطأ في الخادم، حاول مرة أخرى"
+  },
+  "auth": {
+    "invalidInviteCode": "رمز الدعوة غير صحيح",
+    "joinTicketInvalid": "انتهت صلاحية طلب الانضمام، أدخل الرمز مرة أخرى",
+    "sessionFailed": "تعذر بدء الجلسة، أعد تحميل الصفحة",
+    "tokenInvalid": "رمز الجلسة غير صالح",
+    "tokenMissing": "رمز الجلسة مفقود",
+    "unauthorized": "سجل الدخول إلى سوكي أولا",
+    "usernameTaken": "هذا الاسم مستخدم بالفعل",
+    "usernameTooLong": "لا يمكن أن يتجاوز الاسم 24 حرفا",
+    "usernameTooShort": "لا يمكن ترك الاسم فارغا"
+  },
+  "bans": {
+    "notFound": "هذا اللاعب غير محظور"
+  },
+  "game": {
+    "alreadyStarted": "اللعبة بدأت بالفعل",
+    "banned": "أنت محظور من ألعاب هذا المضيف",
+    "bannedByManager": "لقد حظرك المضيف",
+    "expired": "انتهت صلاحية اللعبة",
+    "invalidAutoAdvanceDelay": "يجب أن تكون المدة بين 3 و 600 ثانية",
+    "kickedByManager": "تم طردك من طرف المضيف",
+    "locked": "اللعبة مقفلة",
+    "managerAlreadyConnected": "المضيف متصل بالفعل",
+    "managerCannotJoin": "لا يمكنك الانضمام إلى لعبتك",
+    "managerDisconnected": "انقطع اتصال المضيف",
+    "noPlayersConnected": "لا يوجد لاعبون متصلون",
+    "notFound": "اللعبة غير موجودة",
+    "playerAlreadyConnected": "اللاعب متصل بالفعل"
+  },
+  "invalidRequest": "طلب غير صالح",
+  "manager": {
+    "failedToReadConfig": "تعذرت قراءة إعدادات اللعبة",
+    "invalidPassword": "كلمة المرور غير صحيحة",
+    "passwordNotConfigured": "كلمة مرور المضيف غير مضبوطة"
+  },
+  "media": {
+    "invalidName": "اسم الوسائط غير صالح",
+    "invalidType": "ملف غير مدعوم، ارفع صورة أو ملفا صوتيا أو فيديو",
+    "missingFile": "لم يتم إرسال أي ملف",
+    "notFound": "الوسائط غير موجودة",
+    "tooLarge": "الملف كبير جدا",
+    "uploadFailed": "تعذر رفع الملف"
+  },
+  "notFound": {
+    "back": "العودة إلى الصفحة الرئيسية",
+    "description": "الصفحة التي تبحث عنها غير موجودة.",
+    "title": "الصفحة غير موجودة"
+  },
+  "quizz": {
+    "answerEmpty": "لا يمكن ترك إجابة فارغة",
+    "cooldownTooShort": "يجب أن يكون وقت عرض السؤال 3 ثوان على الأقل",
+    "failedToDelete": "تعذر حذف الاختبار",
+    "failedToSave": "الاختبار غير مكتمل، تأكد أن لكل سؤال عنوانا وإجابة صحيحة واحدة على الأقل",
+    "failedToUpdate": "تعذر تحديث الاختبار",
+    "invalidMediaUrl": "يجب أن يكون رابط الوسائط رابطا صالحا",
+    "maxPointsNegative": "لا يمكن أن تكون النقاط سالبة",
+    "noQuestions": "يجب أن يحتوي الاختبار على سؤال واحد على الأقل",
+    "noSolution": "اختر إجابة صحيحة واحدة على الأقل",
+    "notFound": "الاختبار غير موجود",
+    "penaltyNegative": "لا يمكن أن تكون العقوبة سالبة",
+    "questionEmpty": "لا يمكن ترك السؤال فارغا",
+    "subjectEmpty": "لا يمكن ترك العنوان فارغا",
+    "tooFewAnswers": "يجب أن يحتوي السؤال على إجابتين على الأقل",
+    "tooLarge": "الاختبار كبير جدا",
+    "tooManyAnswers": "لا يمكن أن يحتوي السؤال على أكثر من 4 إجابات",
+    "limit": "وصلت إلى الحد الأقصى من الاختبارات (30). احذف اختبارا لإنشاء آخر.",
+    "estimationInvalidRange": "يجب أن يكون الحد الأقصى أكبر من الحد الأدنى",
+    "estimationSolutionOutOfRange": "يجب أن تكون الإجابة الصحيحة بين الحد الأدنى والحد الأقصى",
+    "estimationStepInvalid": "يجب أن تكون الخطوة أكبر من 0",
+    "estimationMarginNegative": "لا يمكن أن يكون الهامش سالبا",
+    "estimationInvalidOptions": "إعدادات التقدير مفقودة أو غير صالحة",
+    "invalidField": "قيمة غير صالحة في \"{{field}}\"",
+    "invalidOptions": "إعدادات هذا السؤال غير صالحة. غيّر نمط الإجابة لإعادة ضبطها",
+    "invalidQuestion": "يحتوي هذا السؤال على قيمة غير صالحة"
+  },
+  "result": {
+    "notFound": "النتيجة غير موجودة"
+  },
+  "route": {
+    "back": "العودة إلى الصفحة الرئيسية",
+    "description": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+    "title": "حدث خطأ ما"
+  }
+}

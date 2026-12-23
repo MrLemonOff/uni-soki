@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soki brain</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0f1018; color: #e8e8ee; font: 13px system-ui, sans-serif; }
+canvas { display: block; cursor: grab; }
+#info { position: fixed; top: 12px; left: 12px; max-width: 520px; }
+#search { width: 240px; padding: 8px 10px; border: 1px solid #333648; border-radius: 8px; background: #181a26; color: inherit; font: inherit; }
+#name { margin-top: 8px; word-break: break-all; }
+#legend { position: fixed; top: 12px; right: 12px; max-height: calc(100% - 24px); overflow: auto; }
+#legend div { display: flex; align-items: center; gap: 6px; line-height: 1.7; cursor: pointer; }
+#legend i { width: 9px; height: 9px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<div id="info"><input id="search" placeholder="Search a file"><div id="name"></div></div>
+<div id="legend"></div>
+<script>
+const D = __DATA__;
+const colors = D.areas.map((_, i) => `hsl(${(i * 137.5) % 360} 68% 62%)`);
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const nodes = D.n.map(([f, a, d], i) => {
+  const t = (a / D.areas.length) * Math.PI * 2;
+  return { f, a, d, i, x: Math.cos(t) * 420 + Math.random() * 90, y: Math.sin(t) * 420 + Math.random() * 90, vx: 0, vy: 0, near: new Set() };
+});
+D.e.forEach(([a, b]) => { nodes[a].near.add(b); nodes[b].near.add(a); });
+let view = { x: 0, y: 0, k: 0.45 }, hover = null, query = "", area = null, heat = 1, drag = null;
+
+function step() {
+  const centers = D.areas.map(() => ({ x: 0, y: 0, c: 0 }));
+  for (const n of nodes) { const c = centers[n.a]; c.x += n.x; c.y += n.y; c.c++; }
+  for (let i = 0; i < nodes.length; i++) {
+    const p = nodes[i];
+    for (let j = i + 1; j < nodes.length; j++) {
+      const q = nodes[j];
+      let dx = p.x - q.x, dy = p.y - q.y;
+      const d2 = dx * dx + dy * dy + 0.01;
+      if (d2 > 90000) continue;
+      const f = 700 / d2;
+      p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
+    }
+    const c = centers[p.a];
+    p.vx += (c.x / c.c - p.x) * 0.012 - p.x * 0.002;
+    p.vy += (c.y / c.c - p.y) * 0.012 - p.y * 0.002;
+  }
+  for (const [a, b] of D.e) {
+    const p = nodes[a], q = nodes[b];
+    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+    const f = ((len - 70) / len) * 0.006 / Math.sqrt(1 + Math.min(p.d, q.d) / 3);
+    p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
+  }
+  for (const n of nodes) {
+    n.vx *= 0.82; n.vy *= 0.82;
+    n.x += Math.max(-12, Math.min(12, n.vx)) * heat;
+    n.y += Math.max(-12, Math.min(12, n.vy)) * heat;
+  }
+  heat *= 0.992;
+}
+
+const lit = (n) => {
+  if (hover) return n === hover || hover.near.has(n.i);
+  if (query) return n.f.toLowerCase().includes(query);
+  if (area !== null) return n.a === area;
+  return true;
+};
+
+function draw() {
+  const w = (canvas.width = innerWidth), h = (canvas.height = innerHeight);
+  g.translate(w / 2 + view.x, h / 2 + view.y);
+  g.scale(view.k, view.k);
+  g.lineWidth = 0.7 / view.k;
+  for (const [a, b] of D.e) {
+    const p = nodes[a], q = nodes[b];
+    const on = hover ? p === hover || q === hover : lit(p) && lit(q);
+    g.strokeStyle = colors[p.a];
+    g.globalAlpha = on ? (hover ? 0.9 : 0.13) : 0.02;
+    g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
+  }
+  for (const n of nodes) {
+    g.globalAlpha = lit(n) ? 1 : 0.12;
+    g.fillStyle = colors[n.a];
+    g.beginPath(); g.arc(n.x, n.y, 2.5 + Math.sqrt(n.d), 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+function frame() {
+  if (heat > 0.05) step();
+  draw();
+  requestAnimationFrame(frame);
+}
+
+const world = (e) => ({ x: (e.clientX - innerWidth / 2 - view.x) / view.k, y: (e.clientY - innerHeight / 2 - view.y) / view.k });
+canvas.onmousedown = (e) => (drag = { x: e.clientX - view.x, y: e.clientY - view.y });
+onmouseup = () => (drag = null);
+canvas.onmousemove = (e) => {
+  if (drag) { view.x = e.clientX - drag.x; view.y = e.clientY - drag.y; return; }
+  const p = world(e);
+  hover = nodes.find((n) => Math.hypot(n.x - p.x, n.y - p.y) < 4 + Math.sqrt(n.d)) || null;
+  document.getElementById("name").textContent = hover ? `${hover.f} (${hover.near.size} links)` : "";
+};
+canvas.onwheel = (e) => {
+  const before = world(e);
+  view.k = Math.max(0.15, Math.min(5, view.k * (e.deltaY < 0 ? 1.12 : 0.89)));
+  const after = world(e);
+  view.x += (after.x - before.x) * view.k;
+  view.y += (after.y - before.y) * view.k;
+};
+document.getElementById("search").oninput = (e) => (query = e.target.value.trim().toLowerCase());
+D.areas.forEach((a, i) => {
+  const row = document.createElement("div");
+  const dot = document.createElement("i");
+  dot.style.background = colors[i];
+  row.append(dot, a);
+  row.onclick = () => (area = area === i ? null : i);
+  document.getElementById("legend").append(row);
+});
+for (let i = 0; i < 120; i++) step();
+frame();
+</script>
+</body>
+</html>

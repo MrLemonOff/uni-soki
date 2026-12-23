@@ -1,0 +1,125 @@
+{
+  "id": "official-mental-maths",
+  "official": true,
+  "cover": "/quiz/mental-maths.jpg",
+  "gameMode": "quiz",
+  "subject": "Mental maths sprint",
+  "questions": [
+    {
+      "question": "What is 7 x 8?",
+      "answers": [
+        "54",
+        "56",
+        "58",
+        "64"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "What is 15% of 200?",
+      "answers": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "solutions": [
+        2
+      ],
+      "note": "10% of 200 is 20, and 5% is 10, so 15% is 30.",
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "What is 144 / 12?",
+      "answers": [
+        "10",
+        "11",
+        "12",
+        "14"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "What is the square root of 169?",
+      "answers": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "What is 25 x 4 x 3?",
+      "answers": [
+        "200",
+        "250",
+        "300",
+        "350"
+      ],
+      "solutions": [
+        2
+      ],
+      "note": "25 x 4 is 100, then x 3 is 300.",
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "What is 99 + 99?",
+      "answers": [
+        "188",
+        "196",
+        "198",
+        "200"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Which of these are prime numbers?",
+      "answers": [
+        "2",
+        "9",
+        "11",
+        "15"
+      ],
+      "solutions": [
+        0,
+        2
+      ],
+      "note": "9 = 3 x 3 and 15 = 3 x 5, so they are not prime.",
+      "cooldown": 5,
+      "time": 25
+    },
+    {
+      "question": "What is 3/4 as a percentage?",
+      "answers": [
+        "60%",
+        "70%",
+        "75%",
+        "80%"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    }
+  ]
+}

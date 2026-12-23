@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root { --page: #111416; --bar: #1d2022; --text: #e1e2e5; --muted: #bec8d0; --line: #40484d; --primary: #bec8d0; --on-primary: #283238; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { display: grid; place-items: center; padding: 24px; background: var(--page); color: var(--text); font: 400 15px "Segoe UI", Tahoma, system-ui, sans-serif; text-align: center; }
+main { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 420px; width: 100%; }
+img { width: 112px; height: 112px; }
+h1 { font-size: 26px; font-weight: 800; }
+p { color: var(--muted); line-height: 1.6; }
+button { height: 46px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: 700 15px inherit; font-family: inherit; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+[hidden] { display: none !important; }
+.spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--primary); border-radius: 50%; animation: turn .8s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+</style>
+</head>
+<body>
+<main hidden>
+  <img src="icon.png" alt="">
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <div class="spinner" id="spinner"></div>
+  <button type="button" id="retry" hidden></button>
+</main>
+<script>
+const { invoke } = window.__TAURI_INTERNALS__;
+const WORDS = {
+  ar: { opening: "سوكي يفتح", openingText: "لحظة واحدة.", down: "تعذّر الوصول إلى سوكي", downText: "تأكّد من اتصالك ومن أن خادم سوكي يعمل. سنعيد المحاولة تلقائياً.", retry: "حاول من جديد", checking: "جارٍ التحقق" },
+  fr: { opening: "Ouverture de Soki", openingText: "Un instant.", down: "Impossible de joindre Soki", downText: "Vérifie ta connexion et que le serveur Soki est démarré. Nouvel essai automatique.", retry: "Réessayer", checking: "Vérification" },
+  en: { opening: "Opening Soki", openingText: "One moment.", down: "Cannot reach Soki", downText: "Check your connection and that the Soki server is running. We will keep trying.", retry: "Try again", checking: "Checking" },
+};
+const $ = (id) => document.getElementById(id);
+const mode = location.search.slice(1) || "opening";
+let words = WORDS.ar;
+let busy = false;
+
+const retry = async () => {
+  if (busy) return;
+  busy = true;
+  $("retry").disabled = true;
+  $("retry").textContent = words.checking;
+  const up = await invoke("retry").catch(() => false);
+  if (!up) {
+    $("retry").disabled = false;
+    $("retry").textContent = words.retry;
+    busy = false;
+  }
+};
+
+invoke("get_state").then(({ theme }) => {
+  const root = document.documentElement;
+  const lang = WORDS[theme.lang] ? theme.lang : WORDS[navigator.language.slice(0, 2)] ? navigator.language.slice(0, 2) : "ar";
+  words = WORDS[lang];
+  root.lang = lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
+  root.style.colorScheme = theme.dark ? "dark" : "light";
+  for (const [name, value] of Object.entries({ page: theme.page, bar: theme.bar, text: theme.text, muted: theme.muted, line: theme.line, primary: theme.primary, "on-primary": theme.onPrimary })) root.style.setProperty(`--${name}`, value);
+  $("title").textContent = words[mode];
+  $("text").textContent = words[`${mode}Text`];
+  $("retry").textContent = words.retry;
+  $("spinner").hidden = mode !== "opening";
+  $("retry").hidden = mode === "opening";
+  document.querySelector("main").hidden = false;
+  if (mode === "down") setInterval(retry, 4000);
+});
+
+$("retry").onclick = retry;
+</script>
+</body>
+</html>

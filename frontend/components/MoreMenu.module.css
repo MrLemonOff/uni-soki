@@ -1,0 +1,48 @@
+.more {
+  position: relative;
+  flex-shrink: 0;
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 6px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow:
+    0 4px 10px color-mix(in srgb, var(--md-sys-color-shadow) 14%, transparent),
+    0 16px 40px color-mix(in srgb, var(--md-sys-color-shadow) 18%, transparent);
+  transform-origin: top right;
+}
+:global([dir="rtl"]) .menu {
+  transform-origin: top left;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--md-shape-md, 12px);
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+.item:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+.danger {
+  color: var(--md-sys-color-error);
+}
+.danger:hover {
+  background: color-mix(in srgb, var(--md-sys-color-error) 10%, transparent);
+}

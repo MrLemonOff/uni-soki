@@ -1,0 +1,11 @@
+# tools
+
+Uses: theme
+
+- `tools/brain/ask.mjs` (50) 
+- `tools/brain/build.mjs` (130) 
+- `tools/copy-excalidraw-fonts.mjs` (14) 
+- `tools/copy-studio-assets.mjs` (19) 
+- `tools/generate-palettes.mjs` (36) DEFAULT_PALETTE:27 isPalette:28
+- `tools/generate-theme.mjs` (82) 
+- `tools/pdf2md.mjs` (123) 

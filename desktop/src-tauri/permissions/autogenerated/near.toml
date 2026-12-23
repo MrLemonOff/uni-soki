@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-near"
+description = "Enables the near command without any pre-configured scope."
+commands.allow = ["near"]
+
+[[permission]]
+identifier = "deny-near"
+description = "Denies the near command without any pre-configured scope."
+commands.deny = ["near"]

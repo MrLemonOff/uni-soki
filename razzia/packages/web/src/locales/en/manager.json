@@ -1,0 +1,103 @@
+{
+  "configurationsTitle": "Configurations",
+  "logout": "Logout",
+  "passwordPlaceholder": "Password",
+  "quizz": {
+    "create": "Create Quizz",
+    "delete": "Delete quizz",
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+    "deleted": "Quizz deleted",
+    "export": "Export quizz as JSON",
+    "import": "Import quizz from JSON",
+    "none": "No quizz created yet",
+    "notFound": "No quizz found",
+    "pleaseCreate": "Please create a quizz first",
+    "pleaseSelect": "Please select a quizz",
+    "startGame": "Start game",
+    "edit": "Edit quizz",
+    "official": "Official",
+    "questions": "{{count}} question(s)",
+    "invalidFile": "This file is not a valid quiz",
+    "importShort": "Import"
+  },
+  "result": {
+    "delete": "Delete result",
+    "deleteConfirm": "Delete result for \"{{name}}\"? This cannot be undone.",
+    "deleted": "Result deleted",
+    "noAnswer": "No answer",
+    "none": "No results yet, finish a game to see reports here",
+    "paginationOf": " of ",
+    "stats": {
+      "correctAnswers": "Correct answers",
+      "playersAnswered": "Players answered"
+    },
+    "table": {
+      "answered": "Answered",
+      "correct": " Correct",
+      "correctIncorrect": "Correct / Incorrect",
+      "incorrect": " Incorrect",
+      "player": "Player",
+      "points": "Points"
+    },
+    "playerCount": "{{count}} player(s)",
+    "timeLimitSuffix": "s time limit",
+    "estimation": {
+      "answered": "Answered",
+      "withinMargin": "{{value}} ± {{margin}}",
+      "outsideMargin": "Outside the margin",
+      "average": "Average answer: {{value}}"
+    },
+    "sections": {
+      "hosted": "Hosted",
+      "solo": "Solo"
+    },
+    "soloLabel": "Solo",
+    "noneSolo": "No solo games yet. Play a quiz alone and the result will appear here."
+  },
+  "tabs": {
+    "play": "Host a game",
+    "quizz": "Quizz",
+    "results": "Results",
+    "banned": "Banned",
+    "solo": "Play solo"
+  },
+  "studio": {
+    "title": "Arena studio",
+    "subtitle": "Pick a quiz, host it live and see how your players did.",
+    "pickTitle": "Choose a quiz to host",
+    "pickHint": "Tap a card, then start the game. Players join with the PIN or the QR code.",
+    "libraryTitle": "Your quizzes",
+    "libraryHint": "Create, import or edit the quizzes you host.",
+    "resultsTitle": "Finished games",
+    "resultsHint": "Open a game to see every answer."
+  },
+  "banned": {
+    "title": "Banned players",
+    "hint": "Players you banned cannot join your games until you unban them.",
+    "none": "Nobody is banned. Use the ban button next to a player in the lobby.",
+    "unban": "Unban",
+    "unbanned": "Player unbanned",
+    "since": "Banned on {{date}}"
+  },
+  "solo": {
+    "pickTitle": "Choose a quiz to play alone",
+    "pickHint": "Play at your own pace. Nobody joins, there is no leaderboard, and your result is saved in Results.",
+    "start": "Start solo",
+    "loading": "Loading the quiz",
+    "failed": "This quiz could not be opened.",
+    "back": "Back to the studio",
+    "quit": "Quit",
+    "finished": "Quiz finished",
+    "score": "Score",
+    "correct": "Correct",
+    "accuracy": "Accuracy",
+    "again": "Play again",
+    "questionOf": "Question {{n}} of {{total}}",
+    "right": "Correct",
+    "wrong": "Not quite",
+    "timeUp": "Time is up",
+    "next": "Next question",
+    "seeResults": "See results",
+    "estimation": "The answer was {{value}}. You said {{given}}."
+  }
+}

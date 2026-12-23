@@ -1,0 +1,242 @@
+.screen {
+  min-height: 100svh;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 64px;
+  padding: 0 max(16px, calc((100% - 860px) / 2));
+  background: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  max-width: 860px;
+  margin: 16px auto 0;
+  padding: 4px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-full);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  isolation: isolate;
+  transition: color 150ms linear;
+}
+.tab:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+}
+.tab[aria-current="page"] {
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+}
+.tabPill {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--md-sys-color-secondary-container);
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.docIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 18px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--md-shape-xl, 28px);
+  background: var(--md-sys-color-surface-container);
+}
+
+.toc {
+  padding: 16px 20px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl, 28px);
+}
+.toc ol {
+  margin: 8px 0 0;
+  padding-inline-start: 0;
+  list-style: none;
+  columns: 2 240px;
+  column-gap: 24px;
+}
+.toc li {
+  padding: 3px 0;
+  break-inside: avoid;
+}
+.toc a {
+  color: var(--md-sys-color-primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-margin-top: 80px;
+}
+.section p {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 22px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.section li::marker {
+  color: var(--md-sys-color-primary);
+}
+
+.fill {
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 16px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th,
+.table td {
+  padding: 10px 14px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.table th {
+  background: var(--md-sys-color-surface-container);
+  font-weight: 700;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.table code {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 599px) {
+  .tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .tabs > * {
+    flex: 1 0 auto;
+    text-align: center;
+  }
+  .tableWrap {
+    overflow: visible;
+  }
+  .table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 12px;
+  }
+  .table th,
+  .table td {
+    padding: 8px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 599px) {
+  .screen {
+    overflow-wrap: anywhere;
+  }
+  .screen code {
+    white-space: normal;
+  }
+}

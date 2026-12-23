@@ -1,0 +1,160 @@
+import clsx from "clsx"
+import { CircleQuestionMark, Image, Video } from "lucide-react"
+import { useState } from "react"
+import { useTranslation } from "react-i18next"
+import useSound from "use-sound"
+import type { QuestionMediaType } from "@razzia/common/types/game"
+import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
+import { EVENTS, MEDIA_TYPES, NO_TIME_LIMIT } from "@razzia/common/constants"
+import QuestionMedia from "@razzia/web/components/QuestionMedia"
+import QuestionDialog from "@razzia/web/features/game/components/QuestionDialog"
+import {
+  useEvent,
+  useSocket,
+} from "@razzia/web/features/game/contexts/socket-context"
+import { usePlayerStore } from "@razzia/web/features/game/stores/player"
+import { SFX } from "@razzia/web/features/game/utils/constants"
+import { QUESTION_REGISTRY } from "@razzia/web/features/questions"
+import useScreenSize from "@razzia/web/hooks/useScreenSize"
+
+const MOBILE_BREAKPOINT = 640
+
+interface Props {
+  data: CommonStatusDataMap["SELECT_ANSWER"]
+}
+
+const Answers = ({
+  data: {
+    question,
+    answers,
+    media,
+    time,
+    totalPlayer,
+    questionType,
+    options,
+    answersOnly,
+  },
+}: Props) => {
+  const { socket } = useSocket()
+  const { player, gameId } = usePlayerStore()
+
+  const [cooldown, setCooldown] = useState(time)
+  const [totalAnswer, setTotalAnswer] = useState(0)
+  const { t } = useTranslation()
+  const { width } = useScreenSize()
+
+  const popupMedia: QuestionMediaType[] = [MEDIA_TYPES.IMAGE, MEDIA_TYPES.VIDEO]
+  const isPopupMedia = popupMedia.includes(media?.type)
+  const showAnswersOnly = Boolean(player) && answersOnly
+  const showMediaInPopup =
+    Boolean(player) && width < MOBILE_BREAKPOINT && isPopupMedia
+
+  const [sfxPop] = useSound(SFX.ANSWERS.SOUND, {
+    volume: 0.1,
+  })
+
+  const handleSubmit = (answerKeys: number[]) => {
+    if (!player || !gameId) {
+      return
+    }
+
+    socket.emit(EVENTS.PLAYER.SELECTED_ANSWER, {
+      gameId,
+      data: {
+        answerKeys,
+      },
+    })
+    sfxPop()
+  }
+
+  useEvent(EVENTS.GAME.COOLDOWN, (sec) => {
+    setCooldown(sec)
+  })
+
+  useEvent(EVENTS.GAME.PLAYER_ANSWER, (count) => {
+    setTotalAnswer(count)
+    sfxPop()
+  })
+
+  const { AnswerComponent } = QUESTION_REGISTRY[questionType]
+
+  const MediaIcon = media?.type === MEDIA_TYPES.VIDEO ? Video : Image
+
+  return (
+    <div className="flex h-full flex-1 flex-col justify-between">
+      {showAnswersOnly ? (
+        <>
+          <QuestionDialog
+            question={question}
+            media={isPopupMedia ? media : undefined}
+            label={t("game:question.show")}
+            className="absolute top-4 end-4 flex size-11 items-center justify-center rounded-md bg-card text-on-card hover:bg-accent"
+            showQuestion
+          >
+            <CircleQuestionMark className="size-6" />
+          </QuestionDialog>
+
+          {media?.type === MEDIA_TYPES.AUDIO && (
+            <div className="flex justify-center">
+              <QuestionMedia media={media} alt={question} />
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="mx-auto inline-flex h-full min-h-0 w-full max-w-7xl flex-1 flex-col items-center justify-center gap-5">
+          <h2 className="text-center text-2xl font-bold text-on-page md:text-4xl lg:text-5xl">
+            {question}
+          </h2>
+
+          {showMediaInPopup ? (
+            <QuestionDialog
+              question={question}
+              media={media}
+              className="flex items-center gap-2 rounded-lg bg-card px-4 py-2 font-bold text-on-card drop-shadow-md hover:bg-accent"
+            >
+              <MediaIcon className="size-5" />
+              {t(
+                media?.type === MEDIA_TYPES.VIDEO
+                  ? "game:media.showVideo"
+                  : "game:media.showImage",
+              )}
+            </QuestionDialog>
+          ) : (
+            <QuestionMedia media={media} alt={question} />
+          )}
+        </div>
+      )}
+
+      <div className={clsx({ "flex flex-1 flex-col": showAnswersOnly })}>
+        <div className="mx-auto mb-4 flex w-full max-w-7xl justify-between gap-1 px-2 text-lg font-bold text-on-card md:text-xl">
+          {time !== NO_TIME_LIMIT && (
+            <div className="flex flex-col items-center rounded-lg bg-chip px-4 text-lg font-bold">
+              <span className="translate-y-1 text-sm">
+                {t("game:hud.time")}
+              </span>
+              <span>{cooldown}</span>
+            </div>
+          )}
+          <div className="flex flex-col items-center rounded-lg bg-chip px-4 text-lg font-bold">
+            <span className="translate-y-1 text-sm">
+              {t("game:hud.answers")}
+            </span>
+            <span>
+              {totalAnswer}/{totalPlayer}
+            </span>
+          </div>
+        </div>
+
+        <AnswerComponent
+          answers={answers}
+          options={options}
+          onSubmit={handleSubmit}
+          readOnly={!player}
+          fill={showAnswersOnly}
+        />
+      </div>
+    </div>
+  )
+}
+
+export default Answers

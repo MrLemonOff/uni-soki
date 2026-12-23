@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">تعذر الوصول إلى سوكي</string>
+    <string name="offline_body">تحقق من الاتصال ثم أعد المحاولة.</string>
+    <string name="saved">تم الحفظ: %1$s</string>
+    <string name="save_failed">تعذر حفظ الملف.</string>
+    <string name="update_title">سوكي يحتاج إلى تحديث</string>
+    <string name="old_webview_body">يعرض هذا الهاتف المواقع بنسخة قديمة من Android System WebView أو Chrome. حدثها لاستعمال سوكي.</string>
+    <string name="old_android_body">نسخة أندرويد هذه قديمة جدا لعرض سوكي بشكل سليم. يحتاج سوكي إلى أندرويد 7 أو أحدث.</string>
+    <string name="update_now">تحديث</string>
+    <string name="open_anyway">افتح على أي حال</string>
+    <string name="retry">أعد المحاولة</string>
+</resources>

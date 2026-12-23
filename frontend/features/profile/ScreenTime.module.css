@@ -1,0 +1,234 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-bottom: 24px;
+}
+.head h1 {
+  margin: 4px 0 0;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--md-sys-color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--md-shape-xl);
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant);
+}
+.panel h2,
+.panel p {
+  margin: 0;
+}
+.donut {
+  position: relative;
+  width: min(240px, 100%);
+  align-self: center;
+}
+.donut svg {
+  display: block;
+  width: 100%;
+  transform: rotate(-90deg);
+}
+.track {
+  stroke: var(--md-sys-color-surface-container-highest);
+}
+.donutInner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+.donutInner b {
+  font-size: 30px;
+  line-height: 1.2;
+}
+.change {
+  align-self: center;
+  padding: 6px 14px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 13px;
+  font-weight: 700;
+}
+.chart {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 150px;
+}
+.chart[data-view="day"] {
+  gap: 2px;
+}
+.col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+}
+.col:disabled {
+  cursor: default;
+}
+.barWrap {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-highest);
+}
+.bar {
+  width: 100%;
+  border-radius: 8px;
+  background: var(--md-sys-color-primary);
+  transition: height 0.35s ease;
+}
+.col small {
+  height: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.col[data-on] small {
+  color: var(--md-sys-color-primary);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--h);
+}
+.name {
+  font-weight: 700;
+}
+.time {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.meter {
+  grid-column: 2 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--md-sys-color-surface-container-highest);
+}
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--h);
+}
+.calHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.calTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-transform: capitalize;
+  --mascot-ink: var(--md-sys-color-on-surface);
+  --mascot-paper: var(--md-sys-color-surface-container-lowest);
+}
+.calCat {
+  width: 56px;
+  height: auto;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.calDay {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.calCell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--md-sys-color-primary) var(--w), var(--md-sys-color-surface-container-highest));
+  color: var(--md-sys-color-on-surface);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.calCell[data-today] {
+  box-shadow: inset 0 0 0 2px var(--app-streak);
+}
+.calCell[data-selected] {
+  box-shadow: 0 0 0 2.5px var(--md-sys-color-on-surface);
+}
+.calCell:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

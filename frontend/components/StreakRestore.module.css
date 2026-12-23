@@ -1,0 +1,21 @@
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--md-shape-lg);
+  background: var(--app-streak-soft);
+  color: var(--app-streak-ink);
+  text-align: start;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+  color: var(--md-sys-color-on-surface);
+}

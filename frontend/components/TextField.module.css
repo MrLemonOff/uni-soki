@@ -1,0 +1,144 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  --float-ease: cubic-bezier(0.3, 1.35, 0.5, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  border-radius: var(--md-shape-lg);
+  background: var(--field-bg, var(--md-sys-color-surface-container-lowest));
+  transition: background-color 200ms var(--ease-emphasized);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 58px;
+  padding: 0 18px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+  caret-color: var(--md-sys-color-primary);
+  resize: none;
+}
+.input[dir="ltr"] {
+  text-align: left;
+}
+:global([dir="rtl"]) .input[dir="ltr"] {
+  text-align: right;
+}
+.multiline {
+  align-items: flex-start;
+}
+.multiline .input {
+  height: auto;
+  min-height: 96px;
+  padding: 18px;
+  line-height: 24px;
+}
+
+.outline {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant);
+  transition: box-shadow 240ms var(--ease-emphasized);
+}
+.field:hover .outline {
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline);
+}
+.input:focus ~ .outline {
+  box-shadow: inset 0 0 0 2.5px var(--md-sys-color-primary);
+}
+.field[data-error] .outline {
+  box-shadow: inset 0 0 0 2.5px var(--md-sys-color-error);
+}
+
+.label {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 14px;
+  top: 29px;
+  max-width: calc(100% - 28px);
+  padding: 0 6px;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: right center;
+  transition: transform 320ms var(--float-ease);
+}
+:global([dir="ltr"]) .label {
+  transform-origin: left center;
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  inset: 0 0;
+  z-index: -1;
+  border-radius: 6px;
+  background: linear-gradient(
+    to bottom,
+    var(--field-label-bg, var(--md-sys-color-surface-container-low)) 50%,
+    var(--field-bg, var(--md-sys-color-surface-container-lowest)) 50%
+  );
+  transform: scaleX(0);
+  transition: transform 220ms var(--ease-emphasized);
+}
+
+.labelText {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--md-sys-color-on-surface-variant);
+  transition: color 240ms var(--ease-emphasized);
+}
+
+.input:focus ~ .label,
+.input:not(:placeholder-shown) ~ .label {
+  transform: translateY(calc(-50% - 29px)) scale(0.8);
+}
+.input:focus ~ .label::before,
+.input:not(:placeholder-shown) ~ .label::before {
+  transform: scaleX(1);
+  transition-delay: 60ms;
+}
+.input:focus ~ .label .labelText {
+  color: var(--md-sys-color-primary);
+}
+.field[data-error] .labelText {
+  color: var(--md-sys-color-error);
+}
+
+.trailing {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 6px;
+}
+
+.support {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 16px 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--md-sys-color-on-surface-variant);
+  overflow: hidden;
+}
+.supportError {
+  color: var(--md-sys-color-error);
+}

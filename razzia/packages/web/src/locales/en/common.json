@@ -1,0 +1,20 @@
+{
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "connecting": "Connecting...",
+  "delete": "Delete",
+  "exit": "Exit",
+  "exitFullscreen": "Exit fullscreen",
+  "fullscreen": "Fullscreen",
+  "loading": "Loading...",
+  "next": "Next",
+  "save": "Save",
+  "seconds": "sec",
+  "skip": "Skip",
+  "submit": "Submit",
+  "close": "Close",
+  "previous": "Previous",
+  "joinGame": "Join a game",
+  "hostGame": "Host a game",
+  "playSolo": "Play solo"
+}

@@ -1,0 +1,43 @@
+import { deleteUser } from "./users.js";
+import { deleteUserSessions } from "./sessions.js";
+import { deleteUploadFile } from "./avatars.js";
+import { deleteScreenTime } from "../activity/screenTime.js";
+import { deleteUserBoards } from "../boards/boards.js";
+import { deletePlanner } from "../planner/planner.js";
+import { clearNotifications } from "../notifications/notifications.js";
+import { deleteCourseProgress } from "../courses/progress.js";
+import { deleteStudyHistory } from "./studyHistory.js";
+import { deleteStudyDays } from "../activity/studyDays.js";
+import { deleteUserMessages } from "../messages/messages.js";
+import { deleteUserFriends } from "../social/friends.js";
+import { deletePrivacyData } from "../messages/privacy.js";
+import { deleteChallengeData } from "../challenges/challenges.js";
+import { deleteUserDuels } from "../challenges/duels.js";
+import { deleteAiData } from "../ai/store.js";
+import { deleteUserKeys } from "../ai/keys.js";
+import { deleteUserBoardChats } from "../ai/boardChat.js";
+import { deleteUserArena } from "../arena/data.js";
+import { deleteUserPush } from "../notifications/webpush.js";
+
+export async function deleteAccount(user) {
+  await deleteUserPush(user.id);
+  await deleteUser(user.id);
+  await deleteUserSessions(user.id);
+  await deleteScreenTime(user.id);
+  await deleteUserBoards(user.id);
+  await deletePlanner(user.id);
+  await deleteUserMessages(user.id);
+  await deleteUserFriends(user.id);
+  await deletePrivacyData(user.id);
+  await deleteChallengeData(user.id);
+  await deleteUserDuels(user.id);
+  await clearNotifications(user.id);
+  await deleteCourseProgress(user.id);
+  await deleteStudyHistory(user.id);
+  await deleteStudyDays(user.id);
+  await deleteAiData(user.id);
+  await deleteUserKeys(user.id);
+  await deleteUserBoardChats(user.id);
+  await deleteUserArena(user.id);
+  await deleteUploadFile(user.avatar);
+}

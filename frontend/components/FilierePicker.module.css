@@ -1,0 +1,125 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--md-shape-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-emphasized), border-color 0.2s var(--ease-emphasized), color 0.2s var(--ease-emphasized);
+}
+
+.chip:hover {
+  background: var(--md-sys-color-surface-container);
+}
+
+.chip:focus-visible,
+.option:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.chip[data-selected] {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.chip[data-has]:not([data-selected])::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+  border-radius: var(--md-shape-lg);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-emphasized), border-color 0.2s var(--ease-emphasized), color 0.2s var(--ease-emphasized);
+}
+
+.option:hover {
+  background: var(--md-sys-color-surface-container);
+}
+
+.option[data-selected] {
+  background: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  opacity: 0;
+  transform: scale(0.6);
+  color: var(--md-sys-color-primary);
+  transition: opacity 0.2s var(--ease-emphasized), transform 0.2s var(--ease-emphasized);
+}
+
+.option[data-selected] .check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.soon {
+  margin-inline-start: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+@media (max-width: 599px) {
+  .option {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}

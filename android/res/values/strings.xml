@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">Cannot reach Soki</string>
+    <string name="offline_body">Check your connection, then try again.</string>
+    <string name="saved">Saved: %1$s</string>
+    <string name="save_failed">The file could not be saved.</string>
+    <string name="update_title">Soki needs an update</string>
+    <string name="old_webview_body">This phone shows websites with an old version of Android System WebView or Chrome. Update it to use Soki.</string>
+    <string name="old_android_body">This version of Android is too old to show Soki properly. Soki needs Android 7 or newer.</string>
+    <string name="update_now">Update</string>
+    <string name="open_anyway">Open anyway</string>
+    <string name="retry">Try again</string>
+</resources>

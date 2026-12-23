@@ -1,0 +1,123 @@
+{
+  "id": "official-geo-maroc",
+  "official": true,
+  "cover": "/quiz/geo-maroc.jpg",
+  "gameMode": "quiz",
+  "subject": "Géographie du Maroc",
+  "questions": [
+    {
+      "question": "Quelle est la capitale du Maroc ?",
+      "answers": [
+        "Casablanca",
+        "Rabat",
+        "Marrakech",
+        "Fès"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Quel est le plus haut sommet du Maroc ?",
+      "answers": [
+        "Le Toubkal",
+        "Le Mont Tidghine",
+        "Le Jbel Siroua",
+        "Le Jbel Bani"
+      ],
+      "solutions": [
+        0
+      ],
+      "note": "Le Toubkal culmine à environ 4 167 mètres.",
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Quel océan borde le Maroc à l'ouest ?",
+      "answers": [
+        "L'océan Indien",
+        "L'océan Atlantique",
+        "L'océan Pacifique",
+        "L'océan Arctique"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Quelles villes sont sur la côte atlantique ?",
+      "answers": [
+        "Casablanca",
+        "Fès",
+        "Agadir",
+        "Marrakech"
+      ],
+      "solutions": [
+        0,
+        2
+      ],
+      "cooldown": 5,
+      "time": 25
+    },
+    {
+      "question": "Quel détroit sépare le Maroc de l'Espagne ?",
+      "answers": [
+        "Le détroit de Gibraltar",
+        "Le Bosphore",
+        "Le détroit d'Ormuz",
+        "Le détroit de Malacca"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Quelle ville est surnommée la ville bleue ?",
+      "answers": [
+        "Tétouan",
+        "Essaouira",
+        "Chefchaouen",
+        "Ifrane"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Quelle chaîne de montagnes traverse le centre du pays ?",
+      "answers": [
+        "Le Haut Atlas",
+        "Les Alpes",
+        "Les Pyrénées",
+        "L'Oural"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Quel grand désert touche le sud-est du Maroc ?",
+      "answers": [
+        "Le Gobi",
+        "Le Kalahari",
+        "Le Sahara",
+        "L'Atacama"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    }
+  ]
+}

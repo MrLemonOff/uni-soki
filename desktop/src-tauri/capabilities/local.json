@@ -1,0 +1,23 @@
+{
+  "capabilities": [
+    {
+      "identifier": "bar",
+      "webviews": ["bar"],
+      "permissions": [
+        "core:window:allow-start-dragging",
+        "core:window:allow-internal-toggle-maximize",
+        "core:window:allow-toggle-maximize",
+        "core:window:allow-minimize",
+        "core:window:allow-close",
+        "core:window:allow-is-maximized",
+        "allow-nav",
+        "allow-get-state"
+      ]
+    },
+    {
+      "identifier": "offline",
+      "webviews": ["site"],
+      "permissions": ["allow-get-state", "allow-retry"]
+    }
+  ]
+}

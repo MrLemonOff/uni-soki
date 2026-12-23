@@ -1,0 +1,20 @@
+{
+  "cancel": "Annuler",
+  "confirm": "Confirmer",
+  "connecting": "Connexion...",
+  "delete": "Supprimer",
+  "exit": "Quitter",
+  "exitFullscreen": "Quitter le plein écran",
+  "fullscreen": "Plein écran",
+  "loading": "Chargement...",
+  "next": "Suivant",
+  "save": "Enregistrer",
+  "seconds": "sec",
+  "skip": "Passer",
+  "submit": "Valider",
+  "close": "Fermer",
+  "previous": "Précédent",
+  "joinGame": "Rejoindre une partie",
+  "hostGame": "Animer une partie",
+  "playSolo": "Jouer seul"
+}

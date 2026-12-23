@@ -1,0 +1,32 @@
+{
+  "name": "sokidoki",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3300",
+    "build": "next build",
+    "start": "next start -p 3300",
+    "theme": "node tools/generate-theme.mjs",
+    "palettes": "node tools/generate-palettes.mjs",
+    "mascot": "node mascot-studio/server.mjs",
+    "excalidraw-fonts": "node tools/copy-excalidraw-fonts.mjs",
+    "postinstall": "node tools/copy-excalidraw-fonts.mjs && node tools/copy-studio-assets.mjs",
+    "studio-assets": "node tools/copy-studio-assets.mjs",
+    "arena": "node razzia/start.mjs",
+    "arena:build": "npx -y pnpm@11.28.7 --dir razzia install --ignore-scripts && npx -y pnpm@11.28.7 --dir razzia rebuild esbuild && npx -y pnpm@11.28.7 --dir razzia -r run build"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "jsxgraph": "^1.14.4",
+    "katex": "^0.19.1",
+    "mathlive": "^0.111.4",
+    "motion": "^14.14.0",
+    "next": "^16.5.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "^0.3.0"
+  }
+}

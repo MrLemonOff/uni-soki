@@ -1,0 +1,9 @@
+.badge {
+  display: inline-block;
+  flex: none;
+  margin-inline-start: 4px;
+  background: var(--md-sys-color-primary);
+  vertical-align: -0.15em;
+  -webkit-mask: url("/brand/admin-badge.png") center / contain no-repeat;
+  mask: url("/brand/admin-badge.png") center / contain no-repeat;
+}

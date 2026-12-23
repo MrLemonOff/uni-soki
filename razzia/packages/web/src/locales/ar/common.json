@@ -1,0 +1,20 @@
+{
+  "cancel": "إلغاء",
+  "confirm": "تأكيد",
+  "connecting": "جار الاتصال...",
+  "delete": "حذف",
+  "exit": "خروج",
+  "exitFullscreen": "الخروج من ملء الشاشة",
+  "fullscreen": "ملء الشاشة",
+  "loading": "جار التحميل...",
+  "next": "التالي",
+  "save": "حفظ",
+  "seconds": "ث",
+  "skip": "تخطي",
+  "submit": "إرسال",
+  "close": "إغلاق",
+  "previous": "السابق",
+  "joinGame": "انضم إلى لعبة",
+  "hostGame": "أنشئ لعبة",
+  "playSolo": "اللعب منفرداً"
+}

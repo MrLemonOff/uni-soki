@@ -1,0 +1,592 @@
+.page {
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 0 32px;
+}
+
+.profileCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--md-shape-xl);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  text-decoration: none;
+  transition: transform 300ms var(--ease-spring);
+}
+.profileCard:active {
+  transform: scale(0.98);
+  transition-duration: 90ms;
+}
+.profileCard .muted {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  padding: 0 16px;
+  color: var(--md-sys-color-primary);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--md-shape-xl);
+  background: var(--md-sys-color-surface-container-low);
+}
+.card > * + * {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.dangerCard {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--md-sys-color-error) 40%, transparent);
+}
+.dangerText {
+  color: var(--md-sys-color-error) !important;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  text-align: start;
+}
+.clickable {
+  cursor: pointer;
+  transition: background-color 150ms linear;
+}
+.clickable:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, transparent);
+}
+.clickable:active {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 9%, transparent);
+}
+
+.rowIcon {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowAction {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.chevron {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stackRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.rowHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--md-shape-full);
+  background: var(--app-success-container);
+  color: var(--app-on-success-container);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sectionAction {
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+}
+
+.loadingRow {
+  padding: 20px 16px;
+}
+.skeleton {
+  display: block;
+  height: 32px;
+  border-radius: var(--md-shape-md);
+  background: linear-gradient(
+    90deg,
+    var(--md-sys-color-surface-container-high) 0%,
+    var(--md-sys-color-surface-container-highest) 50%,
+    var(--md-sys-color-surface-container-high) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0 0; }
+  50% { background-position: -100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+.logout {
+  margin-top: 4px;
+}
+
+.logout button {
+  transition: color 150ms linear, box-shadow 150ms linear, background-color 150ms linear, transform 120ms ease;
+}
+.logout button:hover:not(:disabled),
+.logout button:focus-visible {
+  background: color-mix(in srgb, var(--md-sys-color-error) 10%, var(--md-sys-color-surface-container-lowest));
+  color: var(--md-sys-color-error);
+  box-shadow:
+    inset 0 0 0 2px var(--md-sys-color-error),
+    0 var(--lip) 0 color-mix(in srgb, var(--md-sys-color-error) 55%, black);
+}
+.logout button:active:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-error), 0 0 0 transparent;
+}
+
+.dialogForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+.langOption {
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  
+  .langOption > :first-child {
+    display: none !important; 
+  }
+}
+
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 12px 6px;
+}
+.swatchItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  -webkit-tap-highlight-color: transparent;
+}
+.swatch {
+  --p: var(--pl);
+  --t: var(--tl);
+  --s: var(--sl);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--p) 0%, var(--p) 48%, var(--t) 100%);
+  box-shadow:
+    0 0 0 3px var(--md-sys-color-surface-container-low),
+    0 0 0 4.5px var(--md-sys-color-outline-variant);
+  transition: box-shadow 200ms var(--ease-emphasized);
+}
+:global(:root[data-theme="dark"]) .swatch {
+  --p: var(--pd);
+  --t: var(--td);
+  --s: var(--sd);
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .swatch {
+    --p: var(--pd);
+    --t: var(--td);
+    --s: var(--sd);
+  }
+}
+.swatchItem:hover .swatch {
+  box-shadow:
+    0 0 0 3px var(--md-sys-color-surface-container-low),
+    0 0 0 4.5px var(--md-sys-color-on-surface-variant);
+}
+.swatch[data-selected] {
+  box-shadow:
+    0 0 0 3px var(--md-sys-color-surface-container-low),
+    0 0 0 6px var(--md-sys-color-on-surface);
+}
+.swatchCheck {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--s);
+  color: var(--p);
+}
+.swatchName {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swatchItem[aria-checked="true"] .swatchName {
+  color: var(--md-sys-color-on-surface);
+}
+
+.swatchCustom {
+  background-size: cover;
+}
+
+.customEditor {
+  overflow: hidden;
+}
+.customInner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px;
+  margin-top: 4px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container);
+}
+.customPreview {
+  display: flex;
+  gap: 10px;
+  height: 132px;
+  padding: 12px;
+  border-radius: var(--md-shape-md);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+}
+.mockSide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+  width: 54px;
+  padding: 10px 8px;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-sys-color-surface-container-low);
+}
+.mockSide i {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--md-sys-color-outline-variant);
+}
+.mockSide i:first-child {
+  background: var(--md-sys-color-primary);
+}
+.mockMain {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+.mockCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-sys-color-surface-container);
+}
+.mockCard b {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--md-sys-color-on-surface-variant);
+  opacity: 0.45;
+}
+.mockCard b:last-of-type {
+  width: 60%;
+}
+.mockBtn {
+  display: block;
+  width: 56%;
+  height: 22px;
+  margin-top: 4px;
+  border-radius: 99px;
+  background: var(--md-sys-color-primary);
+}
+.customColors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.colorField {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--md-shape-md);
+  background: var(--md-sys-color-surface-container-high);
+}
+.colorDot {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.5), 0 0 0 1px var(--md-sys-color-outline-variant);
+  overflow: hidden;
+  cursor: pointer;
+}
+.colorDot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.colorText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.hexInput {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.hexInput:focus {
+  color: var(--md-sys-color-on-surface);
+}
+.stopRemove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+}
+.stopRemove:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+.customActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}.angleField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.angleHead {
+  display: flex;
+  justify-content: space-between;
+}
+.range {
+  width: 100%;
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--md-sys-color-primary) var(--range-fill),
+    var(--md-sys-color-surface-container-highest) var(--range-fill)
+  );
+  appearance: none;
+  outline-offset: 6px;
+}
+:global([dir="rtl"]) .range {
+  direction: ltr;
+}
+.range::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--md-sys-color-surface-container);
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  appearance: none;
+  cursor: grab;
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--md-sys-color-surface-container);
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  cursor: grab;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 10px;
+}
+.preset {
+  height: 40px;
+  border: 0;
+  border-radius: var(--md-shape-md);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.blockedList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blockedItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.blockedWho {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px;
+  border-radius: var(--md-shape-md);
+  color: inherit;
+  text-decoration: none;
+}
+
+.blockedWho:hover {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.frozenBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+.frozenRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+.frozenRow .rowText {
+  flex-basis: 55%;
+}
+.frozenIcon {
+  flex-shrink: 0;
+}
+
+.visions {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+}
+.visions .swatchName {
+  text-align: center;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.visionFill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#e53935 0 25%, #fdd835 0 50%, #43a047 0 75%, #1e88e5 0);
+}
+.swatch[data-vision-swatch="inverted"] .visionFill {
+  filter: invert(1);
+}
+.swatch[data-vision-swatch="protanopia"] .visionFill {
+  filter: url(#soki-vision-protanopia);
+}
+.swatch[data-vision-swatch="deuteranopia"] .visionFill {
+  filter: url(#soki-vision-deuteranopia);
+}
+.swatch[data-vision-swatch="tritanopia"] .visionFill {
+  filter: url(#soki-vision-tritanopia);
+}
+.swatch[data-vision-swatch="contrast"] .visionFill {
+  background: conic-gradient(#000 0 50%, #fff 0);
+}
+.visionCheck {
+  position: relative;
+  background: #fff;
+  color: #000;
+}

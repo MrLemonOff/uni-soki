@@ -1,0 +1,123 @@
+{
+  "id": "official-physics-basics",
+  "official": true,
+  "cover": "/quiz/physics-basics.jpg",
+  "gameMode": "quiz",
+  "subject": "Physics basics",
+  "questions": [
+    {
+      "question": "What is the SI unit of force?",
+      "answers": [
+        "Joule",
+        "Newton",
+        "Watt",
+        "Pascal"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "About how fast does light travel in a vacuum?",
+      "answers": [
+        "3 x 10^8 m/s",
+        "3 x 10^6 m/s",
+        "3 x 10^5 m/s",
+        "3 x 10^10 m/s"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "What is the formula of kinetic energy?",
+      "answers": [
+        "m x v",
+        "1/2 x m x v^2",
+        "m x g x h",
+        "m / v"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Which of these are vector quantities?",
+      "answers": [
+        "Velocity",
+        "Mass",
+        "Force",
+        "Temperature"
+      ],
+      "solutions": [
+        0,
+        2
+      ],
+      "note": "A vector has a direction as well as a size.",
+      "cooldown": 5,
+      "time": 25
+    },
+    {
+      "question": "What does Ohm's law say?",
+      "answers": [
+        "U = R x I",
+        "U = R / I",
+        "I = U x R",
+        "R = U x I"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "What is the unit of frequency?",
+      "answers": [
+        "Hertz",
+        "Tesla",
+        "Coulomb",
+        "Henry"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "What is the acceleration of gravity on Earth, about?",
+      "answers": [
+        "1.6 m/s2",
+        "9.8 m/s2",
+        "3.7 m/s2",
+        "24 m/s2"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Which particle carries a negative charge?",
+      "answers": [
+        "Proton",
+        "Neutron",
+        "Electron",
+        "Photon"
+      ],
+      "solutions": [
+        2
+      ],
+      "cooldown": 5,
+      "time": 15
+    }
+  ]
+}

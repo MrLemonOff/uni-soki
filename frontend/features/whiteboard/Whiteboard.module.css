@@ -1,0 +1,116 @@
+.page {
+  height: 100svh;
+}
+
+@media (max-width: 899px) {
+  .page {
+    height: calc(100svh - 80px - env(safe-area-inset-bottom));
+  }
+}
+
+.board {
+  position: relative;
+  height: 100%;
+  background: #ffffff;
+  isolation: isolate;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #5c5c5c;
+  background: #ffffff;
+  font-family: system-ui, sans-serif;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e3e2fe;
+  border-top-color: #6965db;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.board[data-theme="dark"],
+.board[data-theme="dark"] .loading {
+  background: #121212;
+  color: #b8b8c0;
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 2.25rem;
+  padding: 0 10px;
+  border-radius: var(--border-radius-lg, 0.5rem);
+  color: var(--color-gray-60, #5c5c5c);
+  font-family: var(--ui-font);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.status[data-state="saved"] {
+  color: #2f9e44;
+}
+.status[data-state="error"],
+.status[data-state="tooBig"] {
+  color: #e03131;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary, #6965db);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 2.25rem;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--border-radius-lg, 0.5rem);
+  background: var(--island-bg-color, #fff);
+  box-shadow: var(--shadow-island);
+  color: var(--text-primary-color, #1b1b1f);
+  font-family: var(--ui-font);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.backBtn:hover {
+  background: var(--button-hover-bg, #f1f0ff);
+}
+
+@media (max-width: 1100px) {
+  .statusText {
+    display: none;
+  }
+}

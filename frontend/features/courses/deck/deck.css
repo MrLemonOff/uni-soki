@@ -1,0 +1,767 @@
+.sdeck {
+  max-width: 100%;
+}
+
+.sdeck .deck-view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f5f9f7;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  outline: none;
+  direction: ltr;
+}
+
+.sdeck .deck-view:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+.sdeck .deck-view:fullscreen {
+  border-radius: 0;
+}
+
+.sdeck .deck-start {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: rgba(245, 249, 247, 0.55);
+  cursor: pointer;
+}
+
+.sdeck .deck-start svg {
+  width: 84px;
+  height: 84px;
+  padding: 22px 18px 22px 26px;
+  border-radius: 50%;
+  background: #006b5d;
+  box-shadow: 0 10px 30px rgba(0, 80, 60, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.sdeck .deck-start:hover svg {
+  transform: scale(1.08);
+}
+
+.sdeck .deck-start .fillc {
+  fill: #fff;
+  stroke: none;
+}
+
+.sdeck .deck-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sdeck .deck-bar button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.sdeck .deck-bar button:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  transform: translateY(-1px);
+}
+
+.sdeck .deck-bar button.pl {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.sdeck .deck-bar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sdeck .deck-bar .fillc {
+  fill: currentColor;
+  stroke: none;
+}
+
+.sdeck .deck-parts {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+
+.sdeck .deck-parts::-webkit-scrollbar {
+  display: none;
+}
+
+.sdeck .deck-bar .deck-parts button {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: auto;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--d) 12%, var(--md-sys-color-surface-container));
+  color: color-mix(in srgb, var(--d) 70%, var(--md-sys-color-on-surface));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  opacity: 0.72;
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sdeck .deck-bar .deck-parts button.past {
+  opacity: 0.92;
+}
+
+.sdeck .deck-bar .deck-parts button.on {
+  background: var(--d);
+  color: #fff;
+  opacity: 1;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--d) 40%, transparent);
+}
+
+.sdeck .deck-n {
+  min-width: 52px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sdeck .stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  user-select: none;
+  --bg: #f5f9f7;
+  --ink: #0b5d4d;
+  --deep: #083d33;
+  --text: #1e3b2c;
+  --mute: #4f7262;
+  --s1: #e5efea;
+  --s2: #d8e8e0;
+  --s3: #b3d1c2;
+  --ok: #12a150;
+  --ok-s: #ddf3ea;
+  --bad: #c8483f;
+  --bad-s: #fbe7e5;
+  --amber: #c46b00;
+  --amber-s: #fff1dc;
+  --blue: #2563a8;
+  --blue-s: #e3edf8;
+  --line: rgba(0, 81, 40, 0.2);
+  --shadow: 0 14px 34px rgba(0, 40, 30, 0.14);
+  color: var(--text);
+  font: 500 25px/1.42 var(--font, "Rubik", sans-serif);
+  color-scheme: light;
+}
+
+.sdeck .stage b {
+  color: var(--deep);
+  font-weight: 700;
+}
+
+.sdeck .slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg) radial-gradient(ellipse 60% 55% at 80% 10%, color-mix(in srgb, var(--ink) 8%, transparent), transparent 70%) no-repeat;
+}
+
+.sdeck .slide .inner {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 40px;
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sdeck .slide .decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sdeck .slide .decor path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  opacity: 0.5;
+}
+
+.sdeck .slide .decor circle {
+  fill: var(--ink);
+}
+
+.sdeck .stage [data-b] {
+  will-change: transform, opacity;
+}
+
+.sdeck .stage svg [data-b],
+.sdeck .stage svg .tf {
+  will-change: auto;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sdeck .stage .hd {
+  position: relative;
+  flex: none;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.sdeck .stage .hd h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 500 38px/1.12 var(--font, "Rubik", sans-serif);
+  text-transform: uppercase;
+}
+
+.sdeck .stage [dir="rtl"] .hd h2 {
+  text-transform: none;
+  font-size: 42px;
+}
+
+.sdeck .stage .hd h2 b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.sdeck .stage .hd p {
+  max-width: 1000px;
+  margin: 10px auto 0;
+  color: var(--mute);
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.sdeck .stage .rule {
+  position: relative;
+  width: 460px;
+  height: 3px;
+  margin: 14px auto 0;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.sdeck .stage .rule i {
+  position: absolute;
+  left: 44%;
+  top: -2px;
+  width: 56px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.sdeck .stage .rule.left {
+  margin-left: 6px;
+  transform-origin: left;
+}
+
+.sdeck .deck-foot {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 18px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 48px;
+  color: var(--fc, #0b5d4d);
+  pointer-events: none;
+  transition: color 0.6s ease;
+}
+
+.sdeck .foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 800 26px/1 var(--font, "Rubik", sans-serif);
+  letter-spacing: 0.02em;
+}
+
+.sdeck .foot-brand b {
+  color: inherit;
+}
+
+.sdeck .foot-logo,
+.sdeck .logo-mask {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  background: currentColor;
+  -webkit-mask: url("/brand/soki-mascot.png") center / contain no-repeat;
+  mask: url("/brand/soki-mascot.png") center / contain no-repeat;
+}
+
+.sdeck .foot-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 18px 5px 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--fc, #0b5d4d) 12%, #fff);
+  font: 700 19px/1.1 var(--font, "Rubik", sans-serif);
+  transition: opacity 0.4s ease, background 0.6s ease;
+}
+
+.sdeck .foot-part i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--fc, #0b5d4d);
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+  transition: background 0.6s ease;
+}
+
+.sdeck .foot-n {
+  min-width: 90px;
+  font: 700 22px/1 var(--font, "Rubik", sans-serif);
+  text-align: end;
+  letter-spacing: 0.04em;
+}
+
+.sdeck .title-slide .brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+  color: var(--ink);
+  font: 800 40px/1 var(--font, "Rubik", sans-serif);
+}
+
+.sdeck .title-slide .brand .logo-mask {
+  width: 92px;
+  height: 92px;
+}
+
+.sdeck .title-slide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 820px;
+  padding-left: 20px;
+}
+
+.sdeck .stage [dir="rtl"] .title-slide {
+  padding-left: 0;
+  padding-right: 20px;
+  margin-left: auto;
+}
+
+.sdeck .title-slide .kick {
+  margin-bottom: 18px;
+  color: var(--mute);
+  font: 700 20px/1.2 var(--font, "Rubik", sans-serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sdeck .title-slide h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 500 62px/1.06 var(--font, "Rubik", sans-serif);
+  text-transform: uppercase;
+}
+
+.sdeck .stage [dir="rtl"] .title-slide h1 {
+  text-transform: none;
+  font-size: 68px;
+}
+
+.sdeck .title-slide h1 b {
+  display: block;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.sdeck .title-slide .rule {
+  width: 440px;
+  margin: 26px 0 22px 6px;
+}
+
+.sdeck .stage [dir="rtl"] .title-slide .rule {
+  margin: 26px 6px 22px 0;
+}
+
+.sdeck .title-slide p {
+  margin: 0;
+  font-size: 27px;
+}
+
+.sdeck .stage .fill {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.sdeck .stage .center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sdeck .stage .row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 22px;
+}
+
+.sdeck .stage .card {
+  min-width: 0;
+  padding: 14px 22px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.sdeck .stage .card.ink {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.sdeck .stage .card.ink b {
+  color: #fff;
+}
+
+.sdeck .stage .card.amber {
+  border-color: var(--amber);
+  background: var(--amber-s);
+}
+
+.sdeck .stage .card.bad {
+  border-color: var(--bad);
+  background: var(--bad-s);
+}
+
+.sdeck .stage .card.ok {
+  border-color: var(--ok);
+  background: var(--ok-s);
+}
+
+.sdeck .stage .card.blue {
+  border-color: var(--blue);
+  background: var(--blue-s);
+}
+
+.sdeck .stage .grid {
+  display: grid;
+  gap: 16px;
+}
+
+.sdeck .stage .g2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sdeck .stage .g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.sdeck .stage .g5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.sdeck .stage .katex {
+  font-size: 1.05em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.sdeck .stage .big {
+  font-size: 36px;
+  text-align: center;
+}
+
+.sdeck .stage .mark {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sdeck .stage .mark.no {
+  background: var(--bad);
+}
+
+.sdeck .stage .step {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 22px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-size: 26px;
+}
+
+.sdeck .stage .step .n {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+}
+
+.sdeck .stage svg.fig {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: var(--font, "Rubik", sans-serif);
+  direction: ltr;
+}
+
+.sdeck .stage .ax {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.sdeck .stage .axh {
+  fill: var(--ink);
+}
+
+.sdeck .stage .tk {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.sdeck .stage .tl {
+  fill: var(--text);
+  font-size: 21px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.sdeck .stage .lbl {
+  fill: var(--ink);
+  font-size: 23px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.sdeck .stage .lbl.amber {
+  fill: var(--amber);
+}
+
+.sdeck .stage .lbl.bad {
+  fill: var(--bad);
+}
+
+.sdeck .stage .lbl.blue {
+  fill: var(--blue);
+}
+
+.sdeck .stage .lbl.ok {
+  fill: var(--ok);
+}
+
+.sdeck .stage .lbl.mute {
+  fill: var(--mute);
+  font-weight: 600;
+}
+
+.sdeck .stage .ln {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sdeck .stage .ln.amber {
+  stroke: var(--amber);
+}
+
+.sdeck .stage .ln.blue {
+  stroke: var(--blue);
+}
+
+.sdeck .stage .ln.bad {
+  stroke: var(--bad);
+}
+
+.sdeck .stage .ln.ok {
+  stroke: var(--ok);
+}
+
+.sdeck .stage .ln.mute {
+  stroke: var(--s3);
+}
+
+.sdeck .stage .ln.thin {
+  stroke-width: 2.5;
+}
+
+.sdeck .stage .ln.dash {
+  stroke-dasharray: 9 9;
+}
+
+.sdeck .stage .dot {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.sdeck .stage .dot.open {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.sdeck .stage .dot.amber {
+  fill: var(--amber);
+}
+
+.sdeck .stage .dot.blue {
+  fill: var(--blue);
+}
+
+.sdeck .stage .dot.bad {
+  fill: var(--bad);
+}
+
+.sdeck .stage .dot.ok {
+  fill: var(--ok);
+}
+
+.sdeck .stage .dot.open.amber {
+  fill: #fff;
+  stroke: var(--amber);
+}
+
+.sdeck .stage .dot.open.bad {
+  fill: #fff;
+  stroke: var(--bad);
+}
+
+.sdeck .stage .dot.open.ok {
+  fill: #fff;
+  stroke: var(--ok);
+}
+
+.sdeck .stage .zone {
+  fill: var(--ok);
+  fill-opacity: 0.16;
+}
+
+.sdeck .stage .zone.amber {
+  fill: var(--amber);
+}
+
+.sdeck .stage .zone.bad {
+  fill: var(--bad);
+}
+
+.sdeck .stage .zone.blue {
+  fill: var(--blue);
+}
+
+.sdeck .stage .zone.ink {
+  fill: var(--ink);
+}
+
+.sdeck .stage .grid-l {
+  stroke: var(--s2);
+  stroke-width: 1.5;
+}
+
+.sdeck .stage .box {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.sdeck .stage .seg {
+  stroke: var(--ink);
+  stroke-width: 12;
+  stroke-linecap: butt;
+  opacity: 0.85;
+}
+
+.sdeck .stage .seg.amber {
+  stroke: var(--amber);
+}
+
+.sdeck .stage .seg.bad {
+  stroke: var(--bad);
+}
+
+.sdeck .stage .seg.ok {
+  stroke: var(--ok);
+}
+
+.sdeck .stage .seg.blue {
+  stroke: var(--blue);
+}
+
+@media (max-width: 640px) {
+  .sdeck .deck-bar button {
+    width: 36px;
+    height: 36px;
+  }
+  .sdeck .deck-bar .deck-parts button {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}

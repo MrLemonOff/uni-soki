@@ -1,0 +1,99 @@
+{
+  "answerNoted": "شكرا، تم تسجيل إجابتك",
+  "confirm": "تأكيد",
+  "correct": "أحسنت!",
+  "gamePinLabel": "رمز اللعبة:",
+  "generatedUsernameNotice": "سيتم منحك اسما مستعارا عشوائيا عند الانضمام.",
+  "hud": {
+    "answers": "الإجابات",
+    "time": "الوقت"
+  },
+  "media": {
+    "showImage": "عرض الصورة",
+    "showVideo": "عرض الفيديو"
+  },
+  "question": {
+    "show": "عرض السؤال"
+  },
+  "joinInstruction": "انضم إلى اللعبة عبر",
+  "leaderboard": "الترتيب",
+  "lock": {
+    "lock": "قفل الغرفة",
+    "unlock": "فتح الغرفة"
+  },
+  "pinLabel": "رمز الدخول",
+  "playerConnectionLost": "انقطع الاتصال",
+  "playerReconnecting": "في انتظار إعادة الاتصال",
+  "playersJoined": "اللاعبون المنضمون",
+  "questionPrefix": "السؤال رقم ",
+  "rank_ordinal_zero": "المركز {{count}}",
+  "rank_ordinal_one": "المركز {{count}}",
+  "rank_ordinal_two": "المركز {{count}}",
+  "rank_ordinal_few": "المركز {{count}}",
+  "rank_ordinal_many": "المركز {{count}}",
+  "rank_ordinal_other": "المركز {{count}}",
+  "reconnect": "إعادة الاتصال",
+  "reconnectTitle": "كنت داخل لعبة",
+  "resultBehind": "، خلف ",
+  "resultTop": "انتهيت في ",
+  "settings": {
+    "autoAdvance": {
+      "hint": "الانتقال تلقائيا بعد كشف الإجابة وبعد الترتيب.",
+      "label": "انتقال تلقائي",
+      "leaderboardDelay": "الترتيب",
+      "responsesDelay": "النتيجة"
+    },
+    "generatedUsernames": {
+      "label": "توليد أسماء مستعارة",
+      "hint": "يختار اللاعبون من أسماء مولدة بدل كتابة أسمائهم."
+    },
+    "answersOnly": {
+      "label": "الإجابات فقط",
+      "hint": "يرى اللاعبون أزرار الإجابة فقط، مع زر لقراءة السؤال مرة أخرى."
+    },
+    "title": "إعدادات اللعبة",
+    "hideScores": {
+      "label": "الترتيب السري",
+      "hint": "لا نقاط ولا مركز ولا لوحة متصدرين على أي شاشة. يرى اللاعبون فقط صحيح أو خطأ. ولا يظهر الفائزون إلا عندما تضغط أظهر الفائزين في النهاية."
+    }
+  },
+  "startGame": "ابدأ",
+  "summary": {
+    "title": "انتهى الاستطلاع",
+    "participants": "المشاركون",
+    "questions": "الأسئلة"
+  },
+  "usernamePlaceholder": "اكتب اسمك هنا",
+  "waitingForAnswers": "في انتظار إجابات اللاعبين",
+  "waitingForPlayers": "في انتظار اللاعبين",
+  "wrong": "حظا أوفر",
+  "estimation": {
+    "yourAnswer": "إجابتك",
+    "rangeHint": "بين {{min}} و {{max}}"
+  },
+  "showQrCode": "عرض رمز QR",
+  "streak": "سلسلة الإجابات الصحيحة",
+  "pinDigit": "خانة الرمز {{position}}",
+  "lobby": {
+    "options": "خيارات {{name}}",
+    "kickShort": "طرد من اللعبة",
+    "banShort": "حظر من ألعابي"
+  },
+  "revealWinners": "أظهر الفائزين",
+  "waitingForReveal": "بانتظار أن يُظهر المقدّم الفائزين",
+  "reveal": {
+    "title": "انتهت كل الأسئلة",
+    "hint": "لا أحد يعرف الترتيب بعد. اضغط أظهر الفائزين عندما تكون مستعدا."
+  },
+  "leave": {
+    "button": "مغادرة",
+    "title": "مغادرة هذه اللعبة؟",
+    "description": "ستعود إلى صفحة الانضمام وتُحذف نتيجتك في هذه اللعبة.",
+    "confirm": "مغادرة"
+  },
+  "endGame": {
+    "title": "إنهاء اللعبة؟",
+    "description": "تتوقف اللعبة عند جميع اللاعبين ويعودون كلهم إلى صفحة الانضمام.",
+    "confirm": "إنهاء اللعبة"
+  }
+}

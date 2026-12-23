@@ -1,0 +1,7 @@
+.logo {
+  display: inline-block;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: url("/brand/soki-mascot.png") center / contain no-repeat;
+  mask: url("/brand/soki-mascot.png") center / contain no-repeat;
+}
