@@ -7,9 +7,15 @@ import { useI18n } from "../../i18n/I18nProvider";
 import { riseItem, stagger } from "../../motion/springs";
 import Icon from "../../components/Icon";
 import SokiMascot from "../../mascot/SokiMascot";
-import { LABS, experimentsOfLab } from "./experiments";
+import { LABS, experimentsOfLab, findLab } from "./experiments";
 import LabArt from "./LabArt";
+import { Bits, Tracer } from "./sims/code";
+import { Collision, Cooling, Projectile } from "./sims/mechanics";
+import { Field, Lens, Refraction } from "./sims/physics";
+import sims from "./sims/Sims.module.css";
 import styles from "./Lab.module.css";
+
+const SIMS = { projectile: Projectile, collision: Collision, cooling: Cooling, field: Field, refraction: Refraction, lens: Lens, tracer: Tracer, bits: Bits };
 
 export function LabHome() {
   const { t } = useI18n();
@@ -68,8 +74,9 @@ export function FunctionsRoom() {
 export function LabRoom({ lab }) {
   const { t } = useI18n();
   const list = experimentsOfLab(lab);
+  const { color } = findLab(lab);
   return (
-    <motion.div className={styles.page} initial="initial" animate="animate" variants={stagger(0.06, 0.04)}>
+    <motion.div style={{ "--c": color }} className={styles.page} initial="initial" animate="animate" variants={stagger(0.06, 0.04)}>
       <motion.header variants={riseItem}>
         <Link href="/lab" className={styles.back}>
           <Icon name="arrowBack" size={18} flipRtl />
@@ -90,13 +97,20 @@ export function LabRoom({ lab }) {
           </p>
         </motion.section>
       ) : (
-        <ul className={styles.list}>
-          {list.map((e) => (
-            <li key={e.id} id={e.id} className={styles.row}>
-              {e.title}
-            </li>
-          ))}
-        </ul>
+        list.map((e) => {
+          const Sim = SIMS[e.id];
+          return (
+            <motion.section key={e.id} id={e.id} className={sims.sim} variants={riseItem}>
+              <header>
+                <h2>{t(`sim.${e.id}.title`)}</h2>
+                <p className="body-medium muted" style={{ margin: "4px 0 0" }}>
+                  {t(`sim.${e.id}.lead`)}
+                </p>
+              </header>
+              <Sim />
+            </motion.section>
+          );
+        })
       )}
     </motion.div>
   );

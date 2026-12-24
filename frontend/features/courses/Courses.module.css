@@ -2025,6 +2025,16 @@
 .exStatement {
   margin: 0;
   line-height: 1.8;
+  white-space: pre-line;
+}
+
+.exFigure {
+  align-self: center;
+  max-width: min(100%, 560px);
+  height: auto;
+  padding: 8px;
+  border-radius: var(--md-shape-md);
+  background: #fff;
 }
 
 .exAnswer {

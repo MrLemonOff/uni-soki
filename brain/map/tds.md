@@ -1,5 +1,6 @@
 # tds
 
-Uses: lab
+Uses: courses, lab
 
-- `app/(app)/tds/page.jsx` (8) metadata:3 TdsPage:5
+- `app/(app)/tds/[sheet]/page.jsx` (13) metadata:5 TdSheetPage:7
+- `app/(app)/tds/page.jsx` (9) metadata:4 TdsPage:6

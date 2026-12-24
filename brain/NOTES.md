@@ -139,3 +139,4 @@
 - After removing a module, a missing named import only shows as a 500 at runtime: open every page once.
 - Desktop `cargo check` needs `C:\Users\hp\winlibs\mingw64\bin` on PATH (dlltool).
 - JSXGraph resizeContainer writes a fixed px size on the board; keep resize disabled and dontset true in features/lab/graph/Graph.jsx
+- Client files must not import `backend/courses/catalog.js` or `tds.js`: they bundle every lesson. Pass colour and titles from the server page.

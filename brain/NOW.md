@@ -1,4 +1,4 @@
-# Where things stand (2026-12-23)
+# Where things stand (2026-12-24)
 
 Update this file at the end of a task. Keep it under 30 lines.
 
@@ -6,7 +6,8 @@ Update this file at the end of a task. Keep it under 30 lines.
 - Built from sokidoki. Port 3300, arena 3301, cookie `sokiuni_session`. UI name stays "Soki".
 - Sign-up: one-use admin keys (`backend/auth/signupKeys.js`, Admin > Activation keys). Login: username + password.
 - Semesters: `filiere` = s1..s6, only s1 open (`backend/auth/filieres.js`, `OPEN_TRACKS` in `courses/catalog.js`).
-- Six empty subjects; TDs page empty. Lab: graphing calculator (`features/lab/graph/`) and three empty rooms (`experiments.js`). Phone layout: graph on top, foldable list below (not tried on a real phone).
+- Content from CLE-ES-INFO.zip (not committed): 37 lessons in French, 21 TD sheets (`courses/content/tds/`, `/tds/<id>`, figures in `public/td/`), 8 lab experiments (`features/lab/sims/`). Check: `node tools/check-content.mjs`.
+- Lab: graphing calculator (`features/lab/graph/`) and three rooms. Phone layout: graph on top, foldable list below (not tried on a real phone).
 - Removed: community, skills, tawjih, discover, rooms, grades, concours, exams, studio, OAuth, e-mail.
 - Messages need friendship. AI falls back to the user's other keys when a model is busy.
 - Notifications: web push (`backend/notifications/webpush.js`), switch in Settings, Android job `NotifyJob.java`.
@@ -16,6 +17,7 @@ Update this file at the end of a task. Keep it under 30 lines.
 - Git: private repo MrLemonOff/uni-soki, branch main. `data/`, `.env*` and built apps are ignored.
 
 ## Open
+- Lessons and TD solutions need proofreading; no Arabic translations. Sheets are professors' material: ask before publishing.
 - Not deployed. soki.awtadlabs.com still serves sokidoki: the address of this version is not decided.
 - `public/downloads/Soki-Setup.exe` is the old build (old server address). Rebuild with `npm --prefix desktop run build`.
 - Android notifications not tried on a real phone.

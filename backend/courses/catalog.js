@@ -1,4 +1,10 @@
 import { SEMESTERS, filiereTrack } from "../auth/filieres.js";
+import analyse from "./content/analyse.js";
+import algebre from "./content/algebre.js";
+import programmation from "./content/programmation.js";
+import architecture from "./content/architecture.js";
+import electrostatique from "./content/electrostatique.js";
+import mecanique from "./content/mecanique.js";
 
 export const SUBJECTS = {
   analyse: { color: "#2f6fd6", icon: "functions" },
@@ -9,15 +15,15 @@ export const SUBJECTS = {
   programmation: { color: "#5a5fc7", icon: "code" },
 };
 
-const course = (slug, subject) => ({ slug, subject, year: 1, lang: "fr", content: {}, chapters: [] });
+const course = (slug, subject, data = { content: {}, chapters: [] }) => ({ slug, subject, year: 1, lang: "fr", ...data });
 
 export const RAW_COURSES = [
-  course("analyse", "analyse"),
-  course("algebre", "algebre"),
-  course("electrostatique", "electrostatique"),
-  course("mecanique-du-point", "mecanique"),
-  course("architecture-des-ordinateurs", "architecture"),
-  course("algorithmique-programmation", "programmation"),
+  course("analyse", "analyse", analyse),
+  course("algebre", "algebre", algebre),
+  course("electrostatique", "electrostatique", electrostatique),
+  course("mecanique-du-point", "mecanique", mecanique),
+  course("architecture-des-ordinateurs", "architecture", architecture),
+  course("algorithmique-programmation", "programmation", programmation),
 ];
 
 export const TRACKS = SEMESTERS.map((id) => ({ id, year: 1, stream: "science", courses: id === "s1" ? RAW_COURSES.map((c) => c.slug) : [] }));

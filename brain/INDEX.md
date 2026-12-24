@@ -13,13 +13,13 @@ Find things: `node tools/brain/ask.mjs <word>`. Open ONE area file below only if
 | [challenges](map/challenges.md) | 35 | challenges.js, parts.jsx, duels.js |
 | [components](map/components.md) | 32 | Icon.jsx, springs.js, Button.jsx |
 | [core](map/core.md) | 15 | http.js, api.js, jsonStore.js |
-| [courses](map/courses.md) | 31 | progress.js, parts.jsx, catalog.js |
+| [courses](map/courses.md) | 32 | progress.js, parts.jsx, catalog.js |
 | [credits](map/credits.md) | 2 | credits.js, CreditsScreen.jsx |
 | [download](map/download.md) | 2 | DownloadScreen.jsx, page.jsx |
 | [friends](map/friends.md) | 2 | route.js, route.js |
 | [home](map/home.md) | 1 | HomeScreen.jsx |
 | [i18n](map/i18n.md) | 2 | I18nProvider.jsx, languages.js |
-| [lab](map/lab.md) | 14 | experiments.js, mathKeys.js, LabScreens.jsx |
+| [lab](map/lab.md) | 19 | experiments.js, mathKeys.js, kit.jsx |
 | [learn](map/learn.md) | 1 | progressStore.js |
 | [legal](map/legal.md) | 4 | owner.js, docs.js, meta.js |
 | [messages](map/messages.md) | 41 | messages.js, msgUtils.js, privacy.js |
@@ -34,15 +34,15 @@ Find things: `node tools/brain/ask.mjs <word>`. Open ONE area file below only if
 | [social](map/social.md) | 6 | shared.js, friends.js, parts.jsx |
 | [soki-ai](map/soki-ai.md) | 39 | store.js, models.js, claude.js |
 | [status](map/status.md) | 4 | SiteLinks.jsx, MaintenanceScreen.jsx, SiteNotices.jsx |
-| [tds](map/tds.md) | 1 | page.jsx |
+| [tds](map/tds.md) | 2 | page.jsx, page.jsx |
 | [theme](map/theme.md) | 2 | scheme.js, palettes.js |
-| [tools](map/tools.md) | 7 | ask.mjs, build.mjs, copy-excalidraw-fonts.mjs |
+| [tools](map/tools.md) | 8 | ask.mjs, build.mjs, check-content.mjs |
 | [unavailable](map/unavailable.md) | 1 | page.jsx |
 | [whiteboard](map/whiteboard.md) | 22 | boards.js, invites.js, route.js |
 
 ## Hubs (change with care)
 
-- `frontend/i18n/I18nProvider.jsx` used by 110
+- `frontend/i18n/I18nProvider.jsx` used by 112
 - `backend/auth/currentUser.js` used by 96
 - `frontend/components/Icon.jsx` used by 94
 - `backend/http.js` used by 72
@@ -57,7 +57,7 @@ Find things: `node tools/brain/ask.mjs <word>`. Open ONE area file below only if
 
 ## Big content files (never read whole, search them)
 
-- `backend/courses/content/` (0 files)
+- `backend/courses/content/` (49 files)
 - `frontend/features/courses/decks/` (2 files)
 - `frontend/i18n/dictionaries/` (18 files)
 - `frontend/legal/content/` (3 files)

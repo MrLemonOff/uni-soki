@@ -281,7 +281,7 @@ export default function CourseLesson({ view, area = COURSES_AREA }) {
                 {experiments.map((e) => (
                   <li key={e.id}>
                     <Button variant="tonal" icon="science" onClick={() => router.push(`/lab/${e.lab}#${e.id}`)}>
-                      {e.title}
+                      {t(`sim.${e.id}.title`)}
                     </Button>
                   </li>
                 ))}
@@ -420,6 +420,11 @@ function LessonPart({ body, lang, dir, color, labels, lt, sectionDone, onToggle,
   );
 }
 
+export function SheetExercises({ exercises, color }) {
+  const labels = { ...DICTS.fr.courses.blocks, ...DICTS.fr.courses.parts };
+  return <ExercisesPart exercises={exercises} lang="fr" dir="ltr" color={color} labels={labels} lt={makeLt("fr")} />;
+}
+
 function ExercisesPart({ exercises, lang, dir, color, labels, lt }) {
   const [open, setOpen] = useState({});
   const allOpen = exercises.every((_, i) => open[i]);
@@ -446,6 +451,7 @@ function ExercisesPart({ exercises, lang, dir, color, labels, lt }) {
           <p className={styles.exStatement}>
             <Inline text={ex.q} />
           </p>
+          {ex.img && <img className={styles.exFigure} src={ex.img} alt="Figure" loading="lazy" />}
           <Button variant="tonal" icon={open[i] ? "visibilityOff" : "visibility"} onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}>
             {open[i] ? lt("courses.parts.hideSolution") : lt("courses.parts.showSolution")}
           </Button>

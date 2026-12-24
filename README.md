@@ -31,9 +31,9 @@ Up to five (`ADMIN_1` to `ADMIN_5`). The account is created, or its password upd
 
 ## Subjects and lab
 
-Analysis, algebra, electrostatics, point mechanics, computer architecture, algorithms and programming. They are empty for now, like the TDs page.
+Analysis, algebra, electrostatics, point mechanics, computer architecture, algorithms and programming. Lessons are in `backend/courses/content/lessons/`, tutorial sheets (with proposed solutions, figures in `public/td/`) in `backend/courses/content/tds/`. Check them with `node tools/check-content.mjs`.
 
-The Lab has a graphing calculator and three rooms (point mechanics, electrostatics, programming). Add experiments in `frontend/features/lab/experiments.js`; a lesson that has one gets a Lab tab.
+The Lab has a graphing calculator and three rooms (point mechanics, electrostatics, programming) with eight experiments (`frontend/features/lab/sims/`). List a new one in `frontend/features/lab/experiments.js`; the lesson it names gets a Lab tab.
 
 ## Notifications
 

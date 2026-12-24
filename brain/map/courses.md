@@ -10,7 +10,7 @@ Uses: auth, components, core, i18n, lab, learn, offline, whiteboard
 - `app/api/courses/quiz/route.js` (15) POST /api/courses/quiz
 - `app/api/courses/route.js` (10) GET /api/courses
 - `app/api/courses/track/route.js` (13) PUT /api/courses/track
-- `backend/courses/catalog.js` (114) SUBJECTS:3 RAW_COURSES:14 TRACKS:23 OPEN_TRACKS:25 validQuiz:27 validExercises:32 validAnimation:37 trackHasQuiz:39 +9
+- `backend/courses/catalog.js` (120) SUBJECTS:9 RAW_COURSES:20 TRACKS:29 OPEN_TRACKS:31 validQuiz:33 validExercises:38 validAnimation:43 trackHasQuiz:45 +9
 - `backend/courses/media.js` (30) IMAGE_FILE:1 VIDEO_ID:2 ICON_SUBJECTS:3 youtubeId:5 imageUrl:23 iconUrl:25
 - `backend/courses/print/document.js` (45) PRINT_MODES:13 PRINT_CORRECTIONS:14 PRINT_LANGS:15 printHtml:19
 - `backend/courses/print/labels.js` (94) LABELS:1 LETTERS:90
@@ -18,9 +18,10 @@ Uses: auth, components, core, i18n, lab, learn, offline, whiteboard
 - `backend/courses/print/pdf.js` (68) chromePath:20 publicBase:22 htmlToPdf:42
 - `backend/courses/print/render.js` (233) lessonPart:70 buildDocument:175
 - `backend/courses/progress.js` (347) getTrackChoice:8 setTrack:14 openLesson:22 PARTS:34 sectionCount:38 setLessonComplete:57 setLessonPart:73 setLessonSection:100 +11
+- `backend/courses/tds.js` (20) tdList:11 findSheet:13
 - `frontend/features/courses/Animation.jsx` (36) Animation:9
 - `frontend/features/courses/areas.js` (12) COURSES_AREA:1
-- `frontend/features/courses/CourseLesson.jsx` (472) CourseLesson:60
+- `frontend/features/courses/CourseLesson.jsx` (478) CourseLesson:60 SheetExercises:423
 - `frontend/features/courses/CoursesHome.jsx` (207) CoursesHome:19
 - `frontend/features/courses/deck/engine.js` (503) W:3 H:4 clamp:8 lerp:9 easeOut:10 easeIO:11 easeBack:15 at:20 +7
 - `frontend/features/courses/DownloadPdf.jsx` (172) ShareLesson:28 ToBoard:42 DownloadPdf:74
