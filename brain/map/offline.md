@@ -1,8 +1,8 @@
 # offline
 
-Uses: auth, challenges, components, core, courses, i18n, messages, nearby, ping
+Uses: auth, challenges, components, core, courses, i18n, messages, nearby, ping, site
 
-- `app/(app)/offline/page.jsx` (8) metadata:3 OfflinePage:5
+- `app/(app)/offline/page.jsx` (9) generateMetadata:4 OfflinePage:6
 - `app/api/offline/route.js` (17) GET /api/offline
 - `backend/offline/offline.js` (77) appVersion:20 offlineCatalog:63 offlineItem:69
 - `frontend/features/offline/Library.jsx` (223) useManifest:20 Library:71

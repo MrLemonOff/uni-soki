@@ -177,3 +177,5 @@ export function dailyRefs(trackId, date, size = 5) {
   }
   return seededShuffle(picked, `${trackId}:${date}:mix`);
 }
+
+export const seededRandom = (key) => rng(seedOf(key));

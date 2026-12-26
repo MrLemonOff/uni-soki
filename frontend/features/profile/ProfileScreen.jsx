@@ -8,7 +8,7 @@ import { useI18n, useErrorText } from "../../i18n/I18nProvider";
 import { useToast } from "../../components/Providers";
 import { patchJSON, putJSON } from "../../lib/api";
 import { formatDate } from "../../lib/format";
-import { filiereLabel, levelLabel } from "../../lib/study";
+import { filiereLabel } from "../../lib/study";
 import { riseItem, spring, stagger } from "../../motion/springs";
 import Avatar from "../../components/Avatar";
 import AdminBadge from "../../components/AdminBadge";
@@ -103,10 +103,6 @@ export default function ProfileScreen({ user: initialUser, screenTime = {}, stre
             <div className={styles.meta}>
               <span className={styles.chip}>
                 <Icon name="school" size={16} />
-                {levelLabel(t, user)}
-              </span>
-              <span className={styles.chip}>
-                <Icon name="book" size={16} />
                 {filiereLabel(t, user)}
               </span>
               <span className={`${styles.metaText} body-medium muted`}>

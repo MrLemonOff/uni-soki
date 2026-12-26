@@ -1,36 +1,45 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
-const locks = new Map();
+const locks = (globalThis.__sokiLocks ??= new Map());
+const BUSY = ["EPERM", "EACCES", "EBUSY"];
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function filePath(name) {
   return path.join(DATA_DIR, `${name}.json`);
 }
 
 async function readRaw(name) {
-  try {
-    const text = await fs.readFile(filePath(name), "utf8");
-    const parsed = JSON.parse(text || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    if (err.code === "ENOENT") return [];
-    throw err;
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const text = await fs.readFile(filePath(name), "utf8");
+      const parsed = JSON.parse(text || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+      if (err.code === "ENOENT") return [];
+      if (attempt >= 10 || !BUSY.includes(err.code)) throw err;
+      await wait(10 * (attempt + 1));
+    }
   }
 }
 
 async function writeRaw(name, rows) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
   const target = filePath(name);
-  const tmp = `${target}.${process.pid}.${Date.now()}.tmp`;
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  const tmp = `${target}.${randomUUID()}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(rows, null, 2), "utf8");
   for (let attempt = 0; ; attempt += 1) {
     try {
       return await fs.rename(tmp, target);
     } catch (err) {
-      if (attempt >= 8 || !["EPERM", "EACCES", "EBUSY"].includes(err.code)) throw err;
-      await new Promise((resolve) => setTimeout(resolve, 20 * (attempt + 1)));
+      if (attempt >= 14 || !BUSY.includes(err.code)) {
+        await fs.rm(tmp, { force: true }).catch(() => {});
+        throw err;
+      }
+      await wait(20 * (attempt + 1));
     }
   }
 }

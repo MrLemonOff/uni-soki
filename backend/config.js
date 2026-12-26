@@ -15,7 +15,7 @@ export const DEFAULT_PICTURE_COUNT = 14;
 export const MAX_AVATAR_BYTES = 1.5 * 1024 * 1024;
 export const BIO_MAX = 160;
 
-export const TERMS_VERSION = "2026-12-23T18:00:00.000Z";
+export const TERMS_VERSION = "2026-12-26T01:00:00.000Z";
 
 export const MAX_FAILED_LOGINS = 8;
 export const LOCK_MINUTES = 10;

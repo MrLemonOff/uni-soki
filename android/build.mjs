@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFile
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { noteAddress, siteAddress } from "../tools/app-address.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const home = os.homedir();
@@ -10,7 +11,7 @@ const sdk = process.env.ANDROID_HOME || path.join(home, "android-sdk");
 const jdk = process.env.SOKI_JDK || path.join(home, "android-jdk");
 const work = path.join(os.tmpdir(), "soki-android-build");
 const out = path.resolve(here, "../public/downloads");
-const url = (process.env.SOKI_SITE_URL || "https://soki.awtadlabs.com").replace(/\/+$/, "");
+const url = siteAddress();
 const windows = process.platform === "win32";
 
 function newest(dir) {
@@ -48,7 +49,7 @@ const escaped = url.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 writeFileSync(path.join(work, "res/values/server.xml"), `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="server_url" translatable="false">${escaped}</string>\n</resources>\n`);
 
 run(sdkTool("aapt2"), ["compile", "--dir", "res", "-o", "res.zip"]);
-run(sdkTool("aapt2"), ["link", "-o", "unaligned.apk", "-I", androidJar, "--manifest", "AndroidManifest.xml", "--java", "gen", "res.zip"]);
+run(sdkTool("aapt2"), ["link", "-o", "unaligned.apk", "-I", androidJar, "--manifest", "AndroidManifest.xml", "--rename-manifest-package", "ma.soki.uni", "--java", "gen", "res.zip"]);
 const sources = [...files(path.join(work, "src"), ".java"), ...files(path.join(work, "gen"), ".java")];
 run(jdkTool("javac"), ["-encoding", "utf8", "-nowarn", "-source", "8", "-target", "8", "-classpath", androidJar, "-d", "classes", ...sources]);
 run(java, ["-cp", path.join(tools, "lib", "d8.jar"), "com.android.tools.r8.D8", "--release", "--min-api", "21", "--lib", androidJar, "--output", "dex", ...files(path.join(work, "classes"), ".class")]);
@@ -65,4 +66,5 @@ mkdirSync(out, { recursive: true });
 const apk = path.join(out, "Soki.apk");
 run(java, ["-jar", path.join(tools, "lib", "apksigner.jar"), "sign", "--ks", keystore, "--ks-pass", `pass:${pass}`, "--v4-signing-enabled", "false", "--out", apk, "aligned.apk"]);
 rmSync(work, { recursive: true, force: true });
+noteAddress(out, "Soki.apk", url);
 console.log(`public/downloads/Soki.apk (${Math.round(statSync(apk).size / 1024)} KB), server ${url}`);

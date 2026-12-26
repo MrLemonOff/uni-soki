@@ -1059,3 +1059,66 @@
 :global(html:not([data-native])) .shell a[href="/nearby"] {
   display: none;
 }
+
+.shell[data-off~="together"] [data-part="together"],
+.shell[data-off~="easy"] [data-part="easy"],
+.shell[data-off~="arena"] [data-part="arena"],
+.shell[data-off~="tds"] [data-part="tds"],
+.shell[data-off~="finals"] [data-part="finals"],
+.shell[data-off~="lab"] [data-part="lab"],
+.shell[data-off~="ai"] [data-part="ai"],
+.shell[data-off~="challenges"] [data-part="challenges"] {
+  display: none !important;
+}
+
+.embed[data-off~="together"] [data-part="together"],
+.embed[data-off~="easy"] [data-part="easy"],
+.embed[data-off~="arena"] [data-part="arena"],
+.embed [data-part="together"],
+.embed[data-off~="tds"] [data-part="tds"],
+.embed[data-off~="finals"] [data-part="finals"],
+.embed[data-off~="lab"] [data-part="lab"],
+.embed[data-off~="ai"] [data-part="ai"],
+.shell[data-off~="keys"] [data-part="keys"],
+.shell[data-off~="easy"] [data-part="easy"],
+.shell[data-off~="together"] [data-part="together"] {
+  display: none !important;
+}
+
+.embed {
+  display: flex;
+  min-height: 100svh;
+  background: var(--md-sys-color-surface);
+}
+.main.mainEmbed {
+  max-width: 1200px;
+  padding: 18px 24px 40px;
+}
+.main.mainEmbed.mainFull {
+  max-width: none;
+  height: 100svh;
+  padding: 0;
+}
+@media (max-width: 899px) {
+  .main.mainEmbed {
+    padding: 12px 14px 32px;
+  }
+}
+
+.embed .main.mainFull {
+  max-width: none;
+  height: 100svh;
+  padding: 0;
+}
+@media (max-width: 899px) {
+  .main.mainEmbed {
+    padding: 12px 14px 32px;
+  }
+  .shell[data-room],
+  .shell[data-room] .main.mainFull {
+    height: 100svh;
+  }
+  .shell[data-room] .bottomNav {
+    display: none;
+  }
+}

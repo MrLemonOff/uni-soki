@@ -12,6 +12,9 @@
     "excalidraw-fonts": "node tools/copy-excalidraw-fonts.mjs",
     "postinstall": "node tools/copy-excalidraw-fonts.mjs && node tools/copy-studio-assets.mjs",
     "studio-assets": "node tools/copy-studio-assets.mjs",
+    "app:android": "node android/build.mjs",
+    "app:windows": "npm --prefix desktop run build",
+    "apps": "npm run app:android && npm run app:windows",
     "arena": "node razzia/start.mjs",
     "arena:build": "npx -y pnpm@11.28.7 --dir razzia install --ignore-scripts && npx -y pnpm@11.28.7 --dir razzia rebuild esbuild && npx -y pnpm@11.28.7 --dir razzia -r run build"
   },

@@ -10,7 +10,7 @@ import KeyDialog from "./KeyDialog";
 import styles from "./AiPanels.module.css";
 import { useSite } from "../../site/SiteContext";
 
-const GROUPS = ["soki", "google", "groq", "openrouter", "anthropic", "openai"];
+const GROUPS = ["soki", "google", "groq", "openrouter"];
 
 const groupOf = (m) => (m.price === "included" ? "soki" : m.provider);
 

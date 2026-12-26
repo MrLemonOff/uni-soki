@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
 import { useI18n } from "../../i18n/I18nProvider";
 import { getJSON } from "../../lib/api";
@@ -8,14 +9,13 @@ import { riseItem } from "../../motion/springs";
 import Icon from "../../components/Icon";
 import { MODELS, PROVIDER_INFO, PROVIDERS } from "../../../backend/ai/providers/models";
 import KeyDialog from "../soki-ai/KeyDialog";
-import KeyGuide from "./KeyGuide";
 import styles from "./Settings.module.css";
 import { useSite } from "../../site/SiteContext";
 
-const ORDER = ["google", "groq", "openrouter", "anthropic", "openai"].filter((id) => PROVIDERS.includes(id));
+const ORDER = ["google", "groq", "openrouter"].filter((id) => PROVIDERS.includes(id));
 
 export default function AiModelsSettings() {
-  const { providersOff } = useSite();
+  const { providersOff, off } = useSite();
   const order = ORDER.filter((id) => !providersOff.includes(id));
   const { t } = useI18n();
   const [data, setData] = useState({ keys: {}, server: {} });
@@ -35,7 +35,7 @@ export default function AiModelsSettings() {
 
   const status = (id) => {
     if (data.keys[id]) return t("sokiAi.keys.saved", { last4: data.keys[id].last4 });
-    return data.server[id] ? t("sokiAi.keys.server") : t("sokiAi.keys.none");
+    return t("sokiAi.keys.none");
   };
 
   const onSaved = (id, key) => {
@@ -73,7 +73,12 @@ export default function AiModelsSettings() {
       <p className="body-small muted" style={{ margin: 0, padding: "0 16px" }}>
         {t("sokiAi.keys.intro")}
       </p>
-      <KeyGuide providers={order} onAdd={setOpen} />
+      {!off?.includes("keys") && (
+        <Link href="/keys" className={styles.keysLink}>
+          {t("sokiAi.keys.guide.link")}
+          <Icon name="chevronRight" flipRtl size={18} />
+        </Link>
+      )}
       <KeyDialog provider={open} onClose={() => setOpen(null)} onSaved={onSaved} onRemoved={onRemoved} />
     </motion.section>
   );

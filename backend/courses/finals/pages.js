@@ -1,0 +1,23 @@
+export default {
+  "analyse-cf-2024": 2,
+  "analyse-cf-2025-corrige": 2,
+  "analyse-revision": 66,
+  "archi-cf-2026": 2,
+  "archi-cf-2026-corrige": 2,
+  "archi-cr-2026": 2,
+  "archi-cr-2026-corrige": 2,
+  "elec-cf-2020": 4,
+  "elec-cf-2020-corrige": 4,
+  "elec-cf-2024-corrige": 3,
+  "elec-cf-2025-corrige": 3,
+  "optique-cf-2023-corrige": 2,
+  "optique-cf-2024-corrige": 2,
+  "optique-cr-2022-corrige": 16,
+  "optique-cr-2023-corrige": 2,
+  "python-cf-2026": 2,
+  "python-cf-2026-corrige": 2,
+  "python-cr-2026": 2,
+  "python-cr-2026-corrige": 2,
+  "thermo-cr-2023": 5,
+  "thermo-cr-2023-corrige": 5
+};

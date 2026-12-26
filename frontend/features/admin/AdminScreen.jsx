@@ -34,6 +34,7 @@ export default function AdminScreen({ initial, initialUsers }) {
   const router = useRouter();
   const [section, setSection] = useState("overview");
   const [data, setData] = useState(initial);
+  const [person, setPerson] = useState(null);
 
   useEffect(() => {
     const hash = window.location.hash.slice(1);
@@ -41,8 +42,9 @@ export default function AdminScreen({ initial, initialUsers }) {
   }, []);
 
   const go = (key) => {
-    if (key === section) return;
+    if (key === section && !(key === "users" && person)) return;
     confirmLeave(() => {
+      if (key !== "users" || section === "users") setPerson(null);
       setSection(key);
       window.history.replaceState(null, "", `#${key}`);
       window.scrollTo({ top: 0 });
@@ -80,8 +82,8 @@ export default function AdminScreen({ initial, initialUsers }) {
             <p className="body-medium muted">{t(`admin.sectionHelp.${section}`)}</p>
           </div>
           {section === "overview" && <Overview data={data} go={go} />}
-          {section === "users" && <Users initial={initialUsers} onChanged={reload} />}
-          {section === "keys" && <Keys />}
+          {section === "users" && <Users key={person ?? ""} start={person} initial={initialUsers} onChanged={reload} />}
+          {section === "keys" && <Keys onPerson={(id) => (setPerson(id), go("users"))} />}
           {section === "reports" && <MessageReports />}
           {section === "content" && <Content onChanged={reload} />}
           {section === "settings" && <Settings site={data.site} onSaved={onSaved} />}

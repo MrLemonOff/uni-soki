@@ -1,6 +1,6 @@
 # download
 
-Uses: components, core, i18n
+Uses: components, core, i18n, site
 
-- `app/(app)/download/page.jsx` (20) metadata:5 DownloadPage:17
+- `app/(app)/download/page.jsx` (34) generateMetadata:7 DownloadPage:31
 - `frontend/features/download/DownloadScreen.jsx` (207) Glyph:27 DownloadScreen:98

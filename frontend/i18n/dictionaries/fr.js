@@ -1,27 +1,21 @@
+import merge from "./merge";
 import studio from "./studio/fr";
+import labs from "./labs/fr";
 import adminExtra from "./admin/fr";
 import siteExtra from "./site/fr";
 import chat from "./chat/fr";
 
 const fr = {
   studio,
+  labs,
   common: {
     tagline: "Ton compagnon d'études à la fac",
-    continue: "Continuer",
-    skip: "Passer",
-    back: "Retour",
     save: "Enregistrer",
     saveChanges: "Enregistrer",
     cancel: "Annuler",
-    saved: "Enregistré",
     close: "Fermer",
     logout: "Se déconnecter",
-    profile: "Profil",
-    settings: "Paramètres",
-    home: "Accueil",
-    or: "ou",
     change: "Modifier",
-    remove: "Retirer",
     account: "Compte",
     language: "Langue",
     showPassword: "Afficher le mot de passe",
@@ -41,25 +35,7 @@ const fr = {
     copyImageLink: "Copier le lien de l'image",
     copyPage: "Copier le lien de la page",
     open: "Ouvrir",
-    openProfile: "Ouvrir le profil"
-  },
-  levels: {
-    "1": "1ère année Bac",
-    "2": "2ème année Bac",
-    free: "Bac libre",
-    sub1: "Bac 1 · Examen régional",
-    sub2: "Bac 2 · Examen national",
-    subfree: "Candidat libre · Examen national",
-    freeBadge: "Libre",
-    other: "Autre",
-    subother: "Ni examen régional (Jihawi) ni examen national (Watani)",
-    otherNote: "Sans examen du Bac"
-  },
-  streams: {
-    science: "Scientifique",
-    literary: "Littéraire",
-    scienceSub: "Sciences expérimentales, maths, techniques...",
-    literarySub: "Lettres et sciences humaines",
+    
   },
   login: {
     title: "Bon retour",
@@ -69,59 +45,15 @@ const fr = {
     submit: "Se connecter",
     createAccount: "Créer un compte",
   },
-  authCode: {
-    "title": {
-      "signup": "Confirme ton e-mail",
-      "login": "Saisis ton code de connexion",
-      "reset": "Saisis le code de réinitialisation",
-      "enable": "Confirme ton e-mail"
-    },
-    "lead": "Nous avons envoyé un code à 6 chiffres à {email}. Il est valable 10 minutes.",
-    "digit": "Chiffre {n}",
-    "confirm": "Confirmer",
-    "resend": "Envoyer un nouveau code",
-    "resendIn": "Nouveau code dans {s} s",
-    "resent": "Un nouveau code est en route.",
-    "sendFailed": "L'e-mail n'a pas pu être envoyé. Réessaie dans un instant.",
-    "triesLeft": "{n} essais restants",
-    "checkSpam": "Rien pour l'instant ? Regarde dans tes courriers indésirables.",
-    "back": "Retour"
-  },
-  reset: {
-    "link": "Mot de passe oublié ?",
-    "title": "Réinitialise ton mot de passe",
-    "lead": "Saisis l'e-mail de ton compte, nous t'enverrons un code.",
-    "email": "E-mail",
-    "send": "Envoyer le code",
-    "newTitle": "Choisis un nouveau mot de passe",
-    "newPassword": "Nouveau mot de passe",
-    "save": "Enregistrer le mot de passe",
-    "done": "Mot de passe changé. Connecte-toi avec le nouveau.",
-    "back": "Retour à la connexion"
-  },
   signup: {
     haveAccount: "Tu as déjà un compte ?",
     signIn: "Se connecter",
-    yearTitle: "Tu es en quelle année ?",
-    yearSubtitle: "On prépare un contenu adapté à ton niveau.",
-    groupTitle: "Dans quel domaine es-tu ?",
-    groupSubtitle: "Choisis d'abord le grand groupe, puis ta filière exacte.",
-    streamTitle: "Quelle est ta filière ?",
-    streamSubtitle: "Choisis celle dans laquelle tu étudies.",
-    profileTitle: "Présente-toi",
-    profileSubtitle: "C'est ainsi que ton nom apparaîtra dans Soki.",
     displayName: "Nom affiché",
     username: "Nom d'utilisateur",
     usernameHint: "Minuscules, chiffres, _ ou . uniquement",
-    avatarTitle: "Ta photo de profil",
-    avatarSubtitle: "Tout le monde commence avec Soki sur une couleur porte-bonheur. Tu peux importer ta propre photo.",
     accountTitle: "Crée ton compte",
-    accountSubtitle: "Dernière étape ! Tu t'en serviras pour te connecter.",
-    email: "E-mail",
     password: "Mot de passe",
     passwordHint: "Au moins 8 caractères",
-    strength: "Force du mot de passe : {level}",
-    strengthLevels: { 1: "faible", 2: "moyenne", 3: "bonne", 4: "forte" },
     create: "Créer le compte",
     welcome: "Bienvenue sur Soki, {name} !",
     ready: "Ton compte est prêt. C'est parti.", keySubtitle: "Il te faut une clé d'activation donnée par un admin pour créer un compte.", key: "Clé d'activation", keyHint: "SOKI-XXXXX-XXXXX-XXXXX. Utilisable une seule fois.",
@@ -148,16 +80,9 @@ const fr = {
     title: "Photo de profil",
   },
   planner: {
-    subtitle: "Tes listes de tâches et tes comptes à rebours, au même endroit.",
-    summary: "{open} tâches à faire · {today} pour aujourd'hui",
-    tabTodo: "À faire",
-    tabCountdowns: "Comptes à rebours",
-    pinned: "Épinglés",
     today: "Aujourd'hui",
     tomorrow: "Demain",
     overdue: "En retard",
-    todayHint: "Tout ce qui est pour aujourd'hui ou en retard, dans toutes tes listes",
-    todayEmpty: "Rien pour aujourd'hui. Profite !",
     saveError: "Impossible d'enregistrer ton planning. Vérifie ta connexion.",
     options: "Options",
     pin: "Épingler",
@@ -167,10 +92,7 @@ const fr = {
     icon: "Icône",
     pinList: "Épingler cette liste",
     pinListHint: "Les listes épinglées restent en haut.",
-    pinTask: "Épingler cette tâche",
-    pinTaskHint: "Les tâches épinglées restent en haut du planning.",
     list: {
-      lists: "Mes listes",
       new: "Nouvelle liste",
       edit: "Modifier la liste",
       delete: "Supprimer la liste",
@@ -178,49 +100,22 @@ const fr = {
       deleteBody: "« {name} » et ses {count} tâches seront supprimées pour de bon.",
       name: "Nom de la liste",
       namePh: "Maths, Devoirs, Révisions…",
-      progress: "{done} sur {total} terminées",
       clearDone: "Effacer les tâches terminées",
-      emptyTitle: "Aucune liste pour l'instant",
-      emptyBody: "Crée une liste pour une matière, tes devoirs ou tout ce que tu veux faire.",
-      count: "{n} tâches à faire"
+      
     },
     task: {
-      quick: "Ajoute une tâche et appuie sur Entrée",
-      more: "Plus d'options",
       add: "Ajouter",
-      new: "Nouvelle tâche",
       edit: "Modifier la tâche",
       delete: "Supprimer",
-      title: "Tâche",
-      note: "Note",
       due: "Date",
       time: "Heure",
-      noDue: "Retirer la date",
       priority: "Priorité",
       repeat: "Répéter",
       repeatHint: "Choisis une date pour répéter une tâche.",
-      list: "Liste",
-      none: "Aucune tâche ici. Ajoute-en une au-dessus.",
-      noneDone: "Aucune tâche terminée.",
       complete: "Marquer comme faite",
       undo: "Marquer comme non faite",
       repeated: "Fait ! Prochaine fois : {date}",
       deleted: "Tâche supprimée"
-    },
-    filter: {
-      label: "Afficher",
-      open: "À faire",
-      done: "Faites",
-      all: "Tout"
-    },
-    sort: {
-      manual: "Trier : plus récentes",
-      due: "Trier : par date",
-      priority: "Trier : par priorité",
-      by: {
-        due: "Triées par date",
-        priority: "Triées par priorité"
-      }
     },
     priority: {
       p0: "Sans priorité",
@@ -243,14 +138,9 @@ const fr = {
     cd: {
       new: "Nouveau",
       done: "Terminé",
-      short: "{d} j {h} h",
       finished: "« {name} » est terminé !",
-      emptyTitle: "Aucun compte à rebours",
-      emptyBody: "Compte les jours jusqu'à une date (comme le Bac), ou lance un minuteur ou un cooldown qui redémarre tout seul.",
       newDate: "Compte à rebours vers une date",
       newTimer: "Minuteur ou cooldown",
-      newDateHint: "Examen, vacances, anniversaire…",
-      newTimerHint: "Séance d'étude, pause…",
       cooldownLabel: "Cooldown · {time}",
       timerLabel: "Minuteur · {time}",
       drag: "Glisser pour réorganiser",
@@ -267,12 +157,8 @@ const fr = {
       },
       pause: "Pause",
       again: "Recommencer",
-      resume: "Reprendre",
       start: "Démarrer",
       reset: "Réinitialiser",
-      autoRestartShort: "Redémarre tout seul",
-      notifyOn: "Alerte activée",
-      notifyOff: "Alerte coupée",
       kind: "Type",
       kindDate: "Une date",
       kindTimer: "Un minuteur",
@@ -317,26 +203,18 @@ const fr = {
     reschedule: "Tout mettre à aujourd'hui",
     later: "Plus tard",
     yesterday: "Hier",
-    tasks: "Tâches",
     doneShort: "faites aujourd'hui",
     progress: "{done} sur {total} faites aujourd'hui",
     daysLeft: "{n} jours",
-    upcomingSub: "Tes 7 prochains jours, puis tout le reste.",
-    pinnedSub: "Les tâches et comptes à rebours que tu gardes sous les yeux.",
     completedSub: "{n} tâches terminées",
-    countdownsSub: "Compte les jours avant les grands moments, ou lance des minuteurs.",
     todayEmptyTitle: "Rien de prévu aujourd'hui",
     todayEmptyBody: "Ajoute une tâche ci-dessus, ou appuie sur Q n'importe où sur cette page.",
     todayEmptyTouch: "Ajoute ta première tâche ci-dessus.",
     todayDoneTitle: "Tout est fait pour aujourd'hui",
     todayDoneBody: "Tu as terminé tout ce que tu avais prévu. Bravo.",
     completedToday: "Terminées aujourd'hui",
-    pinnedEmptyTitle: "Rien d'épinglé",
-    pinnedEmptyBody: "Épingle une tâche ou un compte à rebours pour le garder ici et en haut de tes listes.",
     completedEmptyTitle: "Aucune tâche terminée",
     completedEmptyBody: "Les tâches que tu coches apparaissent ici, jour par jour.",
-    listEmptyTitle: "Cette liste est vide",
-    listEmptyBody: "Ajoute ta première tâche ci-dessus.",
     clearAll: "Tout effacer",
     clearAllTitle: "Supprimer toutes les tâches terminées ?",
     clearAllBody: "{n} tâches terminées seront supprimées définitivement.",
@@ -358,18 +236,14 @@ const fr = {
     quick: {
       title: "Nom de la tâche",
       note: "Description",
-      hint: "Astuce : écris « demain » ou « p1 » dans le nom."
+      
     },
     panel: {
       subtasks: "Sous-tâches",
       addSubtask: "Ajouter une sous-tâche",
       created: "Créée le {date}"
-    },
-    sortShort: {
-      manual: "Plus récentes",
-      due: "Par date",
-      priority: "Par priorité"
-    }
+    }, share: { menu: "Envoyer à un ami", added: "Ajouté à ton planning", had: "Il est déjà dans ton planning", failed: "Impossible de l'ajouter. Réessaie." },
+    
   },
   download: {
     badge: "Applications bientôt disponibles",
@@ -419,7 +293,7 @@ const fr = {
       },
       notify: {
         title: "Notifications à l'heure",
-        text: "Dates limites, nouveaux concours et minuteurs terminés, au bon moment."
+        text: "Dates limites, messages et minuteurs terminés, au bon moment."
       },
       free: {
         title: "Gratuit, sans pub",
@@ -427,128 +301,10 @@ const fr = {
       }
     }
   },
-  tawjih: {
-    subtitle: "Concours, écoles et résultats après le Bac, tout simplement.",
-    savedToast: "Enregistré. Retrouve-le dans l'onglet Enregistrés.",
-    unsavedToast: "Retiré des Enregistrés.",
-    noDate: "Pas de date limite",
-    closed: "Fermé",
-    closesToday: "Dernier jour aujourd'hui !",
-    daysLeft: "Plus que {n} jours",
-    until: "Ouvert jusqu'au {date}",
-    save: "Enregistrer",
-    unsave: "Retirer des Enregistrés",
-    savedBtn: "Enregistré",
-    forYou: "Pour ton Bac",
-    inCities: "Dans {n} villes",
-    years: "{n} ans",
-    dorm: "Internat",
-    showMore: "Voir plus ({n})",
-    showAllBacs: "Voir tous les Bacs",
-    offline: "Tawjih ne peut pas charger pour l'instant. Réessaie dans une minute.",
-    retry: "Réessayer",
-    help: {
-      s1: "Choisis ton Bac",
-      s1b: "On te montre seulement ce à quoi tu peux postuler.",
-      s2: "Enregistre ce qui te plaît",
-      s2b: "Touche le marque-page sur une carte.",
-      s3: "Reçois des rappels",
-      s3b: "On te prévient avant les dates limites et quand de nouveaux concours sortent.",
-      hide: "Masquer les conseils"
-    },
-    myBac: "Mon Bac",
-    pickBac: "Choisis ton Bac",
-    onlyMine: "Seulement pour mon Bac",
-    search: "Cherche une école, une ville, un concours…",
-    scope: {
-      label: "Afficher",
-      all: "Tout",
-      mine: "Pour ma filière"
-    },
-    mine: {
-      accept: "Elles acceptent :",
-      after: "Après le 2 Bac, ta filière peut mener à :",
-      noFiliere: "Choisis ta filière dans les Paramètres et Soki te montrera ce qui lui correspond.",
-      goSettings: "Ouvrir les Paramètres"
-    },
-    tabs: {
-      concours: "Concours",
-      results: "Résultats",
-      schools: "Écoles",
-      qa: "Questions",
-      saved: "Enregistrés"
-    },
-    hints: {
-      concours: "Les concours sont les examens d'entrée des écoles. Postule avant la date limite.",
-      results: "Les listes des admis. Ouvre-en une pour voir les listes PDF.",
-      schools: "Les écoles et facultés que tu peux rejoindre après le Bac.",
-      qa: "Les réponses aux questions que les élèves posent le plus.",
-      saved: "Tout ce que tu as enregistré, au même endroit. On te prévient avant la fermeture des concours enregistrés."
-    },
-    openNow: "Ouverts",
-    emptyConcours: "Aucun concours trouvé.",
-    emptyResults: "Aucun résultat trouvé.",
-    emptySchools: "Aucune école ne correspond à ces filtres.",
-    emptySearch: "Rien ne correspond à ta recherche.",
-    f: {
-      sector: "Domaine",
-      allSectors: "Tous les domaines",
-      city: "Ville",
-      allCities: "Toutes les villes",
-      duration: "Durée",
-      anyDuration: "Toute durée",
-      dorm: "Avec internat",
-      clear: "Effacer les filtres"
-    },
-    savedEmpty: "Rien d'enregistré",
-    savedEmptyBody: "Touche le marque-page sur un concours, un résultat ou une école pour le garder ici.",
-    credit: "Informations de",
-    openSource: "Ouvrir la source",
-    close: "Fermer",
-    website: "Site web",
-    whoCan: "Qui peut postuler (types de Bac)",
-    loadError: "Impossible de charger les détails. Réessaie.",
-    bacTitle: "Quel est ton Bac ?",
-    bacBody: "On te montrera les concours et écoles qui l'acceptent.",
-    clearBac: "Tout afficher (sans Bac)",
-    alerts: {
-      button: "Alertes",
-      title: "Alertes",
-      done: "Terminé",
-      testBody: "Les notifications sont activées.",
-      modeTitle: "Nouveaux concours et résultats",
-      off: "Non",
-      all: "Tout",
-      offHint: "Tu ne recevras pas d'alertes pour les nouveaux concours ou résultats.",
-      mineHint: "Tu reçois une alerte quand un concours ou un résultat sort pour ton Bac.",
-      allHint: "Tu reçois une alerte pour chaque nouveau concours et résultat.",
-      needBac: "Choisis d'abord ton Bac, sinon tu recevras tout.",
-      deadlines: "Rappels de date limite",
-      deadlinesHint: "3 jours et 1 jour avant la fermeture d'un concours enregistré.",
-      device: "Notifications sur cet appareil",
-      device_on: "Activé : les alertes s'affichent aussi sur cet appareil quand Soki est ouvert.",
-      device_off: "Désactivé : les alertes apparaissent seulement dans la cloche.",
-      device_blocked: "Bloqué dans les réglages du navigateur. Autorise les notifications pour ce site.",
-      device_unsupported: "Ce navigateur ne gère pas les notifications."
-    }
-  },
   notif: {
     markAll: "Tout marquer comme lu",
     clear: "Tout effacer",
-    new_concours: "Nouveau concours",
-    new_result: "Nouveaux résultats",
-    deadline_today: "Dernier jour pour postuler aujourd'hui !",
-    deadline_soon: "Ferme dans {days} jours",
     countdown_done: "Ton compte à rebours est terminé",
-    community_comment: "{name} a commenté ton post",
-    community_comments_one: "{name} et une autre personne ont commenté ton post",
-    community_replies_one: "{name} et une autre personne ont répondu à ton commentaire",
-    community_comments: "{name} et {n} autres ont commenté ton post",
-    community_reply: "{name} a répondu à ton commentaire",
-    community_replies: "{name} et {n} autres ont répondu à ton commentaire",
-    community_accepted: "{name} a accepté ta réponse",
-    community_removed: "Un modérateur a retiré ton post",
-    community_comment_removed: "Un modérateur a retiré ton commentaire",
     board_invite: "{name} t'invite sur un tableau blanc",
     duel_invite: "{name} te défie en duel",
     duel_finished: "{name} a terminé votre duel. À toi de jouer !",
@@ -556,186 +312,7 @@ const fr = {
     duel_lost: "{name} a gagné votre duel",
     duel_draw: "Égalité dans ton duel avec {name}",
     duel_declined: "{name} a refusé ton duel",
-    duel_expired: "Ton duel avec {name} a expiré"
-  },
-  discover: {"lessonN":"Leçon {n}","lessonsList":"Leçons","lessonsCount":"{done} leçons faites sur {total}","nextLesson":"Leçon suivante",
-    like: "J'aime",
-    unlike: "Retirer le j'aime",
-    lead: "Une boutique de communautés, leçons, compétences, quiz et tableaux blancs. Ajoute ce qui te plaît à ta bibliothèque, ou publie les tiens.",
-    publish: "Publier",
-    search: "Chercher des leçons, quiz, packs…",
-    clear: "Effacer la recherche",
-    breadcrumb: "Fil d'Ariane",
-    tabs: {
-      all: "Tout",
-      community: "Communautés",
-      lesson: "Leçons",
-      skill: "Compétences",
-      quiz: "Quiz",
-      whiteboard: "Tableaux blancs",
-      library: "Ma bibliothèque"
-    },
-    kinds: {
-      community: "Communauté",
-      lesson: "Leçon",
-      skill: "Compétence",
-      quiz: "Quiz",
-      whiteboard: "Tableau blanc"
-    },
-    pack: "Pack",
-    packOf: "Pack · {kind}",
-    packs: "Packs",
-    more: "Autres {kind}",
-    results: "Résultats",
-    seeAll: "Tout voir",
-    sizes: {"lessons":"{n} leçons",
-      items: "{n} éléments",
-      quiz: "{n} questions",
-      skill: "{n} étapes",
-      community: "{n} sujets"
-    },
-    allSubjects: "Toutes les matières",
-    allLangs: "Toutes les langues",
-    langs: {
-      fr: "Français",
-      ar: "العربية",
-      en: "English"
-    },
-    subjects: {
-      math: "Maths",
-      physics: "Physique-chimie",
-      svt: "SVT",
-      french: "Français",
-      english: "Anglais",
-      arabic: "Arabe",
-      philosophy: "Philosophie",
-      history: "Histoire-géographie",
-      islamic: "Éducation islamique",
-      economy: "Économie",
-      programming: "Programmation",
-      methods: "Méthodes de travail",
-      other: "Autre"
-    },
-    sortLabel: "Trier",
-    sort: {
-      popular: "Populaires",
-      new: "Récents"
-    },
-    official: "Soki",
-    adds: "{n} ajouts",
-    members: "{n} membres",
-    add: "Ajouter",
-    added: "Dans ta bibliothèque",
-    join: "Rejoindre",
-    joined: "Membre",
-    addAll: "Tout ajouter",
-    addedAll: "Tout est dans ta bibliothèque",
-    removeAll: "Tout retirer",
-    openBoard: "Ouvrir dans Tableau blanc",
-    emptySearch: {
-      title: "Aucun résultat",
-      body: "Essaie d'autres mots, ou retire les filtres de matière et de langue."
-    },
-    emptyLibrary: {
-      title: "Ta bibliothèque est vide",
-      body: "Appuie sur le bouton plus d'un élément de Découvrir pour le garder ici."
-    },
-    emptyPack: {
-      title: "Ce pack est vide",
-      body: "Son auteur n'a encore rien ajouté.",
-      mine: "Utilise le menu à trois points pour ajouter tes éléments à ce pack."
-    },
-    toasts: {
-      error: "Un problème est survenu. Réessaie.",
-      boardLimit: "Tu as atteint la limite de tableaux, certains n'ont pas été copiés.",
-      removed: "Retiré de ta bibliothèque",
-      board: "Copié dans tes tableaux blancs",
-      joined: "Tu as rejoint la communauté",
-      added: "Ajouté à ta bibliothèque",
-      deleted: "Supprimé",
-      published: "Publié dans Découvrir"
-    },
-    moreOptions: "Plus d'options",
-    managePack: "Modifier le contenu du pack",
-    delete: "Supprimer",
-    deleteTitle: "Supprimer de Découvrir ?",
-    deleteBody: "Il disparaîtra de Découvrir et des bibliothèques de tout le monde. Les copies de tableaux restent dans leurs tableaux. Action irréversible.",
-    deletePackBody: "Le pack sera supprimé. Les éléments qu'il contient restent publiés séparément. Action irréversible.",
-    cancel: "Annuler",
-    save: "Enregistrer",
-    lessonDone: "Terminée",
-    markDone: "Marquer comme terminée",
-    addToTrack: "Ajoute-le à ta bibliothèque pour suivre ta progression.",
-    best: "Ton meilleur score : {score} / {total}",
-    startQuiz: "Commencer le quiz",
-    quizPerfect: "Score parfait",
-    quizGood: "Bien joué",
-    quizRetry: "Continue à t'entraîner, tu vas y arriver",
-    retry: "Réessayer",
-    questionOf: "Question {n} sur {total}",
-    correct: "Correct",
-    wrong: "Pas tout à fait",
-    next: "Suivant",
-    seeResult: "Voir le résultat",
-    stepsDone: "{done} étapes sur {total} terminées",
-    topics: "Sujets",
-    communityNote: "Les communautés rejointes sont gardées dans ta bibliothèque. Leurs discussions se passent sur la page Communauté, où les membres publient, posent des questions et répondent.",
-    openCommunity: "Ouvrir les discussions",
-    boardNote: "L'ajouter crée ta propre copie dans Tableau blanc, prête à modifier. L'original ne change pas.",
-    inPack: "Dans ce pack",
-    noOwnItems: "Tu n'as pas encore de {kind} libres à mettre dans un pack. Publies-en d'abord.",
-    publishTitle: "Publier dans Découvrir",
-    publishAs: "Publier : {kind}",
-    back: "Retour",
-    publishBtn: "Publier",
-    choose: "Que veux-tu partager ?",
-    typeHints: {
-      community: "Un groupe autour d'une matière ou d'une filière",
-      lesson: "Une leçon écrite avec titres et formules",
-      skill: "Un parcours d'étapes pour apprendre quelque chose",
-      quiz: "Des questions à choix multiples avec réponses",
-      whiteboard: "Un de tes tableaux blancs, comme modèle",
-      pack: "Un dossier qui regroupe tes éléments d'un même type"
-    },
-    packKind: "Ce que contient ce pack",
-    fields: {
-      title: "Titre",
-      summary: "Courte description",
-      subject: "Matière",
-      lang: "Langue",
-      body: "Leçon",
-      bodyHint: "Commence une ligne par ## pour un titre, - pour une liste et > pour une formule clé.",
-      question: "Question",
-      questionN: "Question {n}",
-      removeQuestion: "Retirer la question",
-      correct: "Marquer comme bonne réponse",
-      choice: "Choix {n}",
-      explain: "Explication (facultatif)",
-      addQuestion: "Ajouter une question",
-      stepN: "Étape {n}",
-      removeStep: "Retirer l'étape",
-      stepTitle: "Titre de l'étape",
-      stepText: "Ce qu'il faut faire",
-      addStep: "Ajouter une étape",
-      topics: "Sujets",
-      topicsHint: "Sépare les sujets par des virgules, 8 au maximum.",
-      board: "Choisis un tableau blanc",
-      noBoards: "Tu n'as pas encore de tableau blanc. Dessines-en un d'abord.",
-      packItems: "Éléments du pack"
-    },
-    visibility: "Ce que tu publies est visible par tous les utilisateurs connectés de Soki. Partage seulement ton propre travail et respecte les règles de la communauté.",
-    errors: {
-      title: "Donne-lui un titre.",
-      kind: "Choisis quoi publier.",
-      body: "Écris d'abord la leçon.",
-      questions: "Ajoute au moins une question avec un texte et deux choix.",
-      steps: "Ajoute au moins une étape avec un titre.",
-      board: "Choisis un de tes tableaux blancs.",
-      emptyBoard: "Ce tableau est vide. Dessine d'abord quelque chose.",
-      tooBig: "Ce tableau est trop lourd pour être publié (5 Mo au maximum).",
-      limit: "Tu as atteint la limite de 60 éléments publiés.",
-      unknown: "Un problème est survenu. Réessaie."
-    }
+    duel_expired: "Ton duel avec {name} a expiré", code_invite: "{name} t'invite à coder ensemble", room_invite: "{name} t'invite dans une salle Ensemble"
   },
   courses: {
     title: "Leçons",
@@ -762,24 +339,10 @@ const fr = {
     streakToday: "Tu as étudié aujourd'hui. Bravo.",
     streakKeep: "Termine une leçon ou un quiz aujourd'hui pour garder ta série.",
     subjectsTitle: "Tes matières",
-    savedTitle: "Matières enregistrées",
-    savedEmpty: "Rien d'enregistré pour l'instant. Ajoute des leçons depuis Découvrir et elles apparaîtront ici.",
-    savedFind: "Ouvrir Découvrir",
-    savedDone: "Terminé",
     emptyTitle: "Pas encore de matières pour ce semestre.",
-    noLessons: {
-      title: "Les leçons pour {study} arrivent bientôt",
-      body: "Soki n'a pas encore de leçons pour cette filière. Tu peux utiliser les autres pages et parcourir les leçons d'une autre branche.",
-      browse: "Voir d'autres leçons",
-    },
     comingSoon: {"title":"Bientôt disponible","body":"Les cours de {track} arrivent. Pour l'instant seul le S1 est ouvert."},
-    otherLevel: {
-      title: "Aucun cours pour ton niveau",
-      body: "Ton compte est sur Autre, donc il n'y a pas de leçons du Bac ici. Les autres pages fonctionnent normalement.",
-    },
     progressLabel: "{pct} % terminé",
     breadcrumb: "Fil d'Ariane",
-    allYears: "Les deux années",
     soon: "Bientôt",
     soonCourse: "Bientôt disponible",
     emptyCourseTitle: "Pas encore de leçons",
@@ -870,7 +433,7 @@ const fr = {
       progress: "{done} partie(s) faite(s) sur {total}",
 
       next: "Partie suivante",
-      empty: "Pas encore de leçons. La première arrive bientôt.", lab: "Labo"
+      empty: "Pas encore de leçons. La première arrive bientôt.", lab: "Labo", codeTry: "Essaie le code de la leçon", codeExample: "Exemple {n}", level1: "Facile", level2: "Moyen", level3: "Difficile", exDone: "Je l'ai fait", moreQuiz: "Quiz de 20 questions sur cette leçon"
     },
     prev: "Précédente",
     next: "Suivante",
@@ -902,104 +465,16 @@ const fr = {
       philosophy: "Philosophie",
       arabic: "Arabe",
       history: "Histoire-géographie",
-      english: "Anglais", analyse: "Analyse", algebre: "Algèbre", electrostatique: "Électrostatique", mecanique: "Mécanique du point", architecture: "Architecture des ordinateurs", programmation: "Algorithmique et programmation"
+      english: "Anglais", analyse: "Analyse", algebre: "Algèbre", electrostatique: "Électrostatique et optique", mecanique: "Thermodynamique", architecture: "Architecture des ordinateurs", programmation: "Algorithmique et programmation"
     },
     tracks: {
-      "2bac-smb": {
-        name: "Sciences mathématiques B",
-        hint: "2e année Bac, filière scientifique"
-      },
-      "2bac-agro": {
-        name: "Sciences agronomiques",
-        hint: "2e année Bac, filière scientifique"
-      },
-      "2bac-ste": {
-        name: "Sciences et technologies électriques (STE)",
-        hint: "2e année Bac, filière technologique"
-      },
-      "2bac-stm": {
-        name: "Sciences et technologies mécaniques (STM)",
-        hint: "2e année Bac, filière technologique"
-      },
-      "2bac-seg": {
-        name: "Sciences économiques (SEG)",
-        hint: "2e année Bac, filière économique"
-      },
-      "2bac-sgc": {
-        name: "Sciences de gestion comptable (SGC)",
-        hint: "2e année Bac, filière économique"
-      },
-      "2bac-arts": {
-        name: "Arts appliqués",
-        hint: "2e année Bac, filière arts"
-      },
-      "2bac-charia": {
-        name: "Sciences de la charia",
-        hint: "2e année Bac, enseignement originel"
-      },
-      "2bac-arabic": {
-        name: "Langue arabe",
-        hint: "2e année Bac, enseignement originel"
-      },
-      "1bac-st": {
-        name: "Sciences et technologies",
-        hint: "1re année Bac, filière technologique"
-      },
-      "1bac-seg": {
-        name: "Économie et gestion",
-        hint: "1re année Bac, filière économique"
-      },
-      "1bac-arts": {
-        name: "Arts appliqués",
-        hint: "1re année Bac, filière arts"
-      },
-      "1bac-charia": {
-        name: "Sciences de la charia",
-        hint: "1re année Bac, enseignement originel"
-      },
-      "1bac-arabic": {
-        name: "Langue arabe",
-        hint: "1re année Bac, enseignement originel"
-      },
-      "2bac-pc": {
-        name: "Sciences physiques (PC)",
-        hint: "2e année Bac, filière scientifique"
-      },
-      "2bac-svt": {
-        name: "Sciences de la vie et de la Terre (SVT)",
-        hint: "2e année Bac, filière scientifique"
-      },
-      "2bac-sm": {
-        name: "Sciences mathématiques A",
-        hint: "2e année Bac, filière scientifique"
-      },
-      "2bac-lettres": {
-        name: "Lettres",
-        hint: "2e année Bac, filière littéraire"
-      },
-      "2bac-sh": {
-        name: "Sciences humaines",
-        hint: "2e année Bac, filière littéraire"
-      },
-      "1bac-sx": {
-        name: "Sciences expérimentales",
-        hint: "1re année Bac, filière scientifique"
-      },
-      "1bac-sm": {
-        name: "Sciences mathématiques",
-        hint: "1re année Bac, filière scientifique"
-      },
-      "1bac-lsh": {
-        name: "Lettres et sciences humaines",
-        hint: "1re année Bac, filière littéraire"
-      }, s1: {"name":"Semestre 1","hint":"Université"}, s2: {"name":"Semestre 2","hint":"Université"}, s3: {"name":"Semestre 3","hint":"Université"}, s4: {"name":"Semestre 4","hint":"Université"}, s5: {"name":"Semestre 5","hint":"Université"}, s6: {"name":"Semestre 6","hint":"Université"}
+      s1: {"name":"Semestre 1",}, s2: {"name":"Semestre 2",}, s3: {"name":"Semestre 3",}, s4: {"name":"Semestre 4",}, s5: {"name":"Semestre 5",}, s6: {"name":"Semestre 6",}
     },
     picker: {
       title: "Tu es en quel semestre ?",
       bodyFirst: "Choisis ton semestre pour avoir les bons cours.",
       body: "Tes matières suivent le semestre choisi. Ta progression est gardée.",
       confirm: "C'est mon semestre",
-      otherNote: "Autre : pas de leçons du Bac ici. Tu peux utiliser tout le reste de Soki.",
       change: "Changer de semestre"
     },
     blocks: {
@@ -1019,7 +494,7 @@ const fr = {
         pseudo: "Pseudo-code",
         sheet: "Tableur",
         text: "Texte"
-      }
+      }, openCode: "Lancer dans l'éditeur"
     },
     quiz: {
       title: "Mini quiz",
@@ -1036,505 +511,26 @@ const fr = {
       retryMsg: "Relis la leçon et retente ta chance.",
       saving: "Enregistrement...",
       unlockedDone: "Quiz réussi : leçon terminée"
-    }
-  },
-  skills: {"savedTitle":"Compétences enregistrées",
-    title: "Compétences",
-    lead: "Des cours courts à suivre à ton rythme : choisis un cours, suis les leçons et entraîne-toi avec des exercices.",
-    completedCount: "Leçons terminées : {n}",
-    startTitle: "Un bon point de départ",
-    all: "Tout",
-    error: "Un problème est survenu. Réessaie.",
-    unitN: "Unité {n}",
-    unitsCount: "Unités : {n}",
-    exercisesOf: "Exercices : {done}/{total}",
-    backToSkill: "Retour aux unités",
-    search: "Rechercher un cours",
-    clearSearch: "Effacer la recherche",
-    filters: {
-      category: "Catégorie",
-      level: "Niveau",
-      status: "Progression"
-    },
-    status: {
-      all: "Tous",
-      new: "Pas commencé",
-      going: "En cours",
-      done: "Terminé"
-    },
-    resumeLabel: "Reprendre où tu t'es arrêté",
-    results: "Cours trouvés : {n}",
-    allCourses: "Tous les cours",
-    clearFilters: "Effacer les filtres",
-    noMatchTitle: "Aucun cours trouvé",
-    noMatchBody: "Essaie un autre mot ou retire un filtre.",
-    comingSoon: "Bientôt",
-    minutes: "{n} min",
-    categories: {
-      programming: "Programmation",
-      maths: "Maths",
-      languages: "Langues",
-      technology: "Technologie"
-    },
-    levels: {
-      beginner: "Débutant",
-      intermediate: "Intermédiaire",
-      advanced: "Avancé"
-    },
-    items: {
-      python: {
-        name: "Python à partir de zéro",
-        desc: "Tes premiers pas en programmation : variables, types, affichage et saisie. Des leçons courtes avec des exercices à vérifier."
-      },
-      sql: {
-        name: "SQL",
-        desc: "Apprends à stocker, chercher et combiner des données dans des bases avec des requêtes simples."
-      },
-      c: {
-        name: "Programmation en C",
-        desc: "Le langage classique derrière de nombreux systèmes : variables, boucles, fonctions et mémoire."
-      },
-      cpp: {
-        name: "C++",
-        desc: "Va plus loin avec C++ : classes, objets et bibliothèque standard."
-      },
-      git: {
-        name: "Git et GitHub",
-        desc: "Sauvegarde ton travail par étapes, reviens en arrière et partage ton code."
-      },
-      java: {
-        name: "Java",
-        desc: "Apprends Java et la programmation orientée objet, pas à pas."
-      },
-      spanish: {
-        name: "Espagnol",
-        desc: "Commence à parler espagnol : salutations, mots du quotidien et phrases simples."
-      },
-      electronics: {
-        name: "Électronique et robotique",
-        desc: "Circuits, capteurs et petits robots : comprends comment fonctionnent les objets électroniques."
-      },
-      ai: {
-        name: "IA et LLM",
-        desc: "Comment fonctionnent l'intelligence artificielle et les chatbots, et comment bien les utiliser."
-      },
-      html: {
-        name: "HTML",
-        desc: "Le langage des pages web : titres, textes, liens, images et formulaires."
-      },
-      css: {
-        name: "CSS",
-        desc: "Embellis les pages web : couleurs, polices, espacements et mises en page."
-      },
-      javascript: {
-        name: "JavaScript",
-        desc: "Donne vie aux pages web : variables, fonctions, événements et DOM."
-      },
-      "mental-math": {
-        name: "Calcul mental",
-        desc: "Calcule plus vite de tête : astuces pour additionner, multiplier, les pourcentages et les estimations."
-      }
-    },
-    ex: {
-      label: "Exercice",
-      types: {"question":"Question",
-        js: "JavaScript",
-        web: "HTML et CSS",
-        dom: "HTML, CSS et JavaScript",
-        predict: "Prédis le résultat"
-      },
-      passed: "Réussi",
-      passedToast: "Exercice réussi",
-      lessonDone: "Tous les exercices sont réussis : leçon terminée",
-      allPassed: "Toutes les vérifications sont réussies. Bravo !",
-      someFailed: "{n} vérifications sur {total} réussies. Continue.",
-      console: "Console",
-      running: "Exécution...",
-      line: "ligne {n}",
-      timeout: "Arrêté après 2 secondes. Y a-t-il une boucle sans fin ?",
-      solution: "Solution",
-      useSolution: "Mettre dans l'éditeur",
-      editorLabel: "Éditeur de code",
-      editorFile: "Éditeur {file}",
-      editorHint: "Tab ajoute deux espaces. Ctrl + Entrée exécute. Appuie sur Échap, puis Tab, pour quitter l'éditeur.",
-      fileTabs: "Fichiers",
-      run: "Exécuter",
-      reset: "Réinitialiser",
-      showSolution: "Voir la solution",
-      hideSolution: "Masquer la solution",
-      noOutput: "Aucun affichage. Utilise console.log() pour afficher quelque chose.",
-      pressRun: "Appuie sur Exécuter pour voir ce que ton code affiche.",
-      preview: "Aperçu",
-      check: "Vérifier",
-      yourAnswer: "Ta réponse",
-      multilineHint: "Mets chaque ligne affichée sur sa propre ligne.",
-      checkAnswer: "Vérifier",
-      showAnswer: "Voir la réponse",
-      right: "Correct !",
-      wrong: "Pas tout à fait. Relis le code ligne par ligne et réessaie.",
-      answerIs: "La réponse",
-      tryAgain: "Réessayer"
-    }
+    }, more: {"title":"Pour t'entraîner","tds":"{n} feuilles de TD","finals":"{n} anciens CF","lab":"Labo","editor":"Éditeur de code"}
   },
   community: {
-    link: {
-      title: "Rejoindre avec un lien",
-      placeholder: "Colle un lien d'invitation",
-      copy: "Copier le lien d'invitation",
-      copied: "Lien d'invitation copié",
-      joinTitle: "Rejoindre {name}",
-      invalid: "Ce lien d'invitation ne fonctionne pas.",
-      banned: "Tu ne peux pas rejoindre cette communauté.",
-      back: "Retour aux communautés",
-    },
-    explore: "Explorer les communautés",
-    panel: {
-      title: "Membres",
-      close: "Fermer la liste des membres",
-      show: "Afficher les membres",
-      hide: "Masquer les membres",
-      loading: "Chargement des membres",
-      joinToSee: "Rejoins la communauté pour voir ses membres.",
-      error: "Impossible de charger les membres.",
-      more: "Et {n} autres membres.",
-      copyUsername: "Copier le nom d'utilisateur",
-      openCommunity: "Ouvrir la communauté"
-    },
-    space: {
-      createShort: "Créer une communauté",
-      createTitle: "Créer une communauté",
-      create: "Créer",
-      createLead: "Tu en as créé {used} sur {n}. Tu pourras tout modifier ensuite.",
-      limitReached: "Tu as déjà {n} communautés, le maximum. Supprime-en une pour en créer une autre.",
-      picture: "Image",
-      pictureHint: "Une photo ou un logo carré. Tu peux le recadrer.",
-      addPicture: "Ajouter une image",
-      changePicture: "Changer l'image",
-      removePicture: "Retirer",
-      name: "Nom",
-      summary: "Description",
-      topics: "Sujets",
-      topicsHint: "Sépare-les par des virgules, jusqu'à 8.",
-      subject: "Matière",
-      language: "Langue",
-      posting: "Qui peut publier",
-      postingMembers: "Tous les membres",
-      postingMods: "Seulement les rôles autorisés",
-      postingMembersHint: "Chaque membre peut lancer une publication.",
-      postingModsHint: "Les membres peuvent lire et commenter. Seuls toi et les rôles avec la permission de publier créent des posts.",
-      rules: "Règles de la communauté",
-      rulesHint: "Une règle par ligne, jusqu'à {n}. Elles s'affichent à côté des règles de Soki.",
-      created: "Communauté créée",
-      save: "Enregistrer les modifications",
-      saved: "Enregistré",
-      deleted: "Communauté supprimée",
-      manage: "Gérer",
-      manageTitle: "Gérer la communauté",
-      manageLead: "Change tout dans ta communauté et veille sur ses membres.",
-      manageLeadMod: "En tant que modérateur, tu peux retirer les membres qui enfreignent les règles.",
-      back: "Retour à la communauté",
-      details: "Détails",
-      members: "Membres",
-      membersLead: "Donne un rôle à un membre depuis le menu à côté de son nom. Crée et modifie les rôles plus haut.",
-      membersLeadMod: "Tu peux retirer les membres qui ne respectent pas les règles.",
-      roles: {
-        owner: "Créateur",
-        mod: "Modérateur",
-      },
-      banner: "Bannière",
-      bannerHint: "La grande image en haut de ta communauté.",
-      bannerFallback: "Pas encore de bannière : l'image de la communauté sert de bannière.",
-      addBanner: "Ajouter une bannière",
-      changeBanner: "Changer la bannière",
-      removeBanner: "Retirer la bannière",
-      bannerCropTitle: "Placer la bannière",
-      bannerCropHint: "Fais glisser l'image pour la déplacer et utilise le curseur pour zoomer.",
-      rolesTitle: "Rôles",
-      rolesLead: "Crée jusqu'à {n} rôles avec un nom, une couleur et ce qu'ils peuvent faire. Donne-les ensuite aux membres.",
-      roleName: "Nom du rôle",
-      roleColor: "Couleur",
-      deleteRole: "Supprimer le rôle",
-      roleHolders: "{n} membres ont ce rôle",
-      addRole: "Ajouter un rôle",
-      saveRoles: "Enregistrer les rôles",
-      rolesSaved: "Rôles enregistrés",
-      giveRole: "Donner le rôle : {role}",
-      removeRole: "Retirer son rôle",
-      perms: {
-        post: "Publier",
-        postHint: "Créer des posts quand la publication est limitée.",
-        delete: "Supprimer du contenu",
-        deleteHint: "Supprimer des posts et des commentaires.",
-        pin: "Épingler des posts",
-        pinHint: "Épingler ou désépingler des posts en haut.",
-        kick: "Retirer des membres",
-        kickHint: "Retirer des membres de la communauté.",
-        ban: "Bannir des membres",
-        banHint: "Bannir et débannir des membres."
-      },
-      mod: "Nommer modérateur",
-      unmod: "Retirer modérateur",
-      kick: "Retirer de la communauté",
-      ban: "Bannir",
-      unban: "Débannir",
-      bannedTitle: "Bannis",
-      bannedEmpty: "Personne n'est banni.",
-      bannedBadge: "Tu es banni",
-      dangerTitle: "Supprimer la communauté",
-      dangerBody: "Cela supprime la communauté avec toutes ses publications, commentaires et votes pour tout le monde. Impossible d'annuler.",
-      delete: "Supprimer la communauté",
-      deleteTitle: "Supprimer cette communauté ?",
-      deleteBody: "Toutes les publications et tous les commentaires seront supprimés pour tout le monde. Impossible d'annuler.",
-      transfer: "Transférer la propriété",
-      transferTitle: "Faire de {name} le propriétaire ?",
-      transferBody: "Cette personne devient propriétaire de cette communauté et tu deviens un membre ordinaire. Seule elle peut te la rendre.",
-      kickTitle: "Retirer {name} ?",
-      kickBody: "La personne quitte la communauté mais peut la rejoindre à nouveau.",
-      banTitle: "Bannir {name} ?",
-      banBody: "La personne quitte la communauté et ne peut plus la rejoindre tant que tu ne la débannis pas.",
-      done: {
-        role: "Rôle de {name} mis à jour",
-        transfer: "{name} est maintenant propriétaire",
-        kick: "{name} a été retiré",
-        ban: "{name} a été banni",
-        unban: "{name} peut rejoindre à nouveau",
-        mod: "{name} est maintenant modérateur",
-        unmod: "{name} n'est plus modérateur",
-      },
-      pin: "Épingler dans la communauté",
-      unpin: "Désépingler",
-      pinned: "Épinglé",
-      toastPinned: "Publication épinglée",
-      toastUnpinned: "Publication désépinglée",
-      modsOnlyNote: "Seuls certains rôles peuvent publier ici",
-      ownRules: "Règles de la communauté",
-      sokiRules: "Règles de Soki",
-      errors: {
-        roleName: "Chaque rôle a besoin d'un nom.",
-        role: "Ce rôle n'existe plus.",
-        title: "Donne un nom à ta communauté.",
-        limit: "Tu ne peux avoir que 3 communautés.",
-        imageType: "Utilise une image PNG, JPG ou WebP.",
-        imageSize: "L'image est trop lourde.",
-        modsLimit: "Tu as atteint la limite de modérateurs.",
-        target: "Tu ne peux pas faire ça à cette personne.",
-        forbidden: "Tu n'as pas le droit de faire ça.",
-        banned: "Tu es banni de cette communauté.",
-        pinLimit: "Tu peux épingler jusqu'à 3 publications.",
-        modsOnly: "Seuls les modérateurs publient ici.",
-        generic: "Une erreur est survenue. Réessaie.",
-      },
-    },
-    title: "Communauté",
-    lead: "Pose tes questions, partage ce que tu sais et aidez-vous à préparer le Bac.",
-    home: "Fil d'accueil",
-    saved: "Enregistrés",
-    savedTitle: "Posts enregistrés",
-    savedLead: "Les posts que tu as mis de côté, du plus récent au plus ancien. Toi seul vois cette liste.",
-    yours: "Tes communautés",
-    browseAll: "Parcourir les communautés",
-    noneJoined: "Tu n'as pas encore rejoint de communauté. Demande un lien d'invitation, ou crées-en une.",
-    invite: "Tu vois les posts de toutes les communautés. Rejoins celles qui t'intéressent pour personnaliser ce fil.",
-    members: "{n} membres",
-    official: "Officielle",
-    join: "Rejoindre",
-    leave: "Quitter",
-    newPost: "Nouveau post",
-    inDiscover: "Voir dans Découvrir",
-    guidelinesLink: "Règles de la communauté",
-    breadcrumb: "Fil d'Ariane",
-    sortLabel: "Trier",
-    sorts: {
-      hot: "Tendance",
-      new: "Récents",
-      top: "Top",
-      best: "Meilleurs"
-    },
-    periods: {
-      week: "Cette semaine",
-      all: "Depuis toujours"
-    },
-    filters: {
-      all: "Tous les posts",
-      questions: "Questions",
-      unanswered: "Sans réponse"
-    },
-    discussion: "Discussion",
-    question: "Question",
-    solved: "Résolue",
-    underReview: "En cours d'examen",
-    edited: "modifié",
-    deletedUser: "[supprimé]",
-    deletedComment: "[supprimé]",
-    hiddenComment: "Ce commentaire est masqué pendant que les modérateurs l'examinent.",
-    hiddenPost: "Ce post est masqué pour les autres élèves pendant que les modérateurs examinent les signalements reçus.",
-    upvote: "Voter pour",
-    unvote: "Retirer mon vote",
-    save: "Enregistrer",
-    unsave: "Retirer des enregistrés",
-    copyLink: "Copier le lien",
-    more: "Plus d'options",
-    edit: "Modifier",
-    delete: "Supprimer",
     cancel: "Annuler",
-    close: "Fermer",
-    retry: "Réessayer",
-    reportAction: "Signaler",
-    modRemove: "Retirer (modération)",
-    modRemoveTitle: "Retirer ce contenu ?",
-    modRemoveBody: "Il sera supprimé pour tout le monde et son auteur sera prévenu qu'un modérateur l'a retiré.",
-    deletePostTitle: "Supprimer ce post ?",
-    deletePostBody: "Le post, son image et tous ses commentaires seront supprimés. C'est définitif.",
-    deleteCommentTitle: "Supprimer ce commentaire ?",
-    deleteCommentBody: "Si quelqu'un y a déjà répondu, il restera affiché comme [supprimé] pour que la discussion garde son sens.",
-    commentsCount: "{n} commentaires",
-    comment: "Commenter",
-    reply: "Répondre",
-    accept: "Accepter la réponse",
-    unaccept: "Annuler",
-    acceptedAnswer: "Réponse acceptée",
-    commentPlaceholder: "Ajoute un commentaire",
-    answerPlaceholder: "Écris une réponse. Explique la démarche, pas seulement le résultat.",
-    replyPlaceholder: "Répondre à {name}",
-    joinToReply: "Rejoins cette communauté pour commenter et répondre aux questions.",
-    loadMore: "Voir plus",
-    end: "Tu as tout vu.",
-    rules: {
-      title: "Règles",
-      kind: {
-        t: "Sois bienveillant",
-        d: "Respecte tout le monde. Critique les idées, jamais les personnes."
-      },
-      honest: {
-        t: "Aide, ne donne pas juste la réponse",
-        d: "Explique la méthode pour que les autres apprennent vraiment."
-      },
-      noLeaks: {
-        t: "Pas de triche ni de fuites",
-        d: "Ne partage jamais de sujets d'examen fuités et n'aide personne à tricher pendant un examen."
-      },
-      private: {
-        t: "Ce qui est privé reste privé",
-        d: "Pas de numéros de téléphone, d'adresses ni de données personnelles de qui que ce soit."
-      },
-      search: {
-        t: "Reste utile",
-        d: "Des titres clairs, la bonne communauté, pas de spam ni de pub."
-      }
-    },
-    composer: {
-      title: "Nouveau post",
-      editTitle: "Modifier le post",
-      post: "Publier",
-      save: "Enregistrer",
-      pickCommunity: "Choisis une communauté",
-      noCommunities: "Rejoins d'abord une communauté pour y publier.",
-      type: "Type de post",
-      questionHint: "Une question peut être marquée comme résolue quand tu acceptes la réponse qui t'a aidé.",
-      discussionHint: "Partage une astuce, une ressource ou lance une discussion.",
-      titleLabel: "Titre",
-      titleRequired: "Ajoute un titre",
-      bodyLabel: "Texte (facultatif)",
-      write: "Écrire",
-      preview: "Aperçu",
-      nothing: "Rien à afficher pour l'instant.",
-      formatting: "Mise en forme",
-      helpHeading: "Titre de section",
-      helpList: "Élément de liste",
-      helpQuote: "Encadré formule ou citation",
-      helpCode: "Code en ligne",
-      helpBold: "Gras",
-      addImage: "Ajouter une image",
-      removeImage: "Retirer l'image",
-      imageType: "Ce fichier n'est pas une image lisible par Soki.",
-      imageTooBig: "Cette image est trop lourde, même après redimensionnement.",
-      subject: "Matière",
-      noSubject: "Aucune matière",
-      guidelines: "Les posts et les images sont visibles par tous les utilisateurs connectés de Soki. Pas de fuites d'examen, pas de données personnelles d'autrui."
-    },
     report: {
-      titlePost: "Signaler ce post",
-      titleComment: "Signaler ce commentaire",
-      lead: "Les signalements sont anonymes. Les modérateurs les examinent, et un contenu signalé par plusieurs élèves est masqué en attendant.",
       reason: "Motif",
       note: "Ajouter des détails (facultatif)",
       send: "Envoyer",
-      reasons: {
-        spam: "Spam ou publicité",
-        harassment: "Harcèlement ou haine",
-        cheating: "Triche ou fuite d'examen",
-        wrong: "Information fausse",
-        other: "Autre chose"
-      },
-      hints: {
-        spam: "Publicité, liens ou posts répétés.",
-        harassment: "Insultes, intimidation, menaces ou contenu haineux.",
-        cheating: "Sujets d'examen fuités ou aide pour tricher pendant un examen.",
-        wrong: "Une erreur qui pourrait induire d'autres élèves en erreur.",
-        other: "Un autre problème avec les règles."
-      }
-    },
-    empty: {
-      homeTitle: "C'est calme ici",
-      homeBody: "Personne n'a encore publié dans tes communautés. Pose la première question.",
-      homeJoin: "Colle un lien d'invitation pour voir ici les publications d'une communauté.",
-      spaceTitle: "Aucun post pour l'instant",
-      spaceBody: "Sois le premier à poser une question ou à partager une astuce.",
-      spaceJoin: "Rejoins cette communauté pour écrire le premier post.",
-      savedTitle: "Rien d'enregistré",
-      savedBody: "Touche le signet d'un post pour le retrouver ici plus tard.",
-      filterTitle: "Aucun post ne correspond",
-      filterBody: "Essaie un autre tri ou un autre filtre.",
-      reset: "Afficher tous les posts",
-      commentsTitle: "Aucun commentaire",
-      answersTitle: "Aucune réponse pour l'instant",
-      commentsBody: "Lance la discussion."
+      
     },
     toasts: {
-      posted: "Ton post est en ligne",
-      edited: "Post modifié",
-      postDeleted: "Post supprimé",
-      commentDeleted: "Commentaire supprimé",
-      removed: "Retiré",
-      saved: "Enregistré",
-      unsaved: "Retiré des enregistrés",
       reported: "Merci, les modérateurs vont l'examiner",
       alreadyReported: "Tu as déjà signalé ce contenu",
-      accepted: "Réponse acceptée, question résolue",
-      unaccepted: "La réponse n'est plus acceptée",
-      copied: "Lien copié",
-      joined: "Tu as rejoint la communauté",
-      left: "Tu as quitté la communauté",
       error: "Un problème est survenu. Réessaie."
     },
-    errors: {
-      generic: "Un problème est survenu. Réessaie.",
-      rate: "Tu publies beaucoup. Fais une petite pause et réessaie plus tard.",
-      notMember: "Rejoins d'abord cette communauté.",
-      imageType: "Cette image n'a pas pu être utilisée. Essaie un JPEG, PNG ou WebP.",
-      imageSize: "Cette image est trop lourde (1,5 Mo maximum).",
-      title: "Ajoute un titre.",
-      titleLong: "Le titre est trop long.",
-      bodyLong: "Le texte est trop long.",
-      parent: "On ne peut plus répondre à ce commentaire.",
-      loadTitle: "Impossible de charger les posts",
-      loadBody: "Vérifie ta connexion et réessaie."
-    },
     moderation: {
-      title: "Modération",
-      short: "Modération",
-      lead: "Posts et commentaires signalés. Garde ce qui respecte les règles, retire le reste.",
       refresh: "Actualiser",
-      post: "Post",
-      comment: "Commentaire",
-      hidden: "Masqué",
       reports: "{n} signalements",
-      open: "Ouvrir",
-      keep: "Garder",
-      remove: "Retirer",
       kept: "Gardé, signalements clos",
-      emptyTitle: "Rien à signaler",
-      emptyBody: "Aucun signalement n'attend d'examen."
+      
     }
   },
   messages: {
@@ -1543,16 +539,9 @@ const fr = {
     newMessage: "Nouveau message",
     archived: "Archivées",
     archivedCount: "Archivées ({n})",
-    backToChats: "Retour aux discussions",
     emptyListTitle: "Aucune discussion pour l'instant",
-    emptyListBody: "Écris à un camarade ou crée un groupe de révision. Tes discussions apparaîtront ici.",
-    start: "Démarrer une discussion",
-    pickTitle: "Tes messages",
-    pickBody: "Choisis une discussion, ou commence-en une avec un camarade.",
     noResults: "Aucune discussion ne correspond à « {q} »",
     noArchived: "Aucune discussion archivée",
-    loadError: "Impossible de charger cette discussion.",
-    retry: "Réessayer",
     you: "Toi",
     youPrefix: "Toi : {text}",
     byPrefix: "{name} : {text}",
@@ -1570,7 +559,7 @@ const fr = {
       left: "{actor} a quitté le groupe",
       leftOwner: "{actor} a quitté le groupe. {targets} est maintenant admin.",
       renamed: "{actor} a renommé le groupe en « {name} »",
-      transferred: "{actor} a nommé {targets} admin du groupe"
+      transferred: "{actor} a nommé {targets} admin du groupe", friends: "{actor} et {targets} sont maintenant amis", joined: "{actor} a rejoint la salle"
     },
     back: "Retour",
     viewProfile: "Voir le profil",
@@ -1596,7 +585,6 @@ const fr = {
     seen: "Vu",
     seenBy: "Vu par {n}",
     sent: "Envoyé",
-    sending: "Envoi",
     failed: "Non envoyé. Touche pour réessayer",
     edited: "modifié",
     actions: {
@@ -1635,7 +623,6 @@ const fr = {
     editing: "Modification du message",
     cancel: "Annuler",
     placeholder: "Message",
-    attach: "Ajouter une photo",
     removeImage: "Retirer la photo",
     send: "Envoyer",
     save: "Enregistrer",
@@ -1690,15 +677,13 @@ const fr = {
     },
     newDialog: {
       title: "Nouveau message",
-      search: "Chercher par nom ou @pseudo",
-      hint: "Tape au moins 2 lettres",
       none: "Personne trouvé",
       groupName: "Nom du groupe",
       groupHint: "Tu as choisi plusieurs personnes : ce sera une discussion de groupe.",
       startChat: "Discuter",
       createGroup: "Créer le groupe",
       max: "Un groupe compte au maximum 20 membres, toi compris.",
-      remove: "Retirer {name}"
+      
     },
     groupDialog: {
       title: "Paramètres du groupe",
@@ -1730,7 +715,7 @@ const fr = {
         spam: "Pubs, messages répétés ou liens suspects.",
         harassment: "Insultes, harcèlement, menaces, haine ou contenu sexuel non désiré.",
         cheating: "Sujets d'examen fuités ou aide pour tricher pendant un examen.",
-        other: "Un autre problème avec les règles de la communauté."
+        other: "Un autre problème avec les règles de Soki."
       }
     },
     notifPhoto: "A envoyé une photo",
@@ -1739,7 +724,6 @@ const fr = {
       who: "Qui peut m'envoyer une demande d'ami",
       whoSub: "S'applique aux nouvelles discussions et aux ajouts dans un groupe. Les discussions existantes restent ouvertes ; bloque quelqu'un pour l'arrêter.",
       everyone: "Tout le monde",
-      communities: "Mes communautés",
       nobody: "Personne",
       online: "Montrer quand je suis en ligne",
       onlineSub: "Tes amis voient un point vert sur leur page d’accueil pendant que tu utilises Soki.",
@@ -1749,16 +733,14 @@ const fr = {
       blockedNone: "Tu n'as bloqué personne.",
       unblock: "Débloquer",
       profileLink: "Voir mon profil public",
-      profileLinkSub: "Ce que les autres élèves voient de toi"
+      profileLinkSub: "Ce que les autres étudiants voient de toi"
     },
     visibility: {
       title: "Qui voit quoi sur mon profil",
       streak: "Série de jours",
       streakSub: "Qui peut voir ta série actuelle et ta meilleure série.",
       badges: "Badges",
-      badgesSub: "Qui peut voir les badges que tu as gagnés. Les badges qui révéleraient une série ou des communautés cachées restent cachés aussi.",
-      communities: "Communautés",
-      communitiesSub: "Qui peut voir les communautés que tu as rejointes. « En commun seulement » montre au visiteur uniquement celles que vous avez rejointes tous les deux.",
+      badgesSub: "Qui peut voir les badges que tu as gagnés. Les badges qui révéleraient une série cachée restent cachés aussi.",
       mutualFriends: "Amis en commun",
       mutualFriendsSub: "Qui peut voir quels amis vous avez en commun.",
       everyone: "Tout le monde",
@@ -1766,7 +748,7 @@ const fr = {
       mutual: "En commun seulement",
       nobody: "Personne",
       preview: "Voir mon profil public",
-      previewSub: "Ce que les autres élèves voient de toi"
+      previewSub: "Ce que les autres étudiants voient de toi"
     },
     profile: {
       message: "Message",
@@ -1777,10 +759,7 @@ const fr = {
       joined: "Membre depuis {date}",
       streak: "Série de jours",
       best: "Record : {n}",
-      days: "{n} jours",
-      streakHidden: "Cet élève garde sa série privée.",
-      communities: "Communautés",
-      noCommunities: "Dans aucune communauté pour l'instant.",
+      streakHidden: "Cet étudiant garde sa série privée.",
       friend: "Ami",
       visibilitySettings: "Qui voit quoi",
       sees: {
@@ -1792,13 +771,11 @@ const fr = {
       inCommon: "En commun",
       mutualFriends: "Amis en commun",
       noMutualFriends: "Pas encore d'ami en commun.",
-      mutualCommunities: "Communautés en commun",
-      noMutualCommunities: "Aucune communauté en commun.",
       listSep: ", ",
       badges: "Badges",
       badgesCount: "{n} sur {total}",
       badgesSelf: "Les badges à débloquer et ta progression ne sont visibles que par toi.",
-      badgesHidden: "Cet élève garde ses badges privés.",
+      badgesHidden: "Cet étudiant garde ses badges privés.",
       noBadges: "Aucun badge gagné pour l'instant.",
       badgeGroups: {
         study: "Étude",
@@ -1811,11 +788,6 @@ const fr = {
         "2": "Argent",
         "3": "Or"
       },
-      communitiesHidden: "Cet élève garde ses communautés privées.",
-      communitiesMutualOnly: "Seules les communautés que vous avez rejointes tous les deux sont affichées.",
-      owner: "Créateur",
-      moderator: "Modérateur",
-      shared: "En commun",
       badge: {
         streak: {
           name: "En feu",
@@ -1852,30 +824,10 @@ const fr = {
           desc: "Duels gagnés : {n}",
           how: "Gagne des duels : {n}"
         },
-        builder: {
-          name: "Bâtisseur",
-          desc: "A créé une communauté",
-          how: "Crée une communauté"
-        },
-        moderator: {
-          name: "Modérateur",
-          desc: "A un rôle dans une communauté",
-          how: "Obtiens un rôle dans une communauté"
-        },
-        joined: {
-          name: "Sociable",
-          desc: "A rejoint {n} communautés ou plus",
-          how: "Rejoins {n} communautés"
-        },
-        posts: {
-          name: "Voix de la communauté",
-          desc: "Publications partagées : {n}",
-          how: "Partage des publications dans une communauté : {n}"
-        },
         early: {
           name: "Membre de la première heure",
-          desc: "Parmi les {n} premiers élèves de Soki",
-          how: "Fais partie des {n} premiers élèves de Soki"
+          desc: "Parmi les {n} premiers étudiants de Soki",
+          how: "Fais partie des {n} premiers étudiants de Soki"
         },
         veteran: {
           name: "Vétéran",
@@ -1885,14 +837,10 @@ const fr = {
       },
       youBlocked: "Tu as bloqué ce compte. Il ne peut ni t'écrire ni voir ton profil.",
       cantMessage: "{name} n'accepte pas tes messages pour le moment.",
-      self: "Voici comment les autres élèves voient ton profil. Ce que tu caches reste caché pour eux.",
-      official: "Officielle",
-      answered: "Résolu",
+      self: "Voici comment les autres étudiants voient ton profil. Ce que tu caches reste caché pour eux.",
       profileMenu: "Plus d'options", addFriendFirst: "Ajoute {name} en ami pour lui écrire."
     },
     mod: {
-      tabCommunity: "Communauté",
-      tabMessages: "Messages",
       message: "Message privé",
       user: "Compte",
       lead: "Messages privés et comptes signalés. Seul le message signalé est affiché, jamais le reste de la discussion.",
@@ -1937,37 +885,27 @@ const fr = {
     openLesson: "Ouvrir la leçon",
     errors: {
       generic: "Un problème est survenu. Réessaie.",
-      empty: "Il n'y a pas encore de questions pour ta filière."
+      empty: "Il n'y a pas encore de questions pour ton semestre."
     },
     streak: {
       label: "jours d'affilée",
       best: "Meilleure série de défis : {n} jours"
     },
     home: {
-      pickTitle: "Choisis une filière pour jouer",
-      pickSub: "Les défis utilisent les leçons de la filière choisie.",
-      pickBtn: "Choisir",
-      playingFor: "Tu joues : {track}",
-      change: "Changer",
-      pickerTitle: "Quelle filière veux-tu jouer ?",
-      pickerBody: "Le défi du jour, l'entraînement et les duels utilisent les quiz de cette filière. Tu peux la changer à tout moment.",
       lead: "Un petit défi chaque jour, basé sur tes leçons, et des duels entre amis.",
       dailyKicker: "Défi du jour",
       newTitle: "Tes 5 questions du jour t'attendent",
       continueTitle: "Termine le défi du jour",
-      newSub: "Les mêmes 5 questions pour tous les élèves de {track} aujourd'hui.",
+      newSub: "Les mêmes 5 questions pour tout le {track} aujourd'hui.",
       doneTitle: "Fait aujourd'hui : {score}/{total} justes",
       doneTime: "Ton temps : {time}",
       next: "Prochain défi dans",
       start: "Commencer",
       continue: "Continuer",
       seeResult: "Voir le résultat",
-      practice: "Entraînement",
-      practiceSub: "10 questions sur la matière de ton choix, avec correction immédiate.",
       sprint: "Examen blanc",
       sprintSub: "20 questions en 20 minutes, comme le jour J.",
       duel: "Défier un ami",
-      duelSub: "Les mêmes 5 questions, 48 heures. Le meilleur score gagne.",
       duels: "Duels",
       tab: {
         yourTurn: "À toi",
@@ -1993,7 +931,7 @@ const fr = {
         expired: "Expiré",
         cancelled: "Annulé"
       },
-      board: "Cette semaine dans ta filière",
+      board: "Cette semaine dans ton semestre",
       seeBoard: "Classement complet",
       boardEmpty: "Personne n'a encore terminé de défi du jour cette semaine. Sois le premier !",
       badges: "Succès"
@@ -2001,7 +939,7 @@ const fr = {
     daily: {
       title: "Défi du jour",
       introTitle: "5 questions pour aujourd'hui",
-      introBody: "Tous les élèves de {track} ont les mêmes questions aujourd'hui, tirées de tes cours.",
+      introBody: "Tout le {track} a les mêmes questions aujourd'hui, tirées de tes leçons.",
       rule1: "5 QCM de matières différentes",
       rule2: "Une seule tentative : une réponse donnée ne se change plus",
       rule3: "Le chrono s'affiche, mais il n'y a pas de limite de temps",
@@ -2027,8 +965,6 @@ const fr = {
       questions: "{n} questions",
       notYet: "Pas encore travaillée",
       accuracy: "{pct} % de réussite sur {n} réponses",
-      skills: "Compétences",
-      skillsSub: "Des questions des parcours Compétences : programmation, langues et plus",
       pickChapter: "Travaille toute la matière ou un seul chapitre.",
       allChapters: "Tous les chapitres",
       start: "Commencer",
@@ -2036,7 +972,7 @@ const fr = {
       other: "Autre matière",
       subjects: "Matières",
       emptyTitle: "Pas encore de questions",
-      emptyBody: "Ta filière n'a pas encore de QCM. Essaie les Compétences ci-dessous."
+      emptyBody: "Ton semestre n'a pas encore de QCM."
     },
     sprint: {
       title: "Examen blanc",
@@ -2149,7 +1085,7 @@ const fr = {
     },
     board: {
       global: "Tous les semestres",
-      globalRule: "Tout Soki, toutes filières confondues. Classement : défis du jour terminés cette semaine, puis bonnes réponses, puis temps total.",
+      globalRule: "Tout Soki, tous semestres confondus. Classement : défis du jour terminés cette semaine, puis bonnes réponses, puis temps total.",
       emptyGlobal: "Personne n'a encore terminé de défi du jour cette semaine.",
       title: "Classement",
       week: "Cette semaine : {range}",
@@ -2159,7 +1095,7 @@ const fr = {
       you: "Toi",
       dailies: "{n}/7 jours",
       correct: "{n} justes",
-      empty: "Personne de ta filière n'a encore terminé de défi du jour cette semaine.",
+      empty: "Personne de ton semestre n'a encore terminé de défi du jour cette semaine.",
       emptyFriends: "Aucun de tes amis n'a encore joué cette semaine.",
       playDaily: "Jouer le défi du jour",
       hiddenNote: "Tu es masqué dans les classements des autres. Tu vois toujours ton propre rang.",
@@ -2199,7 +1135,7 @@ const fr = {
       },
       all_subjects: {
         name: "Touche-à-tout",
-        desc: "Termine un entraînement dans chacune des {n} matières de ta filière."
+        desc: "Termine un entraînement dans chacune des {n} matières de ton semestre."
       },
       practice_100: {
         name: "Centurion",
@@ -2244,7 +1180,7 @@ const fr = {
       everyone: "Tout le monde",
       contacts: "Mes contacts",
       nobody: "Personne",
-      contactsHint: "Mes contacts : les personnes à qui tu as écrit ou avec qui tu partages une communauté.",
+      contactsHint: "Mes contacts : les personnes à qui tu as écrit.",
       board: "Apparaître dans les classements",
       boardSub: "Ton nom, ta photo, ton nom d'utilisateur et tes résultats de la semaine aux défis du jour apparaissent dans les classements. Désactivé, toi seul vois ton rang."
     },
@@ -2320,22 +1256,11 @@ const fr = {
       refused: "Le modèle a refusé de répondre."
     },
     placeholder: "Pose ta question à Soki AI sur tes cours",
-    attach: "Ajouter une image",
-    attachHint: "Ajouter une image (JPEG, PNG ou WebP, 2 par message au maximum)",
-    removeImage: "Retirer l'image",
     removeLesson: "Retirer la leçon",
     stop: "Arrêter",
     send: "Envoyer",
-    dropHere: "Dépose ton image ici",
     disclaimer: "Soki AI peut se tromper. Vérifie les réponses importantes avec ton cours.",
     model: "Modèle",
-    usageTip: "{n} messages restants sur {total} aujourd'hui",
-    modelTags: {
-        soki: "Soki",
-        anthropic: "Anthropic",
-        google: "Google",
-        openai: "OpenAI"
-    },
     leftToday: "encore {n} aujourd'hui",
     readyTitle: "Soki AI se prépare",
     readyBody: "Il sera bientôt disponible. Tes discussions restent ici en attendant.",
@@ -2347,215 +1272,15 @@ const fr = {
     emptySub: "Soki AI t'explique tes cours pas à pas, résout des exercices avec toi et t'interroge. Réglé pour {track}.",
     emptyLessonTitle: "Travaillons cette leçon",
     emptyLessonSub: "Soki AI a lu la leçon. Pose une question ou choisis par où commencer.",
-    lessonChips: [
-      {
-        title: "Explique-la simplement",
-        sub: "Les idées clés, pas à pas",
-        prompt: "Explique-moi cette leçon simplement, pas à pas, en commençant par les idées principales."
-      },
-      {
-        title: "Les formules clés",
-        sub: "Et quand utiliser chacune",
-        prompt: "Donne-moi les formules et définitions essentielles de cette leçon, et dis-moi quand utiliser chacune."
-      },
-      {
-        title: "Un exercice corrigé",
-        sub: "Dans le style du Bac",
-        prompt: "Propose-moi un exercice sur cette leçon dans le style du Bac, puis corrige-le pas à pas après mon essai."
-      },
-      {
-        title: "Interroge-moi",
-        sub: "Cinq questions rapides",
-        prompt: "Interroge-moi sur cette leçon avec 5 questions courtes, une à la fois, et corrige chaque réponse."
-      }
-    ],
+    lessonChips: [{"title":"Explique-la simplement","sub":"Les idées clés, pas à pas","prompt":"Explique-moi cette leçon simplement, pas à pas, en commençant par les idées principales."},{"title":"Les formules clés","sub":"Et quand utiliser chacune","prompt":"Donne-moi les formules et définitions essentielles de cette leçon, et dis-moi quand utiliser chacune."},{"title":"Un exercice corrigé","sub":"Comme dans un CF de S1","prompt":"Propose-moi un exercice sur cette leçon, comme dans un contrôle final de S1, puis corrige-le pas à pas après mon essai."},{"title":"Interroge-moi","sub":"Cinq questions rapides","prompt":"Interroge-moi sur cette leçon avec 5 questions courtes, une à la fois, et corrige chaque réponse."}],
     chips: {
       general: [{"title":"Explique un cours","sub":"N'importe quelle matière, pas à pas","prompt":"Explique-moi simplement et pas à pas un cours de mon semestre. Demande-moi lequel."},{"title":"Faisons un TD","sub":"Étape par étape","prompt":"Je veux résoudre un exercice de TD avec toi, étape par étape. Demande-moi de l'envoyer."},{"title":"Planifie mes révisions","sub":"Un plan calme pour la semaine","prompt":"Aide-moi à faire un plan de révision tranquille pour la semaine. Demande-moi combien d'heures j'ai."},{"title":"Interroge-moi","sub":"Cinq questions rapides","prompt":"Pose-moi cinq questions courtes sur une de mes matières. Demande-moi laquelle."}],
-      "2bac-pc": [
-        {
-          title: "Explique un chapitre de physique",
-          sub: "La décroissance radioactive",
-          prompt: "Explique-moi la décroissance radioactive simplement et pas à pas, comme elle tombe à l'examen du 2 Bac PC."
-        },
-        {
-          title: "Résous un exercice avec moi",
-          sub: "Maths, physique ou chimie",
-          prompt: "Je veux résoudre un exercice pas à pas avec toi, comme une correction du Bac. Demande-moi de te l'envoyer."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen national",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen national du 2 Bac PC, avec de courtes séances quotidiennes de maths, physique-chimie et SVT."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "Les lois de Newton",
-          prompt: "Interroge-moi avec 5 questions courtes sur les lois de Newton, une à la fois, et corrige chaque réponse."
-        }
-      ],
-      "2bac-svt": [
-        {
-          title: "Explique un chapitre de SVT",
-          sub: "De l'ADN à la protéine",
-          prompt: "Explique-moi l'expression de l'information génétique, de l'ADN à la protéine, pas à pas au niveau du 2 Bac SVT."
-        },
-        {
-          title: "Résous un exercice avec moi",
-          sub: "SVT, physique ou maths",
-          prompt: "Je veux résoudre un exercice pas à pas avec toi, comme une correction du Bac. Demande-moi de te l'envoyer."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen national",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen national du 2 Bac SVT, avec de courtes séances quotidiennes de SVT, physique-chimie et maths."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "Le muscle et l'énergie",
-          prompt: "Interroge-moi avec 5 questions courtes sur l'utilisation de l'énergie par la cellule musculaire, une à la fois, et corrige chaque réponse."
-        }
-      ],
-      "2bac-sm": [
-        {
-          title: "Explique un chapitre de maths",
-          sub: "Les nombres complexes",
-          prompt: "Explique-moi la forme exponentielle des nombres complexes et comment l'utiliser dans les exercices du Bac, pas à pas."
-        },
-        {
-          title: "Résous un exercice avec moi",
-          sub: "Maths ou physique",
-          prompt: "Je veux résoudre un exercice pas à pas avec toi, comme une correction du Bac. Demande-moi de te l'envoyer."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen national",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen national du 2 Bac Sciences Maths, avec de courtes séances quotidiennes de maths et de physique-chimie."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "Limites et continuité",
-          prompt: "Interroge-moi avec 5 questions courtes sur les limites et la continuité, une à la fois, et corrige chaque réponse."
-        }
-      ],
-      "2bac-lettres": [
-        {
-          title: "Explique une notion de philo",
-          sub: "La personne",
-          prompt: "Explique-moi la notion de personne en philosophie, avec ses problématiques et les positions des philosophes étudiés au Bac."
-        },
-        {
-          title: "Analysons un sujet",
-          sub: "Avec la méthode du Bac",
-          prompt: "Aide-moi à analyser un sujet de philosophie (question, citation ou texte) avec la méthodologie du Bac. Demande-moi de te l'envoyer."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen national",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen national du 2 Bac Lettres, avec de courtes séances quotidiennes de philosophie, arabe, histoire-géographie et anglais."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "L'État",
-          prompt: "Interroge-moi avec 5 questions courtes sur la notion d'État en philosophie, une à la fois, et corrige chaque réponse."
-        }
-      ],
-      "2bac-sh": [
-        {
-          title: "Explique une notion de philo",
-          sub: "Autrui",
-          prompt: "Explique-moi la notion d'autrui en philosophie, avec ses problématiques et les positions des philosophes étudiés au Bac."
-        },
-        {
-          title: "Analysons un sujet",
-          sub: "Avec la méthode du Bac",
-          prompt: "Aide-moi à analyser un sujet de philosophie (question, citation ou texte) avec la méthodologie du Bac. Demande-moi de te l'envoyer."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen national",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen national du 2 Bac Sciences humaines, avec de courtes séances quotidiennes de philosophie, histoire-géographie, arabe et anglais."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "Le bonheur",
-          prompt: "Interroge-moi avec 5 questions courtes sur la notion de bonheur en philosophie, une à la fois, et corrige chaque réponse."
-        }
-      ],
-      "1bac-sx": [
-        {
-          title: "Explique un chapitre de physique",
-          sub: "Travail et énergie cinétique",
-          prompt: "Explique-moi le travail et l'énergie cinétique simplement et pas à pas, au niveau de la 1ère année Bac."
-        },
-        {
-          title: "Résous un exercice avec moi",
-          sub: "Maths, physique ou chimie",
-          prompt: "Je veux résoudre un exercice pas à pas avec toi, comme une correction d'examen. Demande-moi de te l'envoyer."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen régional",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen régional de la 1ère année Bac, avec de courtes séances quotidiennes."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "La quantité de matière",
-          prompt: "Interroge-moi avec 5 questions courtes sur la quantité de matière, une à la fois, et corrige chaque réponse."
-        }
-      ],
-      "1bac-sm": [
-        {
-          title: "Explique un chapitre de maths",
-          sub: "Les suites numériques",
-          prompt: "Explique-moi les suites numériques simplement et pas à pas, au niveau de la 1ère année Bac Sciences Maths."
-        },
-        {
-          title: "Résous un exercice avec moi",
-          sub: "Maths ou physique",
-          prompt: "Je veux résoudre un exercice pas à pas avec toi, comme une correction d'examen. Demande-moi de te l'envoyer."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen régional",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen régional de la 1ère année Bac, avec de courtes séances quotidiennes."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "La dérivation",
-          prompt: "Interroge-moi avec 5 questions courtes sur la dérivation, une à la fois, et corrige chaque réponse."
-        }
-      ],
-      "1bac-lsh": [
-        {
-          title: "Explique une notion de philo",
-          sub: "Nature et culture",
-          prompt: "Explique-moi simplement la notion de nature et culture en philosophie, au niveau de la 1ère année Bac."
-        },
-        {
-          title: "Aide-moi à rédiger",
-          sub: "Avec la bonne méthode",
-          prompt: "Aide-moi à préparer et rédiger une dissertation avec la méthode attendue à l'examen. Demande-moi le sujet."
-        },
-        {
-          title: "Fais-moi un planning",
-          sub: "Pour l'examen régional",
-          prompt: "Fais-moi un planning de révision de 4 semaines pour l'examen régional de la 1ère année Bac, avec de courtes séances quotidiennes."
-        },
-        {
-          title: "Interroge-moi",
-          sub: "Les notions de philo",
-          prompt: "Interroge-moi avec 5 questions courtes sur les notions de philosophie de la 1ère année Bac, une à la fois, et corrige chaque réponse."
-        }
-      ]
+      
     },
     toasts: {
       loadFailed: "Impossible d'ouvrir cette discussion.",
       tooMany: "Tu as trop de discussions. Supprimes-en quelques-unes pour en commencer une nouvelle.",
       failed: "Un problème est survenu. Réessaie.",
-      imageType: "Seules les images JPEG, PNG ou WebP peuvent être ajoutées.",
-      imageSize: "Cette image est trop lourde.",
-      twoImages: "Tu peux ajouter 2 images par message au maximum.",
-      convImages: "Cette discussion contient déjà 10 images. Commence une nouvelle discussion pour en envoyer d'autres.",
       tooLong: "Ton message est trop long ({n} caractères au maximum).",
       deleted: "Discussion supprimée",
       renamed: "Discussion renommée"
@@ -2577,7 +1302,6 @@ const fr = {
       none: "Tu n'as aucune discussion Soki AI.",
       error: "Impossible de supprimer tes discussions. Réessaie."
     },
-    addKey: "Ajoute une clé dans les Paramètres",
     noModelTitle: "Aucun modèle d'IA n'est prêt",
     noModelBody: "Ajoute ta propre clé API dans les Paramètres pour utiliser ce modèle.",
     openSettings: "Ouvrir les Paramètres",
@@ -2653,16 +1377,13 @@ const fr = {
         google: { s1: "Ouvre Google AI Studio avec le bouton ci-dessous.", s2: "Connecte-toi avec ton compte Google et accepte les conditions.", s3: "Appuie sur « Create API key ». Si un projet est demandé, garde celui par défaut ou crées-en un.", s4: "Appuie sur le bouton de copie à côté de ta nouvelle clé.", s5: "Reviens ici, appuie sur « Ajouter ma clé », colle la clé et appuie sur Enregistrer." },
         groq: { s1: "Ouvre la page des clés Groq avec le bouton ci-dessous.", s2: "Inscris-toi avec ton e-mail, Google ou GitHub.", s3: "Appuie sur « Create API Key » et donne-lui un nom.", s4: "Copie la clé tout de suite : Groq ne l'affiche qu'une fois.", s5: "Reviens ici, appuie sur « Ajouter ma clé », colle la clé et appuie sur Enregistrer." },
         openrouter: { s1: "Ouvre la page des clés OpenRouter avec le bouton ci-dessous.", s2: "Inscris-toi ou connecte-toi.", s3: "Appuie sur « Create Key » et donne-lui un nom.", s4: "Copie la clé tout de suite : elle n'est affichée qu'une fois.", s5: "Reviens ici, appuie sur « Ajouter ma clé », colle la clé et appuie sur Enregistrer." },
-        anthropic: { s1: "Ouvre la console Anthropic avec le bouton ci-dessous.", s2: "Crée un compte, puis ajoute du crédit dans Billing.", s3: "Ouvre « API Keys », appuie sur « Create Key » et donne-lui un nom.", s4: "Copie la clé tout de suite : elle n'est affichée qu'une fois.", s5: "Reviens ici, appuie sur « Ajouter ma clé », colle la clé et appuie sur Enregistrer." },
-        openai: { s1: "Ouvre la page des clés OpenAI avec le bouton ci-dessous.", s2: "Crée un compte, puis ajoute du crédit dans Billing.", s3: "Appuie sur « Create new secret key » et donne-lui un nom.", s4: "Copie la clé tout de suite : elle n'est affichée qu'une fois.", s5: "Reviens ici, appuie sur « Ajouter ma clé », colle la clé et appuie sur Enregistrer." },
+        drawn: "Ce sont des dessins. La vraie page peut être un peu différente.", link: "Voir comment obtenir une clé",
       },
       title: "Modèles d'IA",
       intro: "Ajoute ta propre clé API pour utiliser plus de modèles, dont des gratuits. Les clés sont chiffrées sur le serveur, jamais réaffichées, et servent seulement à envoyer tes questions à ce fournisseur.",
-      server: "Avec la clé de Soki",
       saved: "Ta clé, finit par {last4}",
       none: "Aucune clé",
       dialogTitle: "Clé API {name}",
-      paste: "Colle ta clé API.",
       replace: "Une clé finissant par {last4} est enregistrée. Colle-en une nouvelle pour la remplacer.",
       field: "Clé API",
       test: "Tester",
@@ -2680,9 +1401,7 @@ const fr = {
       notes: {
         google: "Flash et Hydrogen ont une offre gratuite. Avec elle, Google utilise ce que tu envoies et les réponses pour améliorer ses produits : n'écris pas d'informations personnelles.",
         groq: "Groq a une offre gratuite avec de petites limites : environ 10 questions par minute et 100 par jour.",
-        openrouter: "Modèles gratuits : 20 questions par minute et 50 par jour. La liste change souvent, et les sociétés qui les font tourner peuvent garder ce que tu envoies.",
-        anthropic: "Payant : Anthropic facture chaque question sur ton compte.",
-        openai: "Payant : OpenAI facture chaque question sur ton compte."
+        openrouter: "Modèles gratuits : 20 questions par minute et 50 par jour. La liste change souvent, et les sociétés qui les font tourner peuvent garder ce que tu envoies."
       },
       adult: "J'ai 18 ans ou plus. Google réserve l'API Gemini aux adultes.",
       codes: {
@@ -2698,123 +1417,12 @@ const fr = {
         not_configured: "Soki AI est désactivé pour le moment.",
         network: "La connexion a été perdue."
       }
-    }
-  },
-  filieres: {
-    groups: {
-      sciences: "Sciences",
-      technology: "Technologies",
-      economics: "Économie",
-      letters: "Lettres",
-      arts: "Arts",
-      original: "Originel"
-    },
-    l1: {
-      exp: "Sciences expérimentales",
-      sm: "Sciences mathématiques",
-      st: "Sciences et technologies",
-      seg: "Sciences économiques et gestion",
-      lsh: "Lettres et sciences humaines",
-      arts: "Arts appliqués",
-      charia: "Sciences de la charia",
-      arabic: "Langue arabe"
-    },
-    l2: {
-      "sm-a": "Sciences mathématiques A",
-      "sm-b": "Sciences mathématiques B",
-      pc: "Sciences physiques (PC)",
-      svt: "Sciences de la vie et de la terre (SVT)",
-      agro: "Sciences agronomiques",
-      ste: "Sciences et technologies électriques",
-      stm: "Sciences et technologies mécaniques",
-      seg: "Sciences économiques",
-      sgc: "Sciences de gestion comptable",
-      lettres: "Lettres",
-      sh: "Sciences humaines",
-      arts: "Arts appliqués",
-      charia: "Sciences de la charia",
-      arabic: "Langue arabe"
-    }
+    }, window: { open: "Demander à Soki AI", ask: "Demander à Soki", title: "Qu'est-ce qui n'est pas clair ?", placeholder: "Pose ta question", askQuote: "Ta question sur ce passage", explainThis: "Explique-moi ce passage.", pen: "Stylo", penHelp: "Passe le stylo sur le texte ou la formule", penDone: "Annuler", penEmpty: "Pas de texte ici. Réessaie sur une phrase ou une formule.", removeQuote: "Retirer le passage", full: "Ouvrir en grand", share: "Partager cette discussion", sharedBy: "Une discussion avec Soki AI, partagée par {name}", keep: "Continuer cette discussion", needKey: "Ajoute une clé IA gratuite pour avoir des réponses.", addKey: "Ajouter", viewLesson: "Le cours est ouvert à côté de la discussion", quick: { explain: { label: "Explique cette page", say: "Explique-moi ce cours, étape par étape." }, simple: { label: "Plus simplement", say: "Explique l'idée principale très simplement, avec un exemple de la vie courante." }, example: { label: "Un exemple", say: "Donne-moi un exemple corrigé sur ce cours." }, quiz: { label: "Teste-moi", say: "Pose-moi 5 questions courtes sur ce cours, une par une." } } }
   },
   filiere: {
-    confirmBodyEmpty: "Tu n'as ni leçon ni examen terminé ici, donc rien n'est gelé. Ta série et tout le reste ne changent pas.",
     soon: "Bientôt",
     title: "Ton semestre",
-    notChosen: "Pas encore choisie",
-    legacyHint: "Choisis ton semestre",
-    choose: "Choisir",
-    level: "Niveau",
-    frozenTitle: "Filières gelées",
-    frozenSub: "Ta progression des cours et tes examens faits d'une autre filière sont gardés ici. Ils reviennent quand tu y retournes.",
-    frozenMeta: "{count} leçons terminées · {exams} examens faits · gelé le {date}",
-    switchBack: "Revenir",
-    changeTitle: "Changer de semestre",
-    confirmTitle: "Changer de semestre ?",
-    confirmBody: "Ta progression des cours et tes examens faits repartent à 0 et restent gelés en gris. Ta série et tout le reste ne changent pas. Rien n’est supprimé : reviens en arrière et tout revient.",
-    confirmBodyRestore: "Tu étais déjà dans cette filière. Ton ancienne progression et tes leçons seront dégelées.",
-    confirm: "Oui, changer",
-    confirmRestore: "Oui, revenir",
-    changed: "Semestre changé",
-    restored: "Semestre restauré avec ton ancienne progression",
-    backTitle: "Revenir en arrière ?",
-    backBody: "Revenir à {name} ? Tes {count} leçons terminées seront dégelées et ta progression actuelle sera gelée."
-  },
-  devtools: {
-    theme: "Clair ou sombre",
-    search: "Chercher un outil, un projet ou un auteur",
-    clearSearch: "Effacer la recherche",
-    count: "{shown} projets affichés sur {total}",
-    categories: "Catégories",
-    featured: "Modèle à la une",
-    by: "par",
-    discover: "Découvrir",
-    openModel: "Ouvrir sur Hugging Face",
-    openRepo: "Ouvrir {name} sur GitHub",
-    archived: "Archivé",
-    stars: "étoiles",
-    also: "Aussi dans cette catégorie :",
-    empty: "Aucun résultat pour votre recherche.",
-    reset: "Effacer la recherche et les filtres",
-    note: "Ces dépôts sont des projets à étudier pour s'en inspirer. Ils ne sont pas tous un outil prêt à l'emploi pour la tâche indiquée.",
-    totals: "{projects} projets pour {tools} besoins. Chiffres GitHub au {date}.",
-    back: "Tous les projets",
-    onGithub: "Ouvrir sur GitHub",
-    website: "Site web",
-    otherLicense: "Licence propre",
-    totalStars: "Étoiles au total",
-    forks: "Forks",
-    repos: "Dépôts",
-    followers: "Abonnés",
-    language: "Langage",
-    license: "Licence",
-    updated: "Dernière mise à jour",
-    about: "À propos",
-    build: "Ce que vous pouvez créer avec",
-    screenshots: "Captures",
-    enlarge: "Agrandir l’image {n}",
-    previous: "Précédent",
-    next: "Suivant",
-    close: "Fermer",
-    topRepos: "Dépôts les plus populaires",
-    readMore: "Lire la suite sur GitHub",
-    clone: "Récupérer le code",
-    copy: "Copier",
-    copied: "Copié",
-    roles: "Ce qu’il peut faire pour vous",
-    topics: "Sujets",
-    contents: "Dans ce README",
-    related: "Projets proches",
-    pager: "Autres projets",
-    cats: {
-      all: "Tous les outils",
-      ai: "IA et intelligence",
-      assessment: "Évaluation et examens",
-      pedagogy: "Pédagogie et sciences de l'apprentissage",
-      science: "Maths et sciences",
-      content: "Contenus et documents éducatifs",
-      infra: "Infrastructure pour développeurs",
-      study: "À étudier aussi",
-    },
+    
   },
   credits: {
     title: "Crédits",
@@ -2826,7 +1434,7 @@ const fr = {
       maths: "Maths",
       fonts: "Police",
       games: "Jeux et échecs",
-      studio: "Outils du Studio",
+      studio: "Tableau blanc",
       pictures: "Images et logos",
       built: "Fait avec"
     },
@@ -2847,103 +1455,14 @@ const fr = {
       cburnett: "Les images des pièces d'échecs.",
       excalidraw: "Le moteur de dessin du tableau blanc.",
       tauri: "La base de l'application Windows, écrite en Rust.",
-      devicon: "Logos des langages et outils dans Compétences.",
-      wikimedia: "Quelques logos et images plates dans Compétences (Python, SQL, C, IA, calcul mental).",
+      devicon: "Logos des langages et outils.",
+      wikimedia: "Quelques logos et images plates (Python, C).",
       simpleicons: "Le logo Arduino dans Compétences.",
       icons8: "L'image plate de la calculatrice dans Compétences.",
       next: "Le framework web derrière Soki.",
       react: "La bibliothèque d'interface.",
       motion: "Les animations de l'interface.",
-      material: "Le système de design derrière l'apparence de Soki."
-    }
-  },
-  grades: {
-    skipped: "Non comptée",
-    title: "Notes",
-    subtitle: "Choisis l'examen et ta filière, saisis tes notes et vois ta moyenne.",
-    examLabel: "Examen",
-    exam: {
-      cc: "Contrôle continu",
-      regional: "Examen régional",
-      national: "Examen national"
-    },
-    examHint: {
-      cc: "Les notes que ton école te donne pendant l'année.",
-      regional: "L'examen de 1 Bac, appelé jihawi.",
-      national: "L'examen de 2 Bac, appelé watani."
-    },
-    yearLabel: "Année",
-    year: {
-      "1": "1 Bac",
-      "2": "2 Bac"
-    },
-    weight: "{n} % du Bac",
-    ccNote: "Chaque matière commence avec un contrôle. Appuie sur plus pour en ajouter (jusqu'à {max}), ou sur moins pour tout retirer si tu n'as pas cette matière : elle n'est alors pas comptée dans la moyenne.",
-    subjectAvg: "Moyenne {value}",
-    controlShort: "C{n}",
-    controlHint: "Note du contrôle {n} sur 20 en {subject}",
-    addControl: "Ajouter un contrôle en {subject}",
-    removeControl: "Retirer le dernier contrôle en {subject}",
-    filiereLabel: "Ta filière",
-    subject: "Matière",
-    coef: "Coef.",
-    mark: "Note",
-    markHint: "Note sur 20 en {subject}",
-    markError: "Entre 0 et 20",
-    resultTitle: "Ta moyenne",
-    outOf: "sur 20",
-    filled: "{done} matières sur {total} remplies",
-    partial: "C'est la moyenne des matières déjà remplies.",
-    empty: "Saisis tes notes pour voir ta moyenne.",
-    points: "{points} points sur {max}",
-    reset: "Effacer les notes",
-    mention: {
-      fail: "Moins de 10",
-      passable: "Passable",
-      assezBien: "Assez bien",
-      bien: "Bien",
-      tresBien: "Très bien"
-    },
-    finalTitle: "Moyenne finale du Bac",
-    finalLead: "Ta moyenne du Bac vaut 25 % de contrôle continu, 25 % d'examen régional et 50 % d'examen national.",
-    finalCc: "Contrôle continu",
-    finalRegional: "Examen régional",
-    finalNational: "Examen national",
-    use: "Utiliser mon résultat",
-    finalResult: "Moyenne du Bac",
-    finalMissing: "Remplis les trois moyennes pour voir ton résultat final.",
-    note: "Les coefficients viennent de tawjih.info et 9raya.ma. Le ministère ne les confirme pas et ils peuvent changer chaque année. Rien de ce que tu saisis ici n'est enregistré.",
-    subjects: {
-      math: "Mathématiques",
-      pc: "Physique-Chimie",
-      svt: "SVT",
-      philo: "Philosophie",
-      lv2: "Deuxième langue étrangère",
-      lv1: "Première langue étrangère (français)",
-      ar: "Langue arabe",
-      hg: "Histoire-Géographie",
-      isl: "Éducation islamique",
-      eng: "Sciences de l'ingénieur",
-      plant: "Sciences végétales et animales",
-      ges: "Économie générale et statistiques",
-      cmf: "Comptabilité et mathématiques financières",
-      eoae: "Économie et organisation des entreprises",
-      comm: "Design de communication et multimédia",
-      env: "Design de l'environnement",
-      prod: "Design de produit",
-      tafsir: "Tafsir et Hadith",
-      fiqh: "Fiqh et Usul",
-      adab: "Littérature (Adab)",
-      ling: "Sciences du langage",
-      farid: "Héritage et calcul du temps",
-      trans: "Traduction",
-      pe: "Éducation physique",
-      beh: "Comportement",
-      law: "Droit",
-      info: "Informatique de gestion",
-      doc: "Documentation",
-      ginfo: "Informatique et infographie",
-      art: "Culture visuelle et histoire de l'art"
+      material: "Le système de design derrière l'apparence de Soki.", threejs: "Les vues 3D du labo."
     }
   },
   whiteboard: {
@@ -2997,7 +1516,7 @@ const fr = {
         private: "Ce tableau accepte seulement les personnes invitées.",
         banned: "Tu ne peux pas rejoindre ce tableau.",
         full: "Ce tableau est complet."
-      }
+      }, accessChanged: "Ton accès à ce tableau a changé."
     },
     subtitle: "Tes tableaux sont enregistrés sur ton compte. Ouvre-les quand tu veux, sur n'importe quel appareil.",
     new: "Nouveau tableau",
@@ -3108,9 +1627,6 @@ const fr = {
   admin: {
     "title": "Administration",
     "lead": "Gère les comptes, les contenus et le site. Chaque action est notée.",
-    "mailOff": "L'e-mail n'est pas configuré : aucun code de connexion n'est demandé. Renseigne POSTAL_URL et POSTAL_API_KEY (README, Postal setup).",
-    "mailDev": "L'e-mail est en mode développement : les codes sont seulement écrits dans la console du serveur, rien n'est envoyé.",
-    "mailOk": "L'e-mail part par ton serveur Postal.",
     "failed": "Ça n’a pas marché",
     "saved": "Enregistré",
     "removed": "Supprimé",
@@ -3125,25 +1641,14 @@ const fr = {
     "prev": "Page précédente",
     "next": "Page suivante",
     "remove": "Supprimer",
-    "removeTitle": "Supprimer ?",
     "removeBody": "« {name} » sera supprimé définitivement.",
-    "log": "Dernières actions d’administration",
-    "reports": "Signalements ouverts : {n}",
     "loading": "Chargement",
     "username": "Identifiant",
-    "email": "E-mail",
     "bio": "Bio",
-    "level": "Année",
     "filiere": "Semestre",
     "removeAvatar": "Retirer la photo de profil",
     "confirm": "Confirmer",
     "typeName": "Écris l’identifiant pour confirmer",
-    "tabs": {
-      "overview": "Aperçu",
-      "users": "Comptes",
-      "content": "Contenus",
-      "site": "Site"
-    },
     "stats": {
       "users": "Comptes",
       "newUsers": "Nouveaux sur 7 jours",
@@ -3161,27 +1666,10 @@ const fr = {
     },
     "types": {
       "posts": "Publications",
-      "communities": "Communautés",
       "shared": "Éléments Découvrir",
       "lessons": "Leçons Studio",
       "boards": "Tableaux",
       "rooms": "Salles"
-    },
-    "site": {
-      "signupsOpen": "Nouveaux comptes autorisés",
-      "aiOn": "Soki AI activé",
-      "announcement": "Afficher une annonce",
-      "note": {
-        "ar": "Annonce en arabe",
-        "fr": "Annonce en français",
-        "en": "Annonce en anglais"
-      }
-    },
-    "levels": {
-      "1": "Université",
-      "2": "2e année Bac",
-      "free": "Candidat libre",
-      "other": "Autre"
     },
     "counts": {
       "streak": "jours de série",
@@ -3212,101 +1700,41 @@ const fr = {
       "block": "Bloquer @{name} ? Le compte est déconnecté et ne peut plus se connecter.",
       "unblock": "Autoriser @{name} à se reconnecter ?",
       "delete": "Supprimer @{name} et tout ce que ce compte a créé. C’est définitif."
-    }, sections: { keys: "Clés d'activation", reports: "Signalements" }, sectionHelp: { keys: "Crée des clés à usage unique. Il en faut une pour créer un compte.", reports: "Les messages signalés." }, keys: { failed: "Ça n'a pas marché. Réessaie.", copied: "Copié", new: "Nouvelles clés", newHelp: "Chaque clé crée un seul compte.", count: "Combien", generate: "Générer", list: "Clés : {n}", copyAll: "Tout copier", copy: "Copier", delete: "Supprimer", usedBy: "Utilisée par {name}", unused: "Pas encore utilisée" }, actions_log: { keys_create: "Clés d'activation créées", keys_delete: "Clé d'activation supprimée" }, features: { names: { tds: "TD", lab: "Labo" } }
+    }, sections: { keys: "Clés d'activation", reports: "Signalements" }, sectionHelp: { keys: "Crée des clés à usage unique. Il en faut une pour créer un compte.", reports: "Les messages signalés." }, keys: { failed: "Ça n'a pas marché. Réessaie.", copied: "Copié", new: "Nouvelles clés", newHelp: "Chaque clé crée un seul compte.", count: "Combien", generate: "Générer", list: "Clés : {n}", copyAll: "Tout copier", copy: "Copier", delete: "Supprimer", usedBy: "Utilisée par {name}", unused: "Pas encore utilisée" }, actions_log: { keys_create: "Clés d'activation créées", keys_delete: "Clé d'activation supprimée" }, features: { names: { tds: "TD", lab: "Labo", finals: "Anciens CF", ai: "Soki AI", together: "Ensemble", easy: "Cours très faciles", keys: "Tutoriel des clés IA", arena: "Quiz et parties en direct" } }
   },
   home: {
     friends: {"online": "Amis en ligne", "title": "Amis", "empty": "Tes amis apparaissent ici dès que tu discutes ou fais un duel avec quelqu’un. Commence dans", "now": "En ligne"},
-    hello: "Salut {name}",
     ring: "Ton programme",
     ringDone: "{done} leçons sur {total}",
     subjects: "Tes matières",
     stats: {"streak_done":"Révisé aujourd’hui","streak_new":"Pas encore révisé aujourd’hui","title":"Tes statistiques","streak":"Jours d'affilée","best":"Record : {n}","lessons":"Leçons terminées","program":"{n} % de ton programme","daily":"Série de défis","daily_new":"Le défi du jour t'attend","daily_started":"Termine le défi du jour","daily_done":"Fait pour aujourd'hui","screen":"Temps sur Soki aujourd'hui"},
     title1: "Ton parcours à la fac",
     title2: "commence ici",
-    subtitle: "Cours, TD, labos et défis pour les étudiants, au même endroit. Soki est là pour t'aider.",
-    start: "Commencer",
-  },
-  concours: {
-    kicker: "Concours d'entrée",
-    title: "Concours",
-    lead: "Les anciens concours d'entrée des écoles et universités marocaines, écrits comme des pages Soki : réponds, chronomètre-toi, ouvre l'astuce si tu bloques, puis vérifie la correction.",
-    kind: "Concours d'entrée",
-    tipsCount: "{n} astuces",
-    back: "Retour aux concours",
-    tip: "Astuce",
-    hideTip: "Masquer l'astuce",
-    tipTag: "Astuce",
-    tipSoki: "rédigée par Soki",
-    marking: {
-      title: "Barème",
-      line: "Bonne réponse {right}, mauvaise {wrong}, sans réponse {blank}",
-      rightItem: "les points de la question",
-      multi: "plusieurs réponses cochées {n}",
-      noHalf: "Pas de demi-point.",
-      floor: "Le total d'une partie ne descend pas sous {n}.",
-      perPart: "selon la partie",
-      canadian: "Système canadien",
-      blank: "Sans réponse",
-      right: "Juste",
-      wrong: "Faux",
-      negative: "Une mauvaise réponse retire des points : le total peut devenir négatif.",
-    },
-    allSchools: "Toutes les écoles",
-    schoolLabel: "École ou université",
-    allSubjects: "Toutes les matières",
-    allYears: "Toutes les années",
-    yearLabel: "Année",
-    progressLabel: "Progression",
-    progress: { all: "Tous", todo: "À faire", started: "En cours", done: "Terminés" },
-    search: "Chercher une école, une matière ou une année",
-    searchLabel: "Chercher un concours",
-    emptyTitle: "Pas encore de concours",
-    emptyBody: "Les concours d'entrée sont en cours d'écriture. Reviens bientôt.",
-    schools: { ensam: "ENSAM", ensa: "ENSA", medecine: "FMP", ensck: "ENSCK", ispits: "ISPITS", fmd: "FMD", apesa: "APESA" },
-    schoolNames: { ensam: "École nationale supérieure d'arts et métiers", ensa: "École nationale des sciences appliquées", medecine: "Facultés de médecine, médecine dentaire et pharmacie", ensck: "École nationale supérieure de chimie de Kénitra", ispits: "Instituts supérieurs des professions infirmières et techniques de santé", fmd: "Faculté de médecine dentaire de Rabat", apesa: "Concours APESA (test général d'admission)" },
+    subtitle: "Cours, TD, anciens CF et un vrai éditeur de code. Tout ce qu'il faut pour valider ton semestre.",
+    start: "Commencer", resume: "Continuer", takeFinal: "Passer un ancien CF", quick: "Au travail", tiles: {"tds":"Les feuilles de tes profs, corrigées","finals":"{n} vraies questions, au chrono","editor":"Python, C et pseudo-code, pas à pas","ai":"Pose toutes tes questions de cours", together: "Révise avec tes amis"},
   },
   exams: {
-    showMore: "Voir plus ({n})",
-    showLess: "Voir moins",
-    title: "Examens",
-    leadNational: "Les examens nationaux de ta filière, rédigés comme des pages Soki : réponds, chronomètre-toi, puis vérifie la correction.",
-    leadRegional: "Les examens régionaux de ta filière, rédigés comme des pages Soki : réponds, chronomètre-toi, puis vérifie la correction.",
-    sessionLabel: "Session",
-    search: "Chercher une année",
-    searchLabel: "Chercher un examen",
-    countOne: "1 examen",
-    count: "{n} examens",
+    search: "Chercher une feuille",
+    searchLabel: "Chercher une feuille",
     doneOf: "{done} / {total} faits",
-    done: "Fait",
     markDone: "Marquer comme fait",
     markUndone: "Marquer comme non fait",
-    noMatch: "Aucun examen ne correspond à ta recherche.",
-    emptyTitle: "Pas encore d'examens pour ta filière",
-    emptyBody: "Les examens de ta filière sont en cours de rédaction. Reviens bientôt.",
-    otherTitle: "Pas d'examens du Bac pour ton niveau",
-    otherBody: "Ton compte est réglé sur Autre : il n'y a donc pas d'examens régionaux ou nationaux ici.",
-    noFiliereTitle: "Choisis ta filière",
-    noFiliereBody: "Choisis ta filière dans les paramètres pour voir ses examens.",
-    openSettings: "Ouvrir les paramètres",
-    national: "Examen national",
-    regional: "Examen régional",
-    start: "Commencer l'examen",
+    noMatch: "Aucune feuille ne correspond à ta recherche.",
+    start: "Commencer",
     resume: "Continuer",
     hours: "{n} h",
     minutes: "{n} min",
-    points: "{n} pts",
     exercises: "{n} exercices",
     scored: "Note {score} / {total}",
-    share: "Partager cet examen",
+    share: "Partager cette feuille",
     inProgress: "En cours",
     notStarted: "Pas encore commencé",
-    statAvailable: "Examens",
     statDone: "Faits",
     statAverage: "Moyenne /20",
     resumeTitle: "Reprendre là où tu t'es arrêté",
     subjectLabel: "Matière",
     page: {
-      back: "Tous les examens",
+      back: "Toutes les feuilles",
       coefficient: "Coefficient {n}",
       duration: "Durée",
       session: "Session",
@@ -3336,8 +1764,8 @@ const fr = {
       showAll: "Voir toutes les corrections",
       hideAll: "Masquer toutes les corrections",
       clear: "Effacer mes réponses",
-      clearTitle: "Effacer cet examen ?",
-      clearBody: "Tes réponses, tes notes, tes surlignages, tes dessins et le minuteur de cet examen seront effacés de cet appareil.",
+      clearTitle: "Effacer cette feuille ?",
+      clearBody: "Tes réponses, tes notes, tes surlignages, tes dessins et le minuteur de cette feuille seront effacés de cet appareil.",
       clearConfirm: "Effacer",
       cancel: "Annuler",
       timer: "Minuteur",
@@ -3348,19 +1776,19 @@ const fr = {
       reset: "Réinitialiser",
       timeUp: "Temps écoulé",
       download: "Télécharger le PDF",
-      pdfTitle: "Télécharger cet examen",
+      pdfTitle: "Télécharger cette feuille",
       pdfBody: "Un PDF Soki fait à partir de cette page, prêt à imprimer.",
-      pdfSubject: "Sujet seul",
-      pdfFull: "Sujet et correction",
+      pdfSubject: "Énoncé seul",
+      pdfFull: "Énoncé et correction",
       pdfGo: "Télécharger",
       pdfBusy: "Préparation...",
       pdfFailed: "Le PDF n'a pas pu être créé. Réessaie.",
       pdfUnavailable: "Le téléchargement en PDF n'est pas disponible sur ce serveur pour le moment.",
       saved: "Tes réponses sont enregistrées sur cet appareil uniquement.",
       jump: "Aller à",
-      end: "Fin de l'examen",
-      markDone: "Marquer cet examen comme fait",
-      isDone: "Examen fait",
+      end: "Fin de la feuille",
+      markDone: "Marquer cette feuille comme faite",
+      isDone: "Feuille faite",
       mathPlaceholder: "Écris ta réponse",
       check: "Vérifier",
       retry: "Réessayer",
@@ -3395,7 +1823,7 @@ const fr = {
       left: "Aller à gauche",
       right: "Aller à droite",
       backspace: "Effacer",
-      newLine: "Nouvelle ligne"
+      newLine: "Nouvelle ligne", hold: "Garde Maj appuyée pour utiliser ce clavier avec tes vraies touches. Maj + Tab change de page.", holdShort: "Garde Maj"
     },
     hl: {
       title: "Surligner",
@@ -3436,70 +1864,21 @@ const fr = {
       undo: "Annuler",
       clear: "Effacer tous les dessins"
     },
-    variant: "Sujet {n}",
-    session: {
-      all: "Toutes",
-      normale: "Normale",
-      rattrapage: "Rattrapage"
-    },
-    lang: {
-      fr: "Français",
-      ar: "Arabe",
-      en: "Anglais",
-      de: "Allemand",
-      es: "Espagnol",
-      it: "Italien"
-    },
-    subjects: {
-      english: "Anglais",
-      mathematics: "Mathématiques",
-      "physics-chemistry": "Physique-Chimie",
-      svt: "Sciences de la vie et de la Terre (SVT)",
-      "engineering-sciences": "Sciences de l'ingénieur",
-      "plant-and-animal-sciences": "Sciences végétales et animales",
-      "general-economics-and-statistics": "Économie générale et statistiques",
-      "economy-and-organisation-of-firms": "Économie et organisation administrative des entreprises",
-      "accounting-and-financial-mathematics": "Comptabilité et mathématiques financières",
-      "communication-design-and-multimedia": "Design de communication et multimédia",
-      "environment-design": "Design d'environnement",
-      "product-design": "Design de produit",
-      "tafsir-and-hadith": "Tafsir et Hadith",
-      "fiqh-and-usul": "Fiqh et Usul",
-      adab: "Littérature (Adab)",
-      "arabic-linguistics": "Sciences de la langue",
-      "al-fara-id-wal-tawqit": "Successions et calcul du temps",
-      arabic: "Arabe",
-      "history-geography": "Histoire-Géographie",
-      "islamic-education": "Éducation islamique",
-      philosophy: "Philosophie",
-      "first-foreign-language": "Français",
-      general: "Test général d'admission",
-      "second-foreign-language": "Deuxième langue étrangère"
-    }
+    
   },
   share: {
     title: "Partager",
-    action: "Partager",
     copy: "Copier le lien",
     copied: "Lien copié",
     more: "Plus",
     download: "Enregistrer l'image",
     failed: "L'image n'a pas pu être créée. Réessaie.",
     close: "Fermer",
-    qr: "Code QR",
     qrLabel: "Code QR de {title}",
-    theme: "Couleur",
-    themes: {
-      soki: "Soki",
-      ocean: "Océan",
-      sunset: "Coucher de soleil",
-      grape: "Raisin",
-      night: "Nuit"
-    },
     profile: "Partager le profil",
     kinds: {
       lesson: "Leçon sur Soki",
-      room: "Salle d'étude sur Soki"
+      
     }
   },
   nearby: {
@@ -3601,59 +1980,36 @@ const fr = {
     main: "Menu principal",
     home: "Accueil",
     courses: "Leçons",
-    exams: "Examens",
-    concours: "Concours",
     challenges: "Défis",
-    community: "Communauté",
     profile: "Profil",
     settings: "Paramètres",
     notifications: "Notifications",
     noNotifications: "Aucune notification pour l'instant",
     planner: "Planning",
     whiteboard: "Tableau blanc",
-    discover: "Découvrir",
     messages: "Messages",
     sokiAi: "Soki AI",
-    tawjih: "Orientation",
-    grades: "Notes",
-    rooms: "Salons",
-    arena: "Arena",
-    skills: "Compétences",
-    studio: "Studio",
+    arena: "Quiz",
     download: "Télécharger",
     collapse: "Réduire le menu",
     expand: "Agrandir le menu",
     group_study: "Étudier",
     group_social: "Social",
-    group_explore: "Explorer",
     group_me: "Moi",
     screenTime: "Temps d'écran",
     hint_home: "Ta journée en un coup d'œil",
     hint_courses: "Lis tes leçons",
-    hint_exams: "Les anciens nationaux",
-    hint_concours: "Les concours d'entrée aux écoles et universités",
     hint_sokiAi: "Demande à ton assistant",
     hint_planner: "Organise ta semaine",
     hint_whiteboard: "Dessine et résous",
     hint_challenges: "Quiz et duels",
-    hint_community: "Demande et réponds",
     hint_messages: "Discute avec tes amis",
-    hint_rooms: "Révisez ensemble en direct",
-    hint_arena: "Des quiz en direct",
-    hint_discover: "Ce que les élèves partagent",
-    hint_skills: "Apprends autre chose",
-    hint_studio: "Crée leçons et labos",
-    hint_tawjih: "Que faire après le Bac",
-    hint_grades: "Calcule ta moyenne",
+    hint_arena: "20 questions par leçon",
     hint_download: "Installe l'appli Soki",
     hint_profile: "Toi et tes progrès",
     hint_settings: "Thème, langue, vie privée",
     hint_screenTime: "Ton temps de révision",
-    hint_admin: "Gérer le site", tds: "TD", lab: "Labo", hint_tds: "Feuilles de travaux dirigés", hint_lab: "Fais des expériences", group_tools: "Outils",
-  },
-  pages: {
-    comingTitle: "Bientôt disponible",
-    comingSubtitle: "Cette page est vide pour l'instant. Soki la prépare encore.",
+    hint_admin: "Gérer le site", tds: "TD", lab: "Labo", hint_tds: "Feuilles de travaux dirigés", hint_lab: "Fais des expériences", group_tools: "Outils", finals: "Anciens CF", together: "Ensemble", keys: "Obtenir une clé IA", easy: "Super facile", hint_easy: "Les leçons expliquées très simplement",
   },
   mascot: {
     idleLogin: "Content de te revoir !",
@@ -3663,14 +2019,6 @@ const fr = {
     peeking: "Oups… je le vois",
     error: "Hmm, il y a un souci !",
     happy: "Youpi ! On étudie !",
-  },
-  oauth: {
-    hint: "Continuer avec Google ou Discord",
-    orSignUpWith: "ou inscris-toi avec",
-    accountTitle: "Presque fini",
-    accountSubtitle: "Ton compte {provider} servira à te connecter. Pas besoin de mot de passe.",
-    linkedWith: "Lié à {provider}",
-    noEmail: "Aucun e-mail partagé",
   },
   notFound: {
     title: "Cette page s'est perdue",
@@ -3684,11 +2032,10 @@ const fr = {
     bio: "Bio",
     bioHint: "Quelques mots sur toi ({count}/160)",
     memberSince: "Membre depuis {date}",
-    level: "Année",
     stats: {
       streak: "Jours de suite",
       lessons: "Cours terminés",
-      lessonsHint: "Les leçons terminées dans Cours et Compétences.",
+      lessonsHint: "Les leçons que tu as terminées.",
       screen: "Temps d'écran",
     },
     publicInfo: "Infos publiques",
@@ -3848,10 +2195,9 @@ const fr = {
     oauth_expired: "L'inscription a pris trop de temps. Recommence avec Google ou Discord.",
     google_not_set_up: "La connexion Google n'est pas encore configurée.",
     discord_not_set_up: "La connexion Discord n'est pas encore configurée.", key_invalid: "Cette clé n'est pas valide ou a déjà été utilisée.", key_format: "Une clé ressemble à SOKI-XXXXX-XXXXX-XXXXX.",
-  }, semesters: { level: "Semestre", s1: "Semestre 1", s2: "Semestre 2", s3: "Semestre 3", s4: "Semestre 4", s5: "Semestre 5", s6: "Semestre 6" }, lab: { title: "Labo", lead: "Fais les expériences qui vont avec tes cours.", count: "Expériences : {n}", soon: "Bientôt", emptyTitle: "Pas encore d'expériences", emptyBody: "Elles arrivent. Un cours qui en a une affichera un onglet Labo.", labs: { mecanique: {"name":"Labo de mécanique du point","body":"Mouvement, forces et énergie d'un point."}, electrostatique: {"name":"Labo d'électrostatique","body":"Charges, champs et potentiel."}, programmation: {"name":"Labo de programmation","body":"Écris des algorithmes et exécute-les."}, fonctions: {"name":"Calculatrice graphique","body":"Trace des fonctions, des points et des curseurs sur un graphique en direct."} }, open: "Ouvrir" }, tds: { title: "TD", lead: "Tes feuilles de TD, matière par matière.", emptyTitle: "Pas encore de TD", emptyBody: "Ils apparaîtront ici bientôt.", count: "Exercices : {n}", back: "Tous les TD", note: "Solutions proposées : vérifiez-les avec votre enseignant." }, sim: { projectile: { title: "Mouvement d'un projectile", lead: "Changez la vitesse, l'angle et la pesanteur, puis suivez le point sur sa trajectoire." }, collision: { title: "Choc de deux chariots", lead: "La quantité de mouvement se conserve toujours. L'énergie cinétique seulement si la restitution vaut 1." }, cooling: { title: "Loi de refroidissement de Newton", lead: "Le TP de l'eau chaude : l'écart de température décroît exponentiellement." }, field: { title: "Champ de deux charges", lead: "Lignes de champ de deux charges ponctuelles, avec le champ et le potentiel au point touché." }, refraction: { title: "Réflexion et réfraction", lead: "Le TP de Snell-Descartes : trouvez l'angle limite et la réflexion totale." }, lens: { title: "Lentille mince", lead: "Déplacez l'objet et changez la focale. Une valeur négative donne une lentille divergente." }, tracer: { title: "Exécuter un algorithme pas à pas", lead: "Choisissez un programme, donnez des valeurs et suivez chaque variable ligne par ligne." }, bits: { title: "Un octet", lead: "Allumez et éteignez les bits, puis lisez le nombre dans plusieurs bases." }, words: { trajectory: "Trajectoire", speed: "Vitesse", angle: "Angle", gravity: "Pesanteur", instant: "Instant", range: "Portée", height: "Flèche", duration: "Durée du vol", collision: "Choc", restitution: "Restitution", momentum: "Quantité de mouvement", kinetic: "Énergie cinétique", temperature: "Température", startTemp: "Température initiale", roomTemp: "Température ambiante", coolingConstant: "Constante de refroidissement", halfGap: "Écart divisé par deux après", field: "Champ", potential: "Potentiel", distance: "Distance", tapProbe: "Touchez ou glissez sur le dessin pour déplacer le point d'essai.", refraction: "Réfraction", incidence: "Angle d'incidence", refracted: "Angle réfracté", reflected: "Angle réfléchi", critical: "Angle limite", totalReflection: "Réflexion totale", lens: "Lentille mince", objectDistance: "Distance de l'objet", objectSize: "Taille de l'objet", magnification: "Grandissement", nature: "Image", atInfinity: "À l'infini", real: "réelle", virtual: "virtuelle", inverted: "renversée", upright: "droite", gcd: "PGCD (Euclide)", factorial: "Factorielle", prime: "Nombre premier", change: "Rendre la monnaie", variables: "Variables", output: "Affichage", restart: "Recommencer", previous: "Précédent", next: "Pas suivant", decimal: "Décimal", binary: "Binaire", hex: "Hexadécimal", octal: "Octal", signed: "Complément à deux" } },
-};
+  }, semesters: { level: "Semestre", s1: "Semestre 1", s2: "Semestre 2", s3: "Semestre 3", s4: "Semestre 4", s5: "Semestre 5", s6: "Semestre 6" }, lab: { title: "Labo", lead: "Choisis un labo, touche le dessin, change les valeurs et regarde ce qui se passe.", labs: {"fonctions":{"name":"Calculatrice graphique","body":"Trace des fonctions, des points et des curseurs sur un graphique en direct."},"analyse":{"name":"Labo d'analyse","body":"Limites, suites, dérivées et développements limités en mouvement."},"algebre":{"name":"Labo d'algèbre","body":"Tables de vérité, ensembles, restes et Euclide à manipuler."},"electrostatique":{"name":"Labo d'électrostatique et d'optique","body":"Charges, Gauss, condensateur, lumière, lentilles et miroirs."},"mecanique":{"name":"Labo de thermodynamique","body":"Gaz parfait, travail, chaleur et calorimétrie."},"architecture":{"name":"Labo d'architecture","body":"Le processeur, le binaire, les portes logiques et Karnaugh."},"programmation":{"name":"Labo de programmation","body":"Un vrai éditeur Python, C et pseudo-code : lance, regarde pas à pas, entraîne-toi."}}, open: "Ouvrir" }, tds: { title: "TD", lead: "Les feuilles de tes profs, des entraînements sur le programme de l'examen et des examens blancs, tout corrigé.", note: "Solutions proposées : vérifie-les avec ton prof.", questions: "{n} questions", all: "Tout", statSheets: "Feuilles", mockTitle: "Examen blanc", mockBody: "Des exercices tirés au hasard dans toutes les feuilles de la matière. Un nouveau sujet à chaque fois.", mockNote: "Sujet composé par Soki à partir des feuilles de cette matière. Ce n'est pas un examen officiel.", mockAgain: "Un autre examen blanc", kindLabel: "Type de feuille", fromTeachers: "Feuilles des profs", kind: {"td":"Feuille de prof","practice":"Entraînement","homework":"Devoir","mock":"Examen blanc"}, stamp: {"td":"TD","practice":"Bonus","homework":"DM"}, hint: "Demander un indice à Soki", askPrompt: "Je bloque sur cet exercice. Donne-moi un indice, pas toute la réponse :" }, finals: {"title":"Anciens CF","kicker":"FSSM Marrakech","lead":"Les vrais contrôles finaux des années passées. Passe-les comme le jour J, avec le temps et les vraies pénalités, puis vois quoi réviser.","statExams":"Examens","statQuestions":"Questions","statBest":"Meilleure note /20","resumeTitle":"Examen en cours","mixTitle":"QCM au hasard","mixBody":"20 vraies questions de CF tirées au hasard dans une matière. Différent à chaque fois.","mixName":"QCM au hasard : {subject}","session":{"final":"Session normale","retake":"Rattrapage","mock":"Test blanc","midterm":"Contrôle continu","notes":"Fiches de révision","mix":"QCM au hasard"},"typeLabel":"Type","type":{"all":"Tout","qcm":"Interactifs","paper":"Sujets à lire"},"open":"Ouvrir","take":"Passer le CF","again":"Le repasser","resume":"Continuer","pages":"{n} pages","penalty":"{n} par faute","penaltyShare":"-{n} % par faute","noPenalty":"Sans pénalité","bestNote":"Meilleure note {n} / 20","notTaken":"Pas encore passé","inProgress":"En cours","read":"Lu","unread":"Pas encore lu","noMatch":"Aucun examen ne correspond à ta recherche.","search":"Chercher une année ou un thème","back":"Tous les anciens CF","paper":"Sujet original","subject":"Sujet","correction":"Correction","sideBySide":"Côte à côte","pdfSubject":"Sujet (PDF)","pdfCorrection":"Correction (PDF)","pageAlt":"Page {n} sur {total}","zoomIn":"Agrandir","zoomOut":"Réduire","onlyCorrected":"Seule la copie corrigée a été gardée : les réponses sont déjà écrites dessus.","markDone":"Marquer comme lu","isDone":"Lu","showPaper":"Voir le sujet original","hidePaper":"Masquer le sujet original","solvedBySoki":"Ce sujet n'avait pas de correction officielle. Les réponses ont été trouvées par Soki.","mixNote":"Questions tirées des anciens CF de cette matière. Une faute coûte 0,25 point.","modeExam":"Comme le jour J","modeExamBody":"{time} au chrono, aucune aide, la note à la fin.","modeTrain":"Entraînement","modeTrainBody":"Sans chrono. Vérifie chaque question et lis pourquoi.","ruleRight":"Une bonne réponse vaut 1 point.","ruleRightVaries":"Le barème de chaque question est écrit à côté d'elle.","ruleWrong":"Une mauvaise réponse enlève {n} point.","ruleShare":"Une mauvaise réponse enlève {n} % de la question.","ruleNone":"Une mauvaise réponse n'enlève rien.","ruleBlank":"Une question laissée vide vaut 0.","ruleScale":"Total sur {max} points, ramené sur 20.","best":"Meilleure note {note} / 20, passé {n} fois","question":"Question {n}","answered":"répondue","sheet":"Feuille de réponses","multi":"Plusieurs réponses possibles","out":"Hors programme du CF","flag":"À revoir","figure":"Figure de l'exercice","leaveBlank":"Laisser vide","explain":"Demander à Soki AI","state":{"right":"Juste","wrong":"Faux","partial":"Incomplet","blank":"Vide"},"timeLeft":"Temps restant","answeredOf":"{n} réponses sur {total}","trainCount":"{done} vérifiées sur {total}","redoTitle":"Questions à refaire","submit":"Rendre ma copie","submitTitle":"Rendre ta copie ?","submitAll":"Tu as répondu à toutes les questions.","submitBody":"Il reste {n} questions vides. Elles valent 0 mais n'enlèvent rien.","submitFlags":"{n} marquées à revoir.","keepGoing":"Continuer","quit":"Abandonner","quitTitle":"Abandonner cet examen ?","stopTrain":"Arrêter l'entraînement","stopTitle":"Arrêter cet entraînement ?","quitBody":"Tes réponses ici seront effacées. Tes anciennes notes sont gardées.","great":"Excellent travail","passed":"C'est validé","failed":"Pas encore, mais tu sais quoi réviser","resultLine":"{points} points sur {max}.","resultTime":"Fait en {time}.","better":"{n} de plus que ta meilleure note","lower":"{n} de moins que ta meilleure note","lost":"Tes fautes t'ont coûté {lost} points. En les laissant vides tu aurais {note} / 20.","toReview":"À réviser","retake":"Repasser le CF","redoWrong":"Refaire les {n} manquées","filter":"Afficher","show":{"all":"Tout","wrong":"Fausses","blank":"Vides"},"explainPrompt":"Explique-moi cette question d'examen étape par étape : pourquoi la bonne réponse est juste et pourquoi les autres sont fausses.","myAnswer":"J'avais répondu {answer}.",}, crash: { title: "Cette page ne s'est pas ouverte", body: "Un problème est arrivé de notre côté. Réessaie dans un instant.", retry: "Réessayer" }, live: { online: "En ligne", offline: "Hors ligne", sayHint: "Dis quelque chose…", say: "Écrire au-dessus de ta souris ( / )", follow: "Suivre ses pages", leave: "Quitter", stop: "Arrêter la visite", join: "Rejoindre", joinTitle: "Voir ce que fait {name}", withYou: "{name} est avec toi", youWith: "Tu es avec {name}", sees: "Voit cette page et ta souris", tip: "Appuie sur / pour écrire au-dessus de ta souris", away: "Sur une page privée pour l'instant", ended: "La visite est terminée", ring: "T'invite dans {name}", errors: { offline: "Cette personne n'est pas sur le site en ce moment.", private: "Cette personne est sur une page privée. Réessaie dans un moment.", forbidden: "Cette personne n'accepte pas les visites.", alone: "Cette personne veut rester seule quelques minutes.", user: "Compte introuvable.", self: "C'est toi." }, at: { site: "Sur le site", home: "Sur l'accueil", courses: "Choisit une leçon", subject: "Parcourt {name}", lesson: "Lit {name}", easy: "Super facile : {name}", tds: "Choisit un TD", sheet: "Travaille sur {name}", mock: "Examen blanc : {name}", finals: "Choisit un ancien CF", final: "Ancien CF : {name}", mix: "CF mélangé : {name}", lab: "Au labo {name}", editor: "Écrit du code", planner: "Dans le planning", challenges: "Fait des défis", arena: "Choisit un quiz", profile: "Sur un profil", people: "Sur un profil", settings: "Dans les réglages", messages: "Dans les messages", sokiAi: "Parle avec Soki AI", whiteboard: "Dans les tableaux", board: "Dessine sur un tableau", together: "Dans une salle Ensemble", quiz: "Quiz : {name}", download: "Sur la page des applis", keys: "Lit le guide des clés", nearby: "À proximité" }, privacy: { page: "Montrer la page où je suis", pageSub: "Tes amis le voient à côté de ton nom. Les pages privées comme les messages et les réglages ne sont jamais détaillées.", join: "Laisser mes amis rejoindre ma page", joinSub: "Ils apparaissent comme une souris et peuvent écrire au-dessus. Tu vois toujours qui est là et tu peux arrêter. Les admins du site peuvent aussi rejoindre." }, goTo: "Aller vers {name}" }, embed: { kind: { page: "Page sur Soki", boardInvite: "Invitation à un tableau", room: "Salle Ensemble", person: "Profil", chat: "Discussion avec Soki AI", countdown: "Compte à rebours", code: "Coder ensemble", quiz: "Quiz", easy: "Leçon super facile", game: "Partie de quiz en direct" }, go: { joinBoard: "Ouvrir le tableau", joinRoom: "Rejoindre la salle", seeProfile: "Voir le profil", readChat: "Lire la discussion", addCountdown: "Ajouter à mon planning", openCode: "Écrire avec eux", open: "Ouvrir", playQuiz: "Faire le quiz", joinGame: "Rejoindre la partie" }, gone: "N'est plus disponible", goneBody: "Le lien a expiré ou a été fermé.", inside: "{n} à l'intérieur maintenant", emptyRoom: "Personne pour l'instant", left: "encore {d} j {h} h", by: "De {name}", play: "Lire la vidéo", sendTitle: "Envoyer à un ami", search: "Chercher un ami", send: "Envoyer", sent: "Envoyé", group: "Groupe", nobody: "Personne avec ce nom", noFriends: "Ajoute des amis dans Messages, puis envoie-leur tout ce que tu veux d'ici.", sendFailed: "L'envoi a échoué. Réessaie.", link: "Lien ou code QR", preview: "A partagé quelque chose" }, together: { title: "Réviser ensemble", lead: "Ouvre une salle, appelle tes amis et travaillez sur la même page. Vous vous voyez, vous parlez et vous vous aidez.", can: { voice: "Vocal", work: "Leçons, TD, CF", watch: "Vidéos synchronisées", draw: "Tableau et code" }, create: { title: "Nouvelle salle", name: "Nom de la salle", go: "Ouvrir la salle" }, join: { title: "J'ai un code", code: "Code de la salle", hint: "Six lettres ou chiffres, donnés par un ami.", goneTitle: "Cette salle est fermée", goneBody: "Le code a changé ou la salle a été fermée.", empty: "Personne à l'intérieur pour l'instant." }, friendsRooms: "Tes amis révisent", myRooms: "Mes salles", noRooms: "Tes salles restent ici : les notes, le chat et les surlignages sont gardés.", live: "En direct", noActivity: "Rien d'ouvert pour l'instant", inside: "{n} dans la salle", members: "{n} membres", back: "Toutes les salles", quit: "Quitter cette salle définitivement", closed: "La salle a été fermée, ou tu en as été retiré.", reconnecting: "Reconnexion…", quoted: "Envoyé dans le chat", tabs: { page: "Page", chat: "Chat", people: "Membres", watch: "Regarder", notes: "Notes" }, ws: { label: "Espaces de travail", group: "Ensemble", mine: "Moi", mineHint: "Ta copie à toi. Les autres peuvent l'ouvrir pour t'aider.", openHint: "Ouvrir le travail de {name} et aider" }, bring: "Amener tout le monde ici", rejoin: "Revenir au groupe", change: "Ouvrir autre chose", browse: "Parcourir", following: "Tu suis {name}", stopFollow: "Arrêter", hand: "Lever la main", react: "Réagir", chat: { write: "Écrire à la salle", failed: "Le chat ne s'est pas chargé." }, notes: { hint: "Écrivez ensemble : un plan, les formules à retenir, les questions pour le prof…", shared: "Tout le monde écrit sur la même page", save: "Enregistrer" }, people: { you: "toi", owner: "Propriétaire", group: "Travaille avec le groupe", own: "Travaille dans son espace", helping: "Aide {name}", away: "Absent", notHere: "Pas dans la salle", follow: "Suivre {name}", open: "Ouvrir son travail", kick: "Retirer de la salle", kicked: "{name} a été retiré" }, invite: { button: "Inviter", title: "Inviter des amis · code {code}" }, settings: { title: "Réglages de la salle", save: "Renommer", end: "Supprimer la salle", open: "Ouverte à mes amis", openSub: "Ils la voient dans leur liste et le code marche. Sinon : seulement les personnes invitées.", lead: "Tout le monde peut changer la page", leadSub: "Sinon, toi seul choisis la page et la vidéo.", ptt: "Appuyer pour parler", pttSub: "Les micros restent coupés tant qu'on ne tient pas la barre d'espace ou le bouton.", newCode: "Nouveau code" }, timer: { title: "Minuteur de concentration", lead: "Un seul minuteur pour toute la salle.", focus: "Concentration", break: "Pause", stop: "Arrêter le minuteur", focusOver: "Fin de la concentration. Prenez une pause !", breakOver: "Fin de la pause. Au travail !" }, voice: { bar: "Vocal et réactions", join: "Rejoindre le vocal", leave: "Quitter le vocal", mute: "Couper le micro", unmute: "Activer le micro", ptt: "Appuyer pour parler (barre d'espace)", hold: "Maintiens pour parler", deaf: "Ne plus entendre", camera: "Caméra", screen: "Partager mon écran", denied: "Le navigateur bloque le micro. Tu peux écouter ; autorise le micro pour parler.", noMic: "Aucun micro trouvé. Tu peux quand même écouter.", insecure: "Le vocal demande une adresse sécurisée (https).", shareFailed: "Le partage n'a pas démarré." }, watch: { video: "Vidéos", web: "Sites web", find: "Chercher", findVideo: "Chercher ou coller un lien YouTube", findSite: "Chercher ou coller une adresse", results: "Résultats", nothing: "Aucun résultat.", noKey: "Colle ici le lien de la vidéo. Pour en trouver une :", onYoutube: "chercher sur YouTube", slow: "La recherche n'a pas répondu. Réessaie.", now: "À l'écran", show: "Afficher", next: "Suivante", stop: "Fermer", queue: "À suivre ({n})", up: "Monter", play: "Lire maintenant", drop: "Retirer", empty: "Regardez une vidéo de cours ou un site ensemble. Lecture, pause et avance sont les mêmes pour tous.", queued: "Ajoutée à la file", started: "La vidéo démarre pour tout le monde", siteBlocked: "Ce site refuse d'être affiché dans une autre page. Il s'ouvre dans un nouvel onglet.", unmute: "Activer le son", blocked: "L'auteur interdit cette vidéo hors de YouTube.", error: "La vidéo ne se charge pas.", big: "Agrandir", small: "Réduire" }, pick: { title: "On ouvre quoi ?", search: "Chercher partout", lessons: "Leçons", tds: "TD", finals: "Anciens CF", quiz: "Quiz", lab: "Expériences", board: "Tableau blanc", code: "Éditeur de code", graph: "Graphiques" }, welcome: { title: "La salle est prête", lead: "Choisis par quoi commencer. Tout le monde te suit.", wait: "Le propriétaire choisit la page. Tu peux déjà parler et écrire.", study: "Leçon, TD ou CF", studySub: "Même page, réponses partagées", code: "Coder", codeSub: "Tous dans le même fichier", board: "Tableau blanc", boardSub: "Dessiner et expliquer", watch: "Regarder", watchSub: "Vidéos et sites" }, mark: { mine: "Toi", add: "Surligner", drop: "Effacer", quote: "Envoyer au chat" }, errors: { network: "Ça n'a pas marché. Réessaie.", notFound: "Aucune salle avec ce code.", closed: "Cette salle est sur invitation.", full: "Cette salle est pleine.", banned: "Tu as été retiré de cette salle.", limit: "Tu as trop de salles. Supprimes-en une d'abord.", rate: "Trop d'essais. Attends quelques minutes.", notFriends: "Tu ne peux inviter que tes amis.", forbidden: "Seul le propriétaire peut faire ça." } }, quiz: { title: "Quiz", lead: "{n} questions, rangées par leçon. 20 à la fois, avec l'explication après chaque réponse.", done: "{done} sur {total} faits", start: "Commencer", continue: "Quiz suivant", lesson: "Lire la leçon", part: "Partie {n}", one: "Quiz", count: "{n} questions", best: "meilleur score {n}/{total}", hint: "Donne-moi un indice", why: "Explique-moi", explain: "Explique-moi la bonne réponse étape par étape, simplement.", next: "Suivante", finish: "Voir mon score", again: "Recommencer", redoWrong: "Refaire mes erreurs ({n})", nextPart: "Partie suivante", review: "À revoir", friends: "Les scores de tes amis", challenge: "Défier un ami", together: "Le faire ensemble", notSaved: "Ton score n'a pas pu être enregistré.", end: { top: "Excellent, tu maîtrises cette leçon.", good: "Bien joué. Regarde tes erreurs et retente.", retry: "Relis la leçon, puis refais tes erreurs." }, live: { title: "Partie en direct", body: "Tout le monde répond en même temps, le plus rapide gagne.", code: "Code", join: "Rejoindre", host: "Créer une partie", play: "Jouer en direct", cannot: "Ce quiz ne peut pas être joué en direct.", invite: "Inviter des amis", first: "Lance d'abord une partie : son code s'affiche, puis invite." } }, easy: { title: "Super facile", lead: "Chaque leçon racontée en quelques cartes, avec des choses de tous les jours. Sans grands mots.", keep: "À retenir", right: "Oui, c'est ça !", wrong: "Pas celle-là. Essaie une autre.", prev: "Carte précédente", next: "Suivant", nextLesson: "Leçon suivante", listen: "Écouter", lost: "Je ne comprends toujours pas", full: "La leçon complète", ask: "Explique-moi encore plus simplement, avec un exemple de tous les jours : {title}" }, };
 
-fr.admin = { ...fr.admin, ...adminExtra };
+fr.admin = merge(fr.admin, adminExtra);
 fr.siteStatus = siteExtra;
 
 export default fr;

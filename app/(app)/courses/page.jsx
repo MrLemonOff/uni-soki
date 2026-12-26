@@ -2,8 +2,9 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/backend/auth/currentUser.js";
 import { getHomeData } from "@/backend/courses/progress.js";
 import CoursesHome from "@/frontend/features/courses/CoursesHome";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Lessons" };
+export const generateMetadata = pageTitle("nav.courses");
 
 export default async function CoursesPage() {
   const user = await getCurrentUser();

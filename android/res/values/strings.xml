@@ -10,4 +10,6 @@
     <string name="update_now">Update</string>
     <string name="open_anyway">Open anyway</string>
     <string name="retry">Try again</string>
+    <string name="stay_channel">Connection for messages</string>
+    <string name="stay_title">Soki receives your messages</string>
 </resources>

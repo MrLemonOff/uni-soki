@@ -1,16 +1,12 @@
 import { createSseParser } from "../sse.js";
 import { isAbort, openRequest } from "./http.js";
-import * as anthropic from "./anthropic.js";
 import * as google from "./google.js";
-import * as openai from "./openai.js";
 import { compatible } from "./compat.js";
 import { MODELS, PROVIDER_INFO, TEST_MODELS } from "./models.js";
 
 const vision = (model) => MODELS.some((m) => m.model === model && m.vision);
 const ADAPTERS = {
-  anthropic,
   google,
-  openai,
   groq: compatible({ url: "https://api.groq.com/openai/v1/chat/completions", vision }),
   openrouter: compatible({ url: "https://openrouter.ai/api/v1/chat/completions", vision }),
 };

@@ -6,6 +6,7 @@ export const CREDIT_SECTIONS = [
       { id: "jsxgraph", name: "JSXGraph", license: "MIT", url: "https://github.com/jsxgraph/jsxgraph" },
       { id: "mathlive", name: "MathLive", license: "MIT", url: "https://github.com/arnog/mathlive" },
       { id: "qrcodereact", name: "qrcode.react", license: "ISC", url: "https://github.com/zpao/qrcode.react" },
+      { id: "threejs", name: "three.js", license: "MIT", url: "https://github.com/mrdoob/three.js" },
     ],
   },
   {

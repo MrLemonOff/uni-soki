@@ -6,58 +6,66 @@ Find things: `node tools/brain/ask.mjs <word>`. Open ONE area file below only if
 
 | Area | Files | Main files |
 |---|---|---|
-| [account](map/account.md) | 26 | route.js, route.js, route.js |
-| [admin](map/admin.md) | 25 | site.js, parts.jsx, admins.js |
-| [arena](map/arena.md) | 3 | data.js, ArenaFrame.jsx, page.jsx |
+| [account](map/account.md) | 25 | ScreenTime.jsx, route.js, route.js |
+| [admin](map/admin.md) | 26 | site.js, admins.js, parts.jsx |
+| [arena](map/arena.md) | 9 | quizScores.js, data.js, route.js |
 | [auth](map/auth.md) | 21 | currentUser.js, users.js, filieres.js |
 | [challenges](map/challenges.md) | 35 | challenges.js, parts.jsx, duels.js |
 | [components](map/components.md) | 32 | Icon.jsx, springs.js, Button.jsx |
 | [core](map/core.md) | 15 | http.js, api.js, jsonStore.js |
-| [courses](map/courses.md) | 32 | progress.js, parts.jsx, catalog.js |
+| [courses](map/courses.md) | 38 | progress.js, catalog.js, parts.jsx |
 | [credits](map/credits.md) | 2 | credits.js, CreditsScreen.jsx |
 | [download](map/download.md) | 2 | DownloadScreen.jsx, page.jsx |
+| [easy](map/easy.md) | 5 | easyStore.js, EasyHome.jsx, EasyLesson.jsx |
+| [embed](map/embed.md) | 2 | route.js, route.js |
+| [embeds](map/embeds.md) | 6 | SendTo.jsx, links.js, embeds.js |
+| [finals](map/finals.md) | 9 | labels.js, finalStore.js, PaperViewer.jsx |
 | [friends](map/friends.md) | 2 | route.js, route.js |
-| [home](map/home.md) | 1 | HomeScreen.jsx |
+| [home](map/home.md) | 2 | FriendsNow.jsx, HomeScreen.jsx |
 | [i18n](map/i18n.md) | 2 | I18nProvider.jsx, languages.js |
-| [lab](map/lab.md) | 19 | experiments.js, mathKeys.js, kit.jsx |
+| [keys](map/keys.md) | 2 | KeysPage.jsx, page.jsx |
+| [lab](map/lab.md) | 49 | stop.js, paint.js, experiments.js |
 | [learn](map/learn.md) | 1 | progressStore.js |
 | [legal](map/legal.md) | 4 | owner.js, docs.js, meta.js |
-| [messages](map/messages.md) | 41 | messages.js, msgUtils.js, privacy.js |
+| [live](map/live.md) | 22 | live.js, hub.js, useLive.js |
+| [messages](map/messages.md) | 42 | messages.js, msgUtils.js, privacy.js |
 | [nearby](map/nearby.md) | 10 | session.js, useNear.js, bridge.js |
-| [not-found](map/not-found.md) | 1 | NotFoundScreen.jsx |
-| [notifications](map/notifications.md) | 7 | notifications.js, webpush.js, deliver.js |
+| [not-found](map/not-found.md) | 2 | ErrorScreen.jsx, NotFoundScreen.jsx |
+| [notifications](map/notifications.md) | 8 | notifications.js, webpush.js, deliver.js |
 | [offline](map/offline.md) | 14 | store.js, route.js, native.js |
 | [people](map/people.md) | 3 | route.js, ProfileParts.jsx, PublicProfile.jsx |
 | [ping](map/ping.md) | 1 | route.js |
-| [planner](map/planner.md) | 12 | plannerUtils.js, parts.jsx, planner.js |
-| [site](map/site.md) | 15 | routes.js, SiteContext.jsx, route.js |
-| [social](map/social.md) | 6 | shared.js, friends.js, parts.jsx |
-| [soki-ai](map/soki-ai.md) | 39 | store.js, models.js, claude.js |
+| [planner](map/planner.md) | 16 | plannerUtils.js, planner.js, parts.jsx |
+| [quiz](map/quiz.md) | 2 | QuizHome.jsx, QuizPlayer.jsx |
+| [site](map/site.md) | 18 | title.js, routes.js, SiteContext.jsx |
+| [social](map/social.md) | 6 | shared.js, friends.js, presence.js |
+| [soki-ai](map/soki-ai.md) | 47 | store.js, models.js, aiWindow.js |
 | [status](map/status.md) | 4 | SiteLinks.jsx, MaintenanceScreen.jsx, SiteNotices.jsx |
-| [tds](map/tds.md) | 2 | page.jsx, page.jsx |
+| [tds](map/tds.md) | 18 | tdStore.js, SubjectPicture.jsx, script.js |
 | [theme](map/theme.md) | 2 | scheme.js, palettes.js |
-| [tools](map/tools.md) | 8 | ask.mjs, build.mjs, check-content.mjs |
+| [together](map/together.md) | 21 | rooms.js, extras.js, route.js |
+| [tools](map/tools.md) | 9 | app-address.mjs, ask.mjs, build.mjs |
 | [unavailable](map/unavailable.md) | 1 | page.jsx |
-| [whiteboard](map/whiteboard.md) | 22 | boards.js, invites.js, route.js |
+| [whiteboard](map/whiteboard.md) | 23 | boards.js, invites.js, route.js |
 
 ## Hubs (change with care)
 
-- `frontend/i18n/I18nProvider.jsx` used by 112
-- `backend/auth/currentUser.js` used by 96
-- `frontend/components/Icon.jsx` used by 94
-- `backend/http.js` used by 72
-- `frontend/motion/springs.js` used by 70
-- `frontend/components/Button.jsx` used by 57
-- `frontend/lib/api.js` used by 54
-- `frontend/components/Providers.jsx` used by 44
-- `frontend/components/Dialog.jsx` used by 28
-- `backend/db/jsonStore.js` used by 26
-- `backend/courses/progress.js` used by 21
-- `backend/admin/site.js` used by 19
+- `frontend/i18n/I18nProvider.jsx` used by 145
+- `frontend/components/Icon.jsx` used by 132
+- `backend/auth/currentUser.js` used by 127
+- `backend/http.js` used by 90
+- `frontend/motion/springs.js` used by 83
+- `frontend/components/Button.jsx` used by 73
+- `frontend/lib/api.js` used by 69
+- `frontend/components/Providers.jsx` used by 59
+- `frontend/site/title.js` used by 45
+- `backend/db/jsonStore.js` used by 39
+- `frontend/components/Dialog.jsx` used by 34
+- `frontend/components/Avatar.jsx` used by 31
 
 ## Big content files (never read whole, search them)
 
-- `backend/courses/content/` (49 files)
+- `backend/courses/content/` (64 files)
 - `frontend/features/courses/decks/` (2 files)
-- `frontend/i18n/dictionaries/` (18 files)
+- `frontend/i18n/dictionaries/` (22 files)
 - `frontend/legal/content/` (3 files)

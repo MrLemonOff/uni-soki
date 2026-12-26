@@ -40,18 +40,20 @@ final class Notify {
     }
 
     static void enable(Context context) {
-        prefs(context).edit().putBoolean(ON, true).remove(SEEN).apply();
+        prefs(context).edit().putBoolean(ON, true).apply();
         JobScheduler jobs = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         jobs.schedule(new JobInfo.Builder(JOB, new ComponentName(context, NotifyJob.class))
                 .setPeriodic(15 * 60 * 1000L)
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setPersisted(true)
                 .build());
+        Stay.start(context);
     }
 
     static void disable(Context context) {
         prefs(context).edit().putBoolean(ON, false).apply();
         ((JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE)).cancel(JOB);
+        Stay.stop(context);
     }
 
     static synchronized boolean primed(Context context) {

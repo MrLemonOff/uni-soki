@@ -54,7 +54,8 @@ async function ensureDir(dir = DIR) {
 }
 
 export function titleFrom(text) {
-  const line = cleanLine(text);
+  const said = String(text ?? "").split("\n").filter((l) => !l.startsWith("> ")).join(" ").trim();
+  const line = cleanLine(said || String(text ?? "").replace(/^> /gm, ""));
   if (!line) return "";
   const chars = [...line];
   if (chars.length <= LIMITS.title) return line;
@@ -113,6 +114,21 @@ export async function createConversation(userId, rawLessonRef) {
     if (rows.filter((c) => c.userId === userId).length >= LIMITS.conversations) return { rows: null, result: { error: "too_many", status: 409 } };
     const conv = { id: randomUUID(), userId, title: "", lessonRef: ref, createdAt: now, updatedAt: now, messageCount: 0 };
     return { rows: [...rows, conv], result: { conversation: publicConv(conv) } };
+  });
+}
+
+export async function forkConversation(userId, chat) {
+  const made = await createConversation(userId, chat.lesson?.ref ?? null);
+  if (made.error) return made;
+  const id = made.conversation.id;
+  const now = new Date().toISOString();
+  await ensureDir();
+  const rows = chat.messages.map((m) => ({ id: randomUUID(), role: m.role === "assistant" ? "assistant" : "user", text: m.text, images: [], createdAt: now, ...(m.role === "assistant" ? { stop: "end_turn" } : {}) }));
+  await mutate(fileOf(id), () => ({ rows, result: true }));
+  return mutate(CONVS, (list) => {
+    const conv = list.find((c) => c.id === id);
+    const next = { ...conv, title: chat.title, messageCount: rows.length };
+    return { rows: list.map((c) => (c.id === id ? next : c)), result: { conversation: publicConv(next) } };
   });
 }
 

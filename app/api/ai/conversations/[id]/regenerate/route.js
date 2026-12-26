@@ -20,5 +20,5 @@ export async function POST(request, { params }) {
   const usage = await usageToday(auth.user.id);
   if (usage.left <= 0) return fail(429, null, "daily_limit");
   if (!claimStream(auth.user.id)) return fail(409, null, "busy_user");
-  return replyStream({ user: auth.user, conv, request, access, first: { t: "start", message: null } });
+  return replyStream({ user: auth.user, conv, request, access, at: body?.at, first: { t: "start", message: null } });
 }

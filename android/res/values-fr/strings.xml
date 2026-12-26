@@ -10,4 +10,6 @@
     <string name="update_now">Mettre à jour</string>
     <string name="open_anyway">Ouvrir quand même</string>
     <string name="retry">Réessayer</string>
+    <string name="stay_channel">Connexion pour les messages</string>
+    <string name="stay_title">Soki reçoit tes messages</string>
 </resources>

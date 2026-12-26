@@ -2,8 +2,6 @@
 
 import { useI18n } from "../../i18n/I18nProvider";
 import { useToast } from "../../components/Providers";
-import Button from "../../components/Button";
-import { postJSON } from "../../lib/api";
 import { LANGUAGES } from "../../../backend/config.js";
 import { AI_PROVIDERS, FEATURES } from "../../../backend/admin/features.js";
 import { Card, Field, Toggle, useCard } from "./parts";

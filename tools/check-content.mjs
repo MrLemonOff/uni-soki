@@ -77,5 +77,47 @@ for (const f of files(tdsDir)) {
   console.log(`tds/${f}: ${list.length} sheets, ${list.reduce((n, td) => n + td.exercises.length, 0)} exercises`);
 }
 
+const finalsDir = path.join(root, "backend/courses/content/finals");
+const pagesDir = path.join(root, "backend/courses/finals");
+const plain = (text, where) => math(String(text ?? "").replace(/```[\s\S]*?```|`[^`]*`/g, ""), where);
+const pageCount = (await import(pathToFileURL(path.join(pagesDir, "pages.js")).href)).default;
+const lessonIds = new Set((await import(pathToFileURL(path.join(root, "backend/courses/catalog.js")).href)).RAW_COURSES.flatMap((c) => c.chapters.flatMap((ch) => ch.lessons.map((l) => l.id))));
+const finalIds = new Set();
+const noPdf = (await import(pathToFileURL(path.join(root, "backend/courses/finals.js")).href)).NO_PDF;
+
+for (const f of files(finalsDir).filter((name) => !["question.js", "off.js"].includes(name))) {
+  let list;
+  try {
+    list = (await import(pathToFileURL(path.join(finalsDir, f)).href)).default;
+  } catch (e) {
+    errors.push(`finals/${f}: ${e.message}`);
+    continue;
+  }
+  let count = 0;
+  for (const exam of list) {
+    if (finalIds.has(exam.id)) errors.push(`${exam.id}: id used twice`);
+    finalIds.add(exam.id);
+    for (const name of [exam.files.subject, exam.files.correction].filter(Boolean)) {
+      if (!noPdf.has(name) && !existsSync(path.join(pagesDir, `${name}.pdf`))) errors.push(`${exam.id}: ${name}.pdf is missing`);
+      if (!pageCount[name]) errors.push(`${exam.id}: ${name} has no page count`);
+      for (let p = 1; p <= (pageCount[name] ?? 0); p += 1) if (!existsSync(path.join(pagesDir, `${name}-${p}.webp`))) errors.push(`${exam.id}: ${name}-${p}.webp is missing`);
+    }
+    (exam.parts ?? []).forEach((part) => {
+      plain(part.intro, `${exam.id} intro`);
+      [part, ...part.items].forEach((x) => x.img && !existsSync(path.join(root, "public", x.img)) && errors.push(`${exam.id}: ${x.img} is missing`));
+      part.items.forEach((q) => {
+        count += 1;
+        const where = `${exam.id} question ${count}`;
+        [q.q, q.why, q.note, ...q.choices].forEach((text) => plain(text, where));
+        if (!q.q || !q.why) errors.push(`${where}: empty question or explanation`);
+        if (q.choices.length < 2 || !q.ok.length || q.ok.some((i) => !(i >= 0 && i < q.choices.length))) errors.push(`${where}: bad answer`);
+        if (!q.note && new Set(q.choices).size !== q.choices.length) errors.push(`${where}: two identical choices`);
+        if (q.lesson && !lessonIds.has(q.lesson)) errors.push(`${where}: unknown lesson ${q.lesson}`);
+      });
+    });
+  }
+  console.log(`finals/${f}: ${list.length} exams, ${count} questions`);
+}
+
 console.log(errors.length ? errors.slice(0, 30).join("\n") : "OK");
 process.exit(errors.length ? 1 : 0);

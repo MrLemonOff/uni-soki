@@ -2,8 +2,9 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/backend/auth/currentUser.js";
 import { previewInvite } from "@/backend/boards/invites.js";
 import JoinScreen from "@/frontend/features/whiteboard/JoinScreen";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Whiteboard", robots: { index: false } };
+export const generateMetadata = pageTitle("nav.whiteboard", { robots: { index: false } });
 
 export default async function JoinPage({ params }) {
   const { code } = await params;

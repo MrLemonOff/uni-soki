@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Fragment, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Flag from "../../components/Flag";
@@ -10,6 +11,7 @@ import { TrueFalse } from "./Widgets";
 export { Inline };
 import { CODE_NAMES, codeLang, highlight } from "./highlight";
 import { IMAGE_FILE, VIDEO_ID, imageUrl } from "../../../backend/courses/media.js";
+import { handOff, runnable } from "../lab/ide/store";
 import styles from "./Courses.module.css";
 
 export function ProgressRing({ value = 0, size = 56, stroke = 5, color, children, label }) {
@@ -287,6 +289,8 @@ function dedent(lines) {
 
 export function CodeBlock({ code, lang, labels }) {
   const [copied, setCopied] = useState(false);
+  const router = useRouter();
+  const runs = labels.openCode ? runnable(codeLang(lang), code) : null;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(code);
@@ -300,6 +304,12 @@ export function CodeBlock({ code, lang, labels }) {
     <figure className={styles.codeBlock} dir="ltr">
       <figcaption className={styles.codeHead}>
         <span className={styles.codeLang}>{CODE_NAMES[codeLang(lang)] ?? labels.langs?.[lang] ?? lang}</span>
+        {runs && (
+          <button type="button" className={styles.codeCopy} data-open="" data-part="lab" onClick={() => handOff(runs, code) && router.push("/lab/programmation")}>
+            <Icon name="play" size={16} />
+            <span>{labels.openCode}</span>
+          </button>
+        )}
         <button type="button" className={styles.codeCopy} onClick={copy}>
           <Icon name={copied ? "check" : "copy"} size={16} />
           <span>{copied ? labels.copied : labels.copy}</span>

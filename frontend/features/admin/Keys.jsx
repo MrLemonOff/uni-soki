@@ -5,12 +5,15 @@ import { useI18n } from "../../i18n/I18nProvider";
 import { useToast } from "../../components/Providers";
 import Button from "../../components/Button";
 import IconButton from "../../components/IconButton";
+import Avatar from "../../components/Avatar";
+import Icon from "../../components/Icon";
+import { formatDate } from "../../lib/format";
 import { deleteJSON, getJSON, postJSON } from "../../lib/api";
 import { Card, Field } from "./parts";
 import styles from "./Admin.module.css";
 
-export default function Keys() {
-  const { t } = useI18n();
+export default function Keys({ onPerson }) {
+  const { t, lang } = useI18n();
   const toast = useToast();
   const [keys, setKeys] = useState(null);
   const [count, setCount] = useState("5");
@@ -73,7 +76,20 @@ export default function Keys() {
                   </span>
                 )}
               </span>
-              <span className="body-small muted">{k.usedAt ? t("admin.keys.usedBy", { name: k.usedBy ?? "" }) : t("admin.keys.unused")}</span>
+              {k.person ? (
+                <button type="button" className={styles.keyPerson} onClick={() => onPerson(k.person.id)}>
+                  <Avatar avatar={k.person.avatar} name={k.person.displayName} size={36} />
+                  <span>
+                    <strong dir="auto">{k.person.displayName}</strong>
+                    <small>
+                      <bdi dir="ltr">@{k.person.username}</bdi> · {formatDate(k.usedAt, lang, { day: "numeric", month: "short", year: "numeric" })}
+                    </small>
+                  </span>
+                  <Icon name="chevronRight" size={20} flipRtl />
+                </button>
+              ) : (
+                <span className="body-small muted">{k.usedAt ? (k.usedBy ? t("admin.keys.gone", { name: k.usedBy }) : t("admin.keys.used")) : t("admin.keys.unused")}</span>
+              )}
             </li>
           ))}
         </ul>

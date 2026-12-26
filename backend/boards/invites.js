@@ -2,6 +2,9 @@ import { randomBytes } from "node:crypto";
 import { mutate, readAll } from "../db/jsonStore.js";
 import { personOf } from "../social/shared.js";
 import { pushSocial } from "../notifications/notifications.js";
+import { friendIdsOf } from "../social/friends.js";
+import { sendTo } from "../messages/messages.js";
+import { leave, membersOf, toUser } from "../live/hub.js";
 import { isBoardId, roleOf } from "./boards.js";
 
 const META = "boards";
@@ -19,7 +22,7 @@ export function touchPresence(boardId, userId) {
   map.set(userId, Date.now());
 }
 
-const isOnline = (boardId, userId) => Date.now() - (presence.get(boardId)?.get(userId) ?? 0) < ONLINE_MS;
+const isOnline = (boardId, userId) => membersOf(`board:${boardId}`).some(({ conn }) => conn.userId === userId) || Date.now() - (presence.get(boardId)?.get(userId) ?? 0) < ONLINE_MS;
 
 const newCode = () => randomBytes(18).toString("base64url");
 
@@ -35,7 +38,7 @@ async function usersMap() {
 
 async function contactsOf(userId, users) {
   const convs = await readAll("conversations");
-  const ids = new Set();
+  const ids = await friendIdsOf(userId);
   for (const c of convs) {
     if (c.kind !== "dm" || !c.members.includes(userId) || !c.state?.[userId]) continue;
     for (const m of c.members) if (m !== userId) ids.add(m);
@@ -113,6 +116,11 @@ export async function ownerAction(user, boardId, body) {
     next[i] = { ...rows[i], invite: inv };
     return { rows: next, result: { ok: true } };
   });
+  if (res.ok && notify) await sendTo(user, notify.to, inviteLink(notify.code)).catch(() => {});
+  if (res.ok && ["kick", "ban", "role"].includes(action)) for (const { conn } of membersOf(`board:${boardId}`)) if (conn.userId === targetUser.id) {
+    leave(conn, `board:${boardId}`);
+    toUser(targetUser.id, "board-role", { id: boardId });
+  }
   if (res.ok && notify) await pushSocial(notify.to, { kind: "board_invite", title: notify.title, body: "board_invite", href: inviteLink(notify.code), actorId: user.id, name: user.displayName });
   return res;
 }

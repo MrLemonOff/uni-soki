@@ -1,7 +1,13 @@
 # arena
 
-Uses: auth, components, i18n
+Uses: auth, components, core, courses, embeds, i18n, quiz, site, social
 
-- `app/(app)/arena/page.jsx` (15) metadata:5 ArenaPage:7
-- `backend/arena/data.js` (134) deleteUserArena:49 exportUserArena:74 syncDiscoverQuizzes:106
-- `frontend/features/arena/ArenaFrame.jsx` (58) ArenaFrame:19
+- `app/(app)/arena/live/page.jsx` (15) generateMetadata:6 ArenaLivePage:8
+- `app/(app)/arena/page.jsx` (19) generateMetadata:8 ArenaPage:10
+- `app/(app)/arena/quiz/[id]/page.jsx` (20) generateMetadata:8 QuizPage:12
+- `app/api/arena/quiz/[id]/live/route.js` (14) POST /api/arena/quiz/[id]/live
+- `app/api/arena/quiz/[id]/route.js` (14) POST /api/arena/quiz/[id]
+- `backend/arena/data.js` (148) deleteUserArena:50 exportUserArena:75 syncDiscoverQuizzes:107 addArenaQuiz:136
+- `backend/arena/plain.js` (29) plain:20
+- `backend/arena/quizScores.js` (40) scoresOf:8 saveScore:13 friendScores:26 deleteQuizScores:39 | data: quizScores,users
+- `frontend/features/arena/ArenaFrame.jsx` (94) ArenaFrame:23

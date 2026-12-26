@@ -30,8 +30,9 @@ function isEditable(el) {
 
 const PAGE_LINKS = {
   "": [["courses", "school"], ["tds", "exam"], ["planner", "checklist"], ["challenges", "trophy"]],
+  finals: [["tds", "exam"], ["courses", "school"], ["planner", "checklist"]],
   courses: [["tds", "exam"], ["soki-ai", "sparkle"], ["lab", "science"]],
-  tds: [["courses", "school"], ["planner", "checklist"]],
+  tds: [["finals", "history"], ["courses", "school"], ["planner", "checklist"]],
   "soki-ai": [["courses", "school"], ["tds", "exam"]],
   planner: [["whiteboard", "whiteboard"], ["courses", "school"]],
   whiteboard: [["lab", "science"], ["planner", "checklist"]],

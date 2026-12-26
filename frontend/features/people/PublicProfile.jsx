@@ -19,14 +19,17 @@ import { ReportDialog } from "../social/parts";
 import { BadgesCard, StreakCard, Together } from "./ProfileParts";
 import { Confirm } from "../messages/parts";
 import { REPORT_REASONS, errorKey } from "../messages/msgUtils";
-import { filiereLabel, levelLabel } from "../../lib/study";
+import { filiereLabel } from "../../lib/study";
 import base from "../profile/Profile.module.css";
+import Status from "../../live/Status";
+import { useVisit } from "../../live/LiveProvider";
 import styles from "./People.module.css";
 
 export default function PublicProfile({ profile, relation: initialRelation, canChallenge = false }) {
   const { t, locale } = useI18n();
   const toast = useToast();
   const router = useRouter();
+  const { visit } = useVisit();
   const [relation, setRelation] = useState(initialRelation);
   const [confirm, setConfirm] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -84,6 +87,7 @@ export default function PublicProfile({ profile, relation: initialRelation, canC
             <p className={`body-large muted ${base.handle}`} dir="ltr">
               @{profile.username}
             </p>
+            {profile.status && <Status online={profile.status.online} place={profile.status.place} />}
             {profile.bio && (
               <p className={`body-large ${base.bio}`} dir="auto">
                 {profile.bio}
@@ -92,10 +96,6 @@ export default function PublicProfile({ profile, relation: initialRelation, canC
             <div className={base.meta}>
               <span className={base.chip}>
                 <Icon name="school" size={16} />
-                {levelLabel(t, profile)}
-              </span>
-              <span className={base.chip}>
-                <Icon name="book" size={16} />
                 {filiereLabel(t, profile)}
               </span>
               <span className={`${base.metaText} body-medium muted`}>
@@ -123,6 +123,11 @@ export default function PublicProfile({ profile, relation: initialRelation, canC
                   <Button icon="chat" onClick={message} loading={opening} disabled={!relation.canMessage}>
                     {t("messages.profile.message")}
                   </Button>
+                  {profile.status?.joinable && (
+                    <Button variant="tonal" icon="visibility" onClick={() => visit(profile.username)}>
+                      {t("live.join")}
+                    </Button>
+                  )}
                   {canChallenge && (
                     <Button variant="tonal" icon="swords" onClick={() => router.push(`/challenges?duel=${encodeURIComponent(profile.username)}`)}>
                       {t("challenges.profileButton")}

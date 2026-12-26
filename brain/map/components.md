@@ -1,6 +1,6 @@
 # components
 
-Uses: account, auth, core, i18n, messages, nearby, notifications, offline, site, status, theme
+Uses: account, auth, core, embeds, i18n, live, messages, nearby, notifications, offline, site, soki-ai, status, theme
 
 - `frontend/components/AdminBadge.jsx` (11) AdminBadge:6
 - `frontend/components/Avatar.jsx` (30) Avatar:5
@@ -8,7 +8,7 @@ Uses: account, auth, core, i18n, messages, nearby, notifications, offline, site,
 - `frontend/components/Button.jsx` (81) Button:8
 - `frontend/components/Celebration.jsx` (76) Celebration:19
 - `frontend/components/ChoiceCard.jsx` (42) ChoiceCard:9
-- `frontend/components/ContextMenu.jsx` (246) ctx:14 ContextMenuHost:75
+- `frontend/components/ContextMenu.jsx` (247) ctx:14 ContextMenuHost:76
 - `frontend/components/Dialog.jsx` (88) Dialog:37
 - `frontend/components/FilierePicker.jsx` (33) FilierePicker:8
 - `frontend/components/Flag.jsx` (76) Flag:57
@@ -21,8 +21,8 @@ Uses: account, auth, core, i18n, messages, nearby, notifications, offline, site,
 - `frontend/components/ProgressBar.jsx` (28) ProgressBar:7
 - `frontend/components/Providers.jsx` (130) usePrefs:27 useToast:31 Providers:35
 - `frontend/components/SegmentedButton.jsx` (40) SegmentedButton:8
-- `frontend/components/ShareSheet.jsx` (196) ShareSheet:177 ShareButton:184
-- `frontend/components/shell/AppShell.jsx` (593) AppShell:530
+- `frontend/components/ShareSheet.jsx` (211) ShareSheet:182 ShareButton:199
+- `frontend/components/shell/AppShell.jsx` (617) AppShell:535
 - `frontend/components/shell/PageTransition.jsx` (12) PageTransition:5
 - `frontend/components/SokiQr.jsx` (127) useQrGeometry:67 QR_PAD:93 SokiQr:95
 - `frontend/components/StreakRestore.jsx` (58) StreakRestore:12

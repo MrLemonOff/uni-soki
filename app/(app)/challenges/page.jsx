@@ -2,8 +2,9 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/backend/auth/currentUser.js";
 import { challengesHome } from "@/backend/challenges/home.js";
 import ChallengesHome from "@/frontend/features/challenges/ChallengesHome";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Challenges" };
+export const generateMetadata = pageTitle("nav.challenges");
 
 export default async function ChallengesPage({ searchParams }) {
   const user = await getCurrentUser();

@@ -5,8 +5,9 @@ import { userTrack } from "@/backend/challenges/challenges.js";
 import { trackSources } from "@/backend/challenges/bank.js";
 import { personOf } from "@/backend/social/shared.js";
 import DuelScreen from "@/frontend/features/challenges/DuelScreen";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Duel" };
+export const generateMetadata = pageTitle("challenges.home.duels");
 
 export default async function DuelPage({ params }) {
   const user = await getCurrentUser();

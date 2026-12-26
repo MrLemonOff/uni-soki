@@ -31,7 +31,7 @@ export async function POST(request) {
     await settleKey(keyId, null);
     return fail(409, taken);
   }
-  await settleKey(keyId, user.username);
+  await settleKey(keyId, user.username, user.id);
 
   return json({ ok: true, user: await startSession(user, request) }, 201);
 }

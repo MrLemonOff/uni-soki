@@ -55,7 +55,7 @@ const admin = {
   reportsSome: "{n} reports waiting for you",
   recent: "Latest changes",
   seeAll: "See all history",
-  filters: { all: "Everyone", new: "New this week", blocked: "Blocked", admins: "Admins" },
+  filters: { all: "Everyone", new: "New this week", blocked: "Blocked", admins: "Admins", online: "Online now" },
   noResults: "Nothing matches.",
   contentSearch: "Search by title or username",
   on: "On",
@@ -164,7 +164,7 @@ const admin = {
     settings_limits: "Changed a limit",
     settings_maintenance: "Changed maintenance mode",
     settings_legal: "Changed legal details",
-  },
+  }, keys: { gone: "Used by {name} (account deleted or renamed)", used: "Used" }, person: { back: "All users", seen: "Last seen {date}", never: "Never came back", profile: "Public profile", tabs: { life: "Activity", work: "Progress", account: "Account" }, streak: "day streak (best: {n})", time: "on Soki in total", quizzes: "Quizzes", quizAverage: "quizzes, average {n}/20", ai: "AI messages ({n} this month)", friends: "friends", duels: "duels won", rooms: "Together rooms", days: "Time per day, last 14 days", where: "Where the time goes, last 30 days", other: "Other pages", min: "{m} min", hours: "{h} h {m}", joined: "Joined on {date}", lessons: "Lessons finished: {done} of {total}", recent: "Last lessons opened", devices: "Connected devices", careful: "Actions" },
 };
 
 export default admin;

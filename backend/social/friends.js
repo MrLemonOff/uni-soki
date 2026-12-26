@@ -2,6 +2,9 @@ import { randomUUID } from "node:crypto";
 import { mutate, readAll } from "../db/jsonStore.js";
 import { allBlocks, canContact, privacyMap } from "../messages/privacy.js";
 import { isOnline } from "./presence.js";
+import { isAdmin } from "../admin/admins.js";
+import { placeOf, toUser } from "../live/hub.js";
+import { publicPlace } from "../live/places.js";
 import { personOf } from "./shared.js";
 
 const FRIENDS = "friends";
@@ -43,6 +46,20 @@ async function ready() {
   })().finally(() => (migrating = null));
   await migrating;
 }
+
+async function becameFriends(fromId, toId) {
+  const { friendsNow } = await import("../messages/messages.js");
+  const conv = await friendsNow(fromId, toId).catch(() => null);
+  for (const id of [fromId, toId]) toUser(id, "friends", { conv });
+  return conv;
+}
+
+export const whereabouts = (id, prefs) => {
+  if (!prefs?.showOnline) return { online: false, place: null };
+  const online = isOnline(id);
+  const conn = online && prefs.showPage ? placeOf(id) : null;
+  return { online, place: conn ? publicPlace(conn.place) : null, joinable: Boolean(conn && prefs.joinWho !== "nobody" && !conn.place.private) };
+};
 
 async function rowsOf() {
   await ready();
@@ -91,7 +108,7 @@ export async function getFriends(user) {
   }
   return users
     .filter((u) => ids.has(u.id) && !u.blocked)
-    .map((u) => ({ ...personOf(u), online: privacy.get(u.id).showOnline && isOnline(u.id) }))
+    .map((u) => ({ ...personOf(u), ...whereabouts(u.id, privacy.get(u.id)) }))
     .sort((a, b) => Number(b.online) - Number(a.online) || a.displayName.localeCompare(b.displayName))
     .slice(0, LIMIT);
 }
@@ -110,7 +127,7 @@ export async function friendsOverview(user) {
   const shape = (r, extra = {}) => ({ id: r.id, at: r.respondedAt ?? r.createdAt, user: personOf(byId.get(otherOf(r))), ...extra });
   const friends = mine
     .filter((r) => r.status === "accepted")
-    .map((r) => shape(r, { online: privacy.get(otherOf(r)).showOnline && isOnline(otherOf(r)) }))
+    .map((r) => shape(r, whereabouts(otherOf(r), privacy.get(otherOf(r)))))
     .sort((a, b) => Number(b.online) - Number(a.online) || a.user.displayName.localeCompare(b.user.displayName))
     .slice(0, LIST_MAX);
   const incoming = mine.filter((r) => r.status === "pending" && r.to === user.id).map((r) => shape(r)).sort((a, b) => b.at.localeCompare(a.at));
@@ -143,7 +160,11 @@ export async function requestFriend(user, username) {
     if (existing?.status === "accepted") return { rows: null, result: { error: "already", status: 409 } };
     if (existing && existing.from === user.id) return { rows: null, result: { error: "pending", status: 409 } };
     const now = new Date().toISOString();
-    if (existing) {
+    if (existing || isAdmin(user)) {
+      if (!existing) {
+        const row = { id: randomUUID(), from: user.id, to: target.id, status: "accepted", createdAt: now, respondedAt: now };
+        return { rows: [...rows, row], result: { ok: true, state: "friends", id: row.id } };
+      }
       const next = rows.map((r) => (r.id === existing.id ? { ...r, status: "accepted", respondedAt: now } : r));
       return { rows: next, result: { ok: true, state: "friends", id: existing.id } };
     }
@@ -157,13 +178,16 @@ export async function requestFriend(user, username) {
   if (result.ok && result.state === "outgoing") {
     recent.push(Date.now());
     rate.set(key, recent);
+    toUser(target.id, "friends", {});
   }
+  if (result.ok && result.state === "friends") result.conv = await becameFriends(user.id, target.id);
   return result;
 }
 
 export async function answerRequest(user, id, action) {
   await ready();
-  return mutate(FRIENDS, async (rows) => {
+  const asked = (await readAll(FRIENDS)).find((x) => x.id === id);
+  const result = await mutate(FRIENDS, async (rows) => {
     const r = rows.find((x) => x.id === id && !x.meta && x.status === "pending");
     if (!r) return { rows: null, result: { error: "notFound", status: 404 } };
     if (action === "accept" && r.to === user.id) return { rows: rows.map((x) => (x.id === id ? { ...x, status: "accepted", respondedAt: new Date().toISOString() } : x)), result: { ok: true, state: "friends" } };
@@ -171,6 +195,9 @@ export async function answerRequest(user, id, action) {
     if (action === "cancel" && r.from === user.id) return { rows: rows.filter((x) => x.id !== id), result: { ok: true, state: "none" } };
     return { rows: null, result: { error: "forbidden", status: 403 } };
   });
+  if (result.ok && result.state === "friends") result.conv = await becameFriends(user.id, asked.from);
+  else if (result.ok && asked) toUser(asked.from === user.id ? asked.to : asked.from, "friends", {});
+  return result;
 }
 
 export async function removeFriend(user, otherId) {

@@ -1,11 +1,8 @@
 import { getSite } from "../admin/site.js";
 import { nextMidnight } from "../challenges/days.js";
-import { aiModel, serverKey, serverRejected } from "./claude.js";
 import { listKeys, readKey } from "./keys.js";
 import { ALIASES, CATALOG, DEFAULT_CHOICE } from "./providers/models.js";
 import { usageToday } from "./store.js";
-
-const serverCovers = (provider) => (provider === "anthropic" && Boolean(serverKey()) && !serverRejected());
 
 export function cleanChoice(value) {
   const raw = String(value);
@@ -31,11 +28,9 @@ export async function accessFor(userId, choice) {
   if (soon) return { id, provider, error: "soon" };
   const site = await getSite();
   if (site.providers[provider] === false) return { id, provider, error: "model_off" };
-  const apiModel = model ?? aiModel();
   const own = await readKey(userId, provider);
   const fallbacks = await fallbacksFor(userId, { id, provider }, site);
-  if (own) return { id, provider, apiModel, key: own, source: "own", fallbacks };
-  if (serverCovers(provider)) return { id, provider, apiModel, key: serverKey(), source: "server", fallbacks };
+  if (own) return { id, provider, apiModel: model, key: own, source: "own", fallbacks };
   return { id, provider, error: "no_key" };
 }
 
@@ -48,7 +43,6 @@ export async function modelStates(userId) {
     if (entry.soon) return { id, provider, available: false, source, soon: true };
     if (off) return { id, provider, available: false, source, off };
     if (stored[provider]) source = "own";
-    else if (serverCovers(provider)) source = "server";
     return { id, provider, available: Boolean(source), source };
   });
 }

@@ -1,3 +1,4 @@
+import { findQuiz } from "./quizzes.js";
 import { getStreak, recordStudy } from "../activity/studyDays.js";
 import { filiereTrack, levelKey } from "../auth/filieres.js";
 import { createProgressStore, lessonEntry as entryOf, quizBest, clampScore, PASS_RATIO } from "../learn/progressStore.js";
@@ -328,6 +329,7 @@ export async function getLessonView(user, slug, lessonId) {
       sectionCount: sectionCount(lesson),
       animation: lesson.animation,
       translations: lesson.translations,
+      quizzes: findQuiz(`${lesson.id}-1`)?.of ?? 0,
     },
     entry: publicEntry(row.lessons[lessonKey(slug, lessonId)]),
     prev: prev ? { id: prev.id, title: prev.title } : null,

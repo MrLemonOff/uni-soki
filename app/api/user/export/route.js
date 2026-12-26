@@ -19,6 +19,9 @@ import { exportAiData } from "@/backend/ai/store.js";
 import { listKeys } from "@/backend/ai/keys.js";
 import { exportBoardChats } from "@/backend/ai/boardChat.js";
 import { exportUserArena } from "@/backend/arena/data.js";
+import { exportUserRooms } from "@/backend/together/rooms.js";
+import { exportUserShares } from "@/backend/ai/shares.js";
+import { scoresOf } from "@/backend/arena/quizScores.js";
 
 export async function GET() {
   const auth = await getAuth();
@@ -44,6 +47,9 @@ export async function GET() {
     aiKeys: await listKeys(auth.user.id),
     boardTutorChats: await exportBoardChats(auth.user.id),
     arena: await exportUserArena(auth.user.id),
+    quizScores: await scoresOf(auth.user.id),
+    togetherRooms: await exportUserRooms(auth.user.id),
+    sharedAiChats: await exportUserShares(auth.user.id),
   };
   return new NextResponse(JSON.stringify(data, null, 2), {
     headers: {

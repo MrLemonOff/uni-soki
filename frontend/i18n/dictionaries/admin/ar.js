@@ -55,7 +55,7 @@ const admin = {
   reportsSome: "{n} تبليغات في انتظارك",
   recent: "آخر التغييرات",
   seeAll: "عرض السجل كله",
-  filters: { all: "الجميع", new: "جدد هذا الأسبوع", blocked: "المحظورون", admins: "المدراء" },
+  filters: { all: "الجميع", new: "جدد هذا الأسبوع", blocked: "المحظورون", admins: "المدراء", online: "متصلون الآن" },
   noResults: "لا توجد نتائج.",
   contentSearch: "ابحث بالعنوان أو اسم المستعمل",
   on: "مشغّل",
@@ -160,7 +160,7 @@ const admin = {
     settings_limits: "غيّر حدا",
     settings_maintenance: "غيّر وضع الصيانة",
     settings_legal: "غيّر المعلومات القانونية",
-  },
+  }, keys: { gone: "استعمله {name} (الحساب محذوف أو تغير اسمه)", used: "مستعمل" }, person: { back: "كل المستخدمين", seen: "آخر ظهور {date}", never: "لم يعد بعد التسجيل", profile: "الملف العام", tabs: { life: "النشاط", work: "التقدم", account: "الحساب" }, streak: "أيام متتالية (الأفضل: {n})", time: "مجموع الوقت في سوكي", quizzes: "الاختبارات", quizAverage: "اختبارات، المعدل {n}/20", ai: "رسائل للذكاء الاصطناعي ({n} هذا الشهر)", friends: "أصدقاء", duels: "مبارزات رابحة", rooms: "غرف معا", days: "الوقت في كل يوم، آخر 14 يوما", where: "أين يمضي الوقت، آخر 30 يوما", other: "صفحات أخرى", min: "{m} د", hours: "{h} س {m} د", joined: "انضم في {date}", lessons: "الدروس المنجزة: {done} من {total}", recent: "آخر الدروس المفتوحة", devices: "الأجهزة المتصلة", careful: "إجراءات" },
 };
 
 export default admin;

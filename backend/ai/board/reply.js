@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { getTrackChoice } from "../../courses/progress.js";
 import { studyLabelEn } from "../../auth/filieres.js";
-import { buildContext, rejectServerKey } from "../claude.js";
+import { buildContext } from "../claude.js";
 import { endTurn } from "../boardChat.js";
 import { recordUsage, releaseStream } from "../store.js";
 import { streamModel } from "../providers/index.js";
@@ -129,10 +129,8 @@ export function boardReply({ user, boardId, access, request, turn, history, text
             if (!steps.length && !said.trim()) send({ t: "error", code: stop === "refusal" ? "refusal" : "failed" });
             else send({ t: "done", stop });
           } else if (ev.type === "error") {
-            const serverRefused = ev.code === "bad_key" && access.source === "server";
-            if (serverRefused) rejectServerKey();
             await save(ev.code === "aborted" ? "stopped" : "error", ev.usage);
-            send({ t: "error", code: serverRefused ? "not_configured" : ev.code });
+            send({ t: "error", code: ev.code });
           }
         }
         await save(abort.signal.aborted ? "stopped" : "error");

@@ -151,68 +151,6 @@ c) Boule pleine : à l'intérieur $E=\frac{\rho r}{3\varepsilon_0}$, $V=\frac{\r
     ],
   },
   {
-    id: "electrocinetique-td",
-    title: "Électrocinétique",
-    exercises: [
-      {
-        title: R`Diviseur de courant`,
-        q: R`Une source de courant $I_0$ alimente $R_1$ et $R_2$ en parallèle. a) Exprimer $I_2$. b) Comparer au diviseur de tension. c) Que représente la source de courant ?`,
-        img: fig("elk-ex1"),
-        solution: R`a) $R_1I_1 = R_2I_2$ et $I_0 = I_1+I_2$, donc $I_2 = I_0\frac{R_1}{R_1+R_2}$.
-b) Au numérateur figure la résistance de l'autre branche, à l'inverse du diviseur de tension.
-c) Un dipôle qui impose son courant. On la réalise avec une source de tension et une grande résistance en série, ou avec un montage à transistor. Elle ne fonctionne que tant que la tension demandée reste dans les limites de l'alimentation.`,
-      },
-      {
-        title: R`Thévenin et Norton`,
-        q: R`Deux branches $(E_1,R_1)$ et $(E_2,R_2)$ et une résistance $R_3$ sont en parallèle entre $A$ et $B$. Exprimer $i_2$ par les transformations Thévenin-Norton. $E_1=10$ V, $E_2=5$ V, $R_1=15\,\Omega$, $R_2=10\,\Omega$, $R_3=5\,\Omega$.`,
-        img: fig("elk-ex2"),
-        solution: R`La branche $(E_1,R_1)$ devient un courant $\frac{E_1}{R_1}$ en parallèle avec $R_1$. Avec $R_3$ on obtient $R_{eq} = \frac{R_1R_3}{R_1+R_3}$, puis on revient à Thévenin : $E_{eq} = \frac{E_1R_3}{R_1+R_3}$.
-La maille donne $i_2 = \frac{E_{eq}-E_2}{R_{eq}+R_2} = \frac{E_1R_3-E_2(R_1+R_3)}{R_1R_3+R_2(R_1+R_3)}$.
-$E_{eq}=2{,}5$ V, $R_{eq}=3{,}75\,\Omega$, $i_2 \approx -0{,}18$ A : le courant réel va de $B$ vers $A$.`,
-      },
-      {
-        title: R`Théorème de Thévenin`,
-        q: R`Reprendre le circuit précédent et exprimer $i_2$ par le théorème de Thévenin.`,
-        img: fig("elk-ex2"),
-        solution: R`On retire la branche $(E_2,R_2)$. La tension à vide est $E_{th} = E_1\frac{R_3}{R_1+R_3} = 2{,}5$ V. Sources éteintes, $R_{th} = R_1 \parallel R_3 = 3{,}75\,\Omega$.
-En rebranchant : $i_2 = \frac{E_{th}-E_2}{R_{th}+R_2} \approx -0{,}18$ A.`,
-      },
-      {
-        title: R`Thévenin en cascade`,
-        q: R`Sur le réseau de la figure, déterminer le générateur de Thévenin à gauche de $A_1B_1$, puis à gauche de $A_2B_2$, puis entre $A$ et $B$.`,
-        img: fig("elk-ex4"),
-        solution: R`À gauche de $A_1B_1$ : la source $2E$ est idéale, la résistance $R$ en parallèle est sans effet. $E_{th1}=2E$, $R_{th1}=0$.
-À gauche de $A_2B_2$ : diviseur entre les deux $2R$. $E_{th2}=E$, $R_{th2}=R$.
-Jusqu'à $A$ : $R$ en série donne $2R$ ; la source $2E$ orientée vers la gauche donne $-E$ ; la résistance $2R$ en parallèle donne $-\frac{E}{2}$ et $R$ ; la source $E$ vers la gauche donne $E_{th} = -\frac{3E}{2}$ et $R_{th}=R$.`,
-      },
-      {
-        title: R`Superposition`,
-        q: R`$E_1=12$ V, $E_2=24$ V, $I=10$ mA, $R = R_2 = 1\,$k$\Omega$. Calculer le courant dans la branche $AB$ par superposition, puis vérifier avec Thévenin.`,
-        img: fig("elk-ex5"),
-        solution: R`Une source de tension éteinte est un fil, une source de courant éteinte est un circuit ouvert.
-$E_1$ seule : $I_1 = \frac{E_1}{3R} = 4$ mA. $E_2$ seule : $I_2 = \frac{E_2}{3R} = 8$ mA. $I$ seule : $I_3 = 0$.
-Total : $12$ mA de $A$ vers $B$.
-Thévenin : $E_{th} = \frac{E_1+E_2}{2} = 18$ V, $R_{th} = 500\,\Omega$, et $\frac{18}{1500} = 12$ mA.`,
-      },
-      {
-        title: R`Réseau R-2R`,
-        q: R`Calculer la résistance vue entre $A$ et $B$, puis les tensions $V_{A_kB}$. À quoi sert ce montage ?`,
-        img: fig("elk-ex6"),
-        solution: R`En partant de la fin : $R+R = 2R$ en parallèle avec $2R$ donne $R$, et ainsi à chaque étage. Donc $R_{AB} = R + R = 2R$.
-Chaque étage est un diviseur par deux : $V_{A_kB} = \frac{V_{AB}}{2^k}$.
-Ces poids binaires servent aux convertisseurs numérique-analogique, avec seulement deux valeurs de résistance.`,
-      },
-      {
-        title: R`Pont de Wheatstone`,
-        q: R`a) Exprimer $u$. b) Condition d'équilibre et valeur de $R_1$. c) Précision sur $R_1$ si $\vert u \vert<1$ mV. $R_3=100\,\Omega$, $R_4=5$ k$\Omega$, $R_2=1827\,\Omega$, $E=6$ V.`,
-        img: fig("elk-ex7"),
-        solution: R`a) $u = E\left(\frac{R_2}{R_1+R_2}-\frac{R_4}{R_3+R_4}\right) = E\frac{R_2R_3-R_1R_4}{(R_1+R_2)(R_3+R_4)}$.
-b) $u=0$ si $R_1R_4=R_2R_3$ : $R_1 = 36{,}54\,\Omega$.
-c) Près de l'équilibre, $\delta R_1 = \frac{\vert u \vert (R_1+R_2)(R_3+R_4)}{E R_4} \approx 0{,}32\,\Omega$, soit environ $0{,}9$ %.`,
-      },
-    ],
-  },
-  {
     id: "optique-td",
     title: "Optique géométrique",
     exercises: [

@@ -1,13 +1,12 @@
 import { json, fail, readBody, unauthorized } from "@/backend/http.js";
 import { getAuth } from "@/backend/auth/currentUser.js";
-import { serverKey } from "@/backend/ai/claude.js";
 import { cleanKey, listKeys, removeKey, saveKey } from "@/backend/ai/keys.js";
 import { PROVIDERS } from "@/backend/ai/providers/models.js";
 
 export async function GET() {
   const auth = await getAuth();
   if (!auth) return unauthorized();
-  return json({ ok: true, keys: await listKeys(auth.user.id), server: { anthropic: Boolean(serverKey()) } });
+  return json({ ok: true, keys: await listKeys(auth.user.id), server: {} });
 }
 
 export async function PUT(request) {

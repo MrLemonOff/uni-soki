@@ -5,7 +5,7 @@ const KEEP_DAYS = 400;
 const MAX_STEP = 120;
 const DAY_MS = 86_400_000;
 
-export const SCREEN_SECTIONS = ["home", "courses", "tds", "soki-ai", "planner", "whiteboard", "challenges", "messages", "arena", "lab", "profile", "settings", "admin", "other"];
+export const SCREEN_SECTIONS = ["home", "courses", "tds", "finals", "soki-ai", "planner", "whiteboard", "challenges", "messages", "arena", "together", "easy", "lab", "profile", "settings", "admin", "other"];
 
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 

@@ -6,18 +6,21 @@ import IconButton from "../../components/IconButton";
 import { getJSON } from "../../lib/api";
 import { formatDate } from "../../lib/format";
 import { Card } from "./parts";
-import UserDialog from "./UserDialog";
+import Avatar from "../../components/Avatar";
+import Icon from "../../components/Icon";
+import Status from "../../live/Status";
+import UserPanel from "./UserPanel";
 import styles from "./Admin.module.css";
 
-const FILTERS = ["all", "new", "blocked", "admins"];
+const FILTERS = ["all", "online", "new", "blocked", "admins"];
 
-export default function Users({ initial, onChanged }) {
+export default function Users({ initial, onChanged, start = null }) {
   const { t, lang } = useI18n();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [page, setPage] = useState(0);
   const [data, setData] = useState(initial);
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState(start);
 
   const load = async () => {
     const res = await getJSON(`/api/admin/users?q=${encodeURIComponent(query)}&page=${page}&filter=${filter}`);
@@ -28,6 +31,21 @@ export default function Users({ initial, onChanged }) {
     const timer = setTimeout(load, 250);
     return () => clearTimeout(timer);
   }, [query, page, filter]);
+
+  if (open)
+    return (
+      <UserPanel
+        id={open}
+        onClose={() => {
+          setOpen(null);
+          load();
+        }}
+        onChanged={() => {
+          load();
+          onChanged();
+        }}
+      />
+    );
 
   return (
     <Card>
@@ -41,26 +59,35 @@ export default function Users({ initial, onChanged }) {
       </div>
       <p className="body-small muted">{t("admin.total", { n: data.total })}</p>
       {!data.users.length && <p className="muted">{t("admin.noResults")}</p>}
-      <ul className={styles.list}>
+      <ul className={styles.people}>
         {data.users.map((u) => (
           <li key={u.id} data-menu-item>
-            <button type="button" className={styles.row} data-menu="edit" aria-label={`${t("admin.manage")} ${u.username}`} onClick={() => setOpen(u.id)}>
+            <button type="button" className={styles.personRow} data-menu="edit" data-blocked={u.blocked || undefined} aria-label={`${t("admin.manage")} ${u.username}`} onClick={() => (setOpen(u.id), window.scrollTo({ top: 0 }))}>
+              <span className={styles.face} data-online={u.online || undefined}>
+                <Avatar avatar={u.avatar} name={u.displayName} size={52} />
+              </span>
               <span className={styles.rowText}>
                 <strong dir="auto">{u.displayName}</strong>
                 <span className="muted body-small">
-                  <bdi dir="ltr">
-                    @{u.username}
-                  </bdi>
+                  <bdi dir="ltr">@{u.username}</bdi>
                 </span>
+                {u.online ? <Status online place={u.place} /> : <span className="muted body-small">{u.seenAt ? t("admin.person.seen", { date: formatDate(u.seenAt, lang, { day: "numeric", month: "short" }) }) : t("admin.person.never")}</span>}
               </span>
-              {u.admin && <span className={styles.tag}>{t("admin.adminTag")}</span>}
-              {u.blocked && (
-                <span className={styles.tag} data-danger>
-                  {t("admin.blockedTag")}
+              <span className={styles.personSide}>
+                {u.admin && <span className={styles.tag}>{t("admin.adminTag")}</span>}
+                {u.blocked && (
+                  <span className={styles.tag} data-danger>
+                    {t("admin.blockedTag")}
+                  </span>
+                )}
+                <span className={styles.tiny}>
+                  <Icon name="flame" size={16} />
+                  {u.streak}
                 </span>
-              )}
-              <span className="muted body-small" suppressHydrationWarning>
-                {u.createdAt ? formatDate(u.createdAt, lang, { day: "numeric", month: "short", year: "numeric" }) : ""}
+                <span className={styles.tiny} dir="ltr">
+                  <Icon name="school" size={16} />
+                  {u.done}/{u.total}
+                </span>
               </span>
             </button>
           </li>
@@ -73,14 +100,6 @@ export default function Users({ initial, onChanged }) {
           <IconButton icon="chevronRight" label={t("admin.next")} disabled={!data.more} onClick={() => setPage(page + 1)} />
         </div>
       )}
-      <UserDialog
-        id={open}
-        onClose={() => setOpen(null)}
-        onChanged={() => {
-          load();
-          onChanged();
-        }}
-      />
     </Card>
   );
 }

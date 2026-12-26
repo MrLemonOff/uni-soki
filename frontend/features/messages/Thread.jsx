@@ -22,6 +22,8 @@ import Composer from "./Composer";
 import GroupDialog from "./GroupDialog";
 import { ConvAvatar, Confirm, Lightbox } from "./parts";
 import * as local from "./local";
+import { useLiveEvent } from "../../live/useLive";
+import { getLive } from "../../live/live";
 import { LIMITS, REPORT_REASONS, UNREAD_EVENT, dayKey, errorKey, newClientId, useClientReady } from "./msgUtils";
 import styles from "./Messages.module.css";
 
@@ -47,7 +49,7 @@ async function postForm(url, item) {
   }
 }
 
-export default function Thread({ initial }) {
+export default function Thread({ initial, embedded = false, onGone }) {
   const { t, locale } = useI18n();
   const toast = useToast();
   const router = useRouter();
@@ -167,7 +169,7 @@ export default function Thread({ initial }) {
     let fails = 0;
     const schedule = () => {
       if (!alive) return;
-      const base = document.visibilityState === "visible" ? 3000 : 20000;
+      const base = document.visibilityState !== "visible" ? 20000 : getLive().isOnline() ? 12000 : 3000;
       timer = setTimeout(tick, Math.min(30000, base * 2 ** Math.min(fails, 3)));
     };
     const tick = async () => {
@@ -177,7 +179,8 @@ export default function Thread({ initial }) {
         if (res.status === 404) {
           alive = false;
           inbox?.refresh();
-          router.replace("/messages");
+          if (embedded) onGone?.();
+          else router.replace("/messages");
           return;
         }
         const data = await res.json();
@@ -210,6 +213,8 @@ export default function Thread({ initial }) {
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [id, apply, markRead, inbox, router]);
+
+  useLiveEvent("msg", (m) => m.d.conv === id && pollNow.current());
 
   const scrollToBottom = useCallback((smooth) => {
     const el = scrollRef.current;
@@ -561,8 +566,8 @@ export default function Thread({ initial }) {
   };
 
   return (
-    <div className={styles.thread}>
-      <header className={styles.threadHead}>
+    <div className={styles.thread} data-embedded={embedded || undefined}>
+      {!embedded && <header className={styles.threadHead}>
         <Link href="/messages" className={styles.backBtn} aria-label={t("messages.back")}>
           <Icon name="arrowBack" flipRtl />
         </Link>
@@ -591,7 +596,7 @@ export default function Thread({ initial }) {
         )}
         {conv.muted && <Icon name="notificationsOff" size={18} className={styles.headMuted} aria-label={t("messages.muted")} />}
         <MoreMenu label={t("messages.chatMenu")} items={menu} />
-      </header>
+      </header>}
 
       <div className={styles.scroll} ref={scrollRef} onScroll={onScroll}>
         <div className={styles.flow}>
@@ -604,7 +609,7 @@ export default function Thread({ initial }) {
               </span>
             ) : (
               <div className={styles.beginning}>
-                <ConvAvatar conv={conv} size={80} />
+                {!embedded && <ConvAvatar conv={conv} size={80} />}
                 <p className={styles.beginName} dir="auto">
                   {title}
                 </p>
@@ -697,7 +702,7 @@ export default function Thread({ initial }) {
             onCancelEdit={() => setEditing(null)}
             onSend={send}
             onTyping={onTyping}
-            placeholder={t("chat.messageTo", { name: conv.kind === "dm" && conv.other ? `@${conv.other.username}` : title })}
+            placeholder={embedded ? t("together.chat.write") : t("chat.messageTo", { name: conv.kind === "dm" && conv.other ? `@${conv.other.username}` : title })}
           />
         )}
         <div className={styles.typing} aria-live="polite">
@@ -735,7 +740,7 @@ export default function Thread({ initial }) {
         title={report?.type === "user" ? t("messages.report.titleUser", { name: report.name }) : t("messages.report.titleMessage")}
         reasonPrefix="messages.report"
       />
-      {conv.kind === "group" && <GroupDialog friends={inbox?.friends?.friends.map((f) => f.user) ?? []} open={groupOpen} onClose={() => setGroupOpen(false)} conv={conv} onChanged={() => {
+      {conv.kind === "group" && !embedded && <GroupDialog friends={inbox?.friends?.friends.map((f) => f.user) ?? []} open={groupOpen} onClose={() => setGroupOpen(false)} conv={conv} onChanged={() => {
             inbox?.refresh();
             pollNow.current();
           }} onLeave={() => setConfirm({ kind: "leave" })} />}

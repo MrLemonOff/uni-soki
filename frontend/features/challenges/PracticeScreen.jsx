@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useI18n } from "../../i18n/I18nProvider";
 import { useToast } from "../../components/Providers";
@@ -96,6 +97,16 @@ export default function PracticeScreen({ data: initial }) {
             <motion.h2 variants={riseItem} className={styles.sectionTitle}>
               {t("challenges.practice.yourTrack", { track: t(`courses.tracks.${data.track}.name`) })}
             </motion.h2>
+            <motion.div variants={riseItem}>
+              <Link href="/challenges/sprint" className={styles.emptyRow} data-link="">
+                <Icon name="timer" size={26} />
+                <span className={styles.emptyText}>
+                  <span className="title-small">{t("challenges.home.sprint")}</span>
+                  <span className="body-medium muted">{t("challenges.home.sprintSub")}</span>
+                </span>
+                <Icon name="chevronRight" size={20} flipRtl />
+              </Link>
+            </motion.div>
             {data.subjects.length === 0 ? (
               <EmptyNote icon="book" title={t("challenges.practice.emptyTitle")} body={t("challenges.practice.emptyBody")} />
             ) : (

@@ -6,16 +6,9 @@ import { motion } from "motion/react";
 import { useI18n } from "../../i18n/I18nProvider";
 import { riseItem, stagger } from "../../motion/springs";
 import Icon from "../../components/Icon";
-import SokiMascot from "../../mascot/SokiMascot";
-import { LABS, experimentsOfLab, findLab } from "./experiments";
+import { LABS } from "./experiments";
 import LabArt from "./LabArt";
-import { Bits, Tracer } from "./sims/code";
-import { Collision, Cooling, Projectile } from "./sims/mechanics";
-import { Field, Lens, Refraction } from "./sims/physics";
-import sims from "./sims/Sims.module.css";
 import styles from "./Lab.module.css";
-
-const SIMS = { projectile: Projectile, collision: Collision, cooling: Cooling, field: Field, refraction: Refraction, lens: Lens, tracer: Tracer, bits: Bits };
 
 export function LabHome() {
   const { t } = useI18n();
@@ -71,47 +64,27 @@ export function FunctionsRoom() {
   );
 }
 
-export function LabRoom({ lab }) {
+const Bench = dynamic(() => import("./bench/Bench"), { ssr: false, loading: () => <div className={styles.stage} /> });
+
+const Ide = dynamic(() => import("./ide/Ide"), { ssr: false, loading: () => <div className={styles.stage} /> });
+
+export function CodeRoom({ exercise }) {
+  return <Ide exercise={exercise} />;
+}
+
+export function LabRoom({ lab, start }) {
   const { t } = useI18n();
-  const list = experimentsOfLab(lab);
-  const { color } = findLab(lab);
   return (
-    <motion.div style={{ "--c": color }} className={styles.page} initial="initial" animate="animate" variants={stagger(0.06, 0.04)}>
-      <motion.header variants={riseItem}>
-        <Link href="/lab" className={styles.back}>
-          <Icon name="arrowBack" size={18} flipRtl />
-          {t("lab.title")}
+    <div className={styles.workspace}>
+      <header className={styles.bar}>
+        <Link href="/lab" className={styles.round} aria-label={t("lab.title")}>
+          <Icon name="arrowBack" size={22} flipRtl />
         </Link>
-        <h1 className="headline-medium" style={{ margin: "6px 0 0" }}>
-          {t(`lab.labs.${lab}.name`)}
-        </h1>
-      </motion.header>
-      {list.length === 0 ? (
-        <motion.section className={styles.empty} variants={riseItem}>
-          <SokiMascot variant="full" className={styles.cat} />
-          <p className="title-medium" style={{ margin: 0 }}>
-            {t("lab.emptyTitle")}
-          </p>
-          <p className="body-medium muted" style={{ margin: 0 }}>
-            {t("lab.emptyBody")}
-          </p>
-        </motion.section>
-      ) : (
-        list.map((e) => {
-          const Sim = SIMS[e.id];
-          return (
-            <motion.section key={e.id} id={e.id} className={sims.sim} variants={riseItem}>
-              <header>
-                <h2>{t(`sim.${e.id}.title`)}</h2>
-                <p className="body-medium muted" style={{ margin: "4px 0 0" }}>
-                  {t(`sim.${e.id}.lead`)}
-                </p>
-              </header>
-              <Sim />
-            </motion.section>
-          );
-        })
-      )}
-    </motion.div>
+        <h1 className="title-medium">{t(`lab.labs.${lab}.name`)}</h1>
+      </header>
+      <div className={styles.stage}>
+        <Bench lab={lab} start={start} />
+      </div>
+    </div>
   );
 }

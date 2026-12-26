@@ -1,5 +1,6 @@
 # home
 
-Uses: components, core, courses, i18n, nearby
+Uses: components, core, courses, friends, i18n, live, nearby
 
-- `frontend/features/home/HomeScreen.jsx` (213) HomeScreen:19
+- `frontend/features/home/FriendsNow.jsx` (61) FriendsNow:16
+- `frontend/features/home/HomeScreen.jsx` (182) HomeScreen:27

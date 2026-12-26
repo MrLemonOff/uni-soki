@@ -2,85 +2,6 @@ const R = String.raw;
 
 export default [
   {
-    id: "programmation-td1",
-    title: "TD 1 : Introduction à l'algorithmique",
-    exercises: [
-      {
-        title: R`Échange de deux variables`,
-        q: R`Lire deux valeurs A et B, les échanger et les afficher avant et après.`,
-        solution: R`:code text
-ALGORITHME echange
-VAR a, b, tmp : REEL
-DEBUT
-    ECRIRE("A et B ?")
-    LIRE(a, b)
-    ECRIRE("Avant : ", a, " ", b)
-    tmp <- a
-    a <- b
-    b <- tmp
-    ECRIRE("Après : ", a, " ", b)
-FIN
-:end`,
-      },
-      {
-        title: R`Cercle`,
-        q: R`Calculer l'aire et le périmètre d'un cercle à partir de son rayon.`,
-        solution: R`:code text
-ALGORITHME cercle
-CONST PI = 3.14159 : REEL
-VAR r, aire, perimetre : REEL
-DEBUT
-    LIRE(r)
-    aire <- PI * PUISSANCE(r, 2)
-    perimetre <- 2 * PI * r
-    ECRIRE(aire, perimetre)
-FIN
-:end`,
-      },
-      {
-        title: R`Hypoténuse`,
-        q: R`Calculer l'hypoténuse d'un triangle rectangle à partir des deux autres côtés.`,
-        solution: R`:code text
-ALGORITHME hypotenuse
-VAR a, b, c : REEL
-DEBUT
-    LIRE(a, b)
-    c <- RACINE(PUISSANCE(a, 2) + PUISSANCE(b, 2))
-    ECRIRE(c)
-FIN
-:end`,
-      },
-      {
-        title: R`Moyenne pondérée`,
-        q: R`Contrôle (coefficient 1), TP (coefficient 1) et examen (coefficient 2) : calculer la moyenne.`,
-        solution: R`:code text
-ALGORITHME moyenne
-CONST C1 = 1, C2 = 1, C3 = 2 : ENTIER
-VAR cc, tp, ex, m : REEL
-DEBUT
-    LIRE(cc, tp, ex)
-    m <- (cc * C1 + tp * C2 + ex * C3) / (C1 + C2 + C3)
-    ECRIRE("Moyenne : ", m)
-FIN
-:end`,
-      },
-      {
-        title: R`Parité`,
-        q: R`Ranger dans un booléen le fait qu'un entier saisi est pair, puis l'afficher.`,
-        solution: R`:code text
-ALGORITHME parite
-VAR n : ENTIER
-VAR pair : BOOLEEN
-DEBUT
-    LIRE(n)
-    pair <- (n MOD 2 = 0)
-    ECRIRE(pair)
-FIN
-:end`,
-      },
-    ],
-  },
-  {
     id: "programmation-td2",
     title: "TD 2 : Premiers programmes en C",
     exercises: [
@@ -411,6 +332,162 @@ int main(void) {
 }
 :end
 En coupant l'intervalle en deux, 7 essais suffisent toujours.`,
+      },
+    ],
+  },
+  {
+    id: "programmation-fonctions",
+    title: R`Entraînement : fonctions, récursivité et complexité`,
+    by: "soki",
+    exercises: [
+      {
+        title: R`Passage par valeur`,
+        q: R`On exécute ce programme.
+:code c
+void plus(int x) { x = x + 1; }
+int main() {
+    int a = 5;
+    plus(a);
+    printf("%d", a);
+    return 0;
+}
+:end
+a) Qu'affiche-t-il, et pourquoi ?
+b) Modifier la fonction et l'appel pour que $a$ vaille $6$.`,
+        solution: R`a) Il affiche 5. La fonction reçoit une copie de $a$ : seule la copie passe à 6.
+b) On transmet l'adresse de $a$ :
+:code c
+void plus(int *x) { *x = *x + 1; }
+
+plus(&a);
+:end`,
+      },
+      {
+        title: R`Échanger deux variables en C`,
+        q: R`a) Écrire une fonction echange qui échange deux entiers du programme appelant.
+b) Donner l'appel qui échange $a$ et $b$.
+c) Que se passe-t-il si les paramètres sont de simples entiers ?`,
+        solution: R`a) Il faut des pointeurs :
+:code c
+void echange(int *p, int *q) {
+    int t = *p;
+    *p = *q;
+    *q = t;
+}
+:end
+b) On passe les adresses :
+:code c
+echange(&a, &b);
+:end
+c) Les copies sont échangées, puis détruites à la fin de l'appel. $a$ et $b$ ne changent pas.`,
+      },
+      {
+        title: R`Factorielle récursive`,
+        q: R`a) Écrire en C une fonction récursive qui calcule $n!$.
+b) Écrire la suite des appels pour $n = 4$.
+c) Combien d'appels faut-il pour $n \ge 1$ ? En déduire la complexité.`,
+        solution: R`a) Le cas de base arrête la récursion :
+:code c
+long long fact(int n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1);
+}
+:end
+b) fact(4) appelle fact(3), puis fact(2), puis fact(1) qui renvoie 1. On remonte : $2 \times 1 = 2$, $3 \times 2 = 6$, $4 \times 6 = 24$.
+c) Il y a $n$ appels, chacun en temps constant : complexité $O(n)$.`,
+      },
+      {
+        title: R`Deux façons de calculer une puissance`,
+        q: R`On veut calculer $x^n$ avec $n \ge 0$.
+a) Écrire la version récursive fondée sur $x^n = x \times x^{n-1}$ et donner sa complexité.
+b) Écrire la version fondée sur $x^n = (x^{n/2})^2$ si $n$ est pair, $x \times (x^{(n-1)/2})^2$ sinon.
+c) Comparer le nombre d'appels pour $n = 1024$.`,
+        solution: R`a) Une multiplication par appel, donc $O(n)$ :
+:code c
+double puissance(double x, int n) {
+    if (n == 0) return 1;
+    return x * puissance(x, n - 1);
+}
+:end
+b) L'exposant est divisé par 2 à chaque appel, donc $O(\log n)$ :
+:code c
+double rapide(double x, int n) {
+    if (n == 0) return 1;
+    double r = rapide(x, n / 2);
+    return n % 2 == 0 ? r * r : x * r * r;
+}
+:end
+c) Version simple : $1025$ appels. Version rapide : $1024, 512, \dots, 1, 0$, soit $12$ appels.`,
+      },
+      {
+        title: R`Compter les tours de boucle`,
+        q: R`Donner le nombre d'exécutions de l'instruction centrale, puis la complexité.
+a) Pour $i$ de $1$ à $n$ : instruction.
+b) Pour $i$ de $1$ à $n$, pour $j$ de $1$ à $n$ : instruction.
+c) Pour $i$ de $1$ à $n$, pour $j$ de $i$ à $n$ : instruction.
+d) Tant que $n > 1$ : instruction, puis $n \leftarrow n / 2$ (division entière).`,
+        solution: R`a) $n$ fois : $O(n)$.
+b) $n \times n = n^2$ fois : $O(n^2)$.
+c) $n + (n-1) + \dots + 1 = \frac{n(n+1)}{2}$ fois : $O(n^2)$ aussi, car on ne garde que le terme dominant sans sa constante.
+d) $\lfloor \log_2 n \rfloor$ fois : $O(\log n)$.`,
+      },
+      {
+        title: R`Ordres de grandeur`,
+        q: R`a) Donner l'ordre de $3n^2 + 5n + 7$, de $2n + 100\log n$ et de $n^3 + 2^n$.
+b) Ranger du plus rapide au plus lent : $n\log n$, $n^2$, $2^n$, $\log n$, $n$, $n^3$.
+c) Une machine fait $10^9$ opérations par seconde. Quel temps faut-il pour $n^2$ opérations si $n = 10^6$ ? Et pour $n \log_2 n$ ?`,
+        solution: R`a) $O(n^2)$, $O(n)$ et $O(2^n)$.
+b) $\log n$, $n$, $n\log n$, $n^2$, $n^3$, $2^n$.
+c) $n^2 = 10^{12}$ : $1000$ s, soit environ $17$ minutes. $n\log_2 n \approx 2 \times 10^7$ : environ $0{,}02$ s.`,
+      },
+      {
+        title: R`Recherche dichotomique`,
+        q: R`a) Écrire en C la recherche dichotomique de $x$ dans un tableau de $n$ entiers.
+b) Quelle condition le tableau doit-il vérifier ?
+c) Combien de comparaisons de $x$ avec un élément du milieu au pire pour $n = 1000$ ?`,
+        solution: R`a) On coupe la zone de recherche en deux à chaque tour :
+:code c
+int recherche(int t[], int n, int x) {
+    int g = 0, d = n - 1;
+    while (g <= d) {
+        int m = (g + d) / 2;
+        if (t[m] == x) return m;
+        if (t[m] < x) g = m + 1;
+        else d = m - 1;
+    }
+    return -1;
+}
+:end
+b) Il doit être trié par ordre croissant.
+c) $\lfloor \log_2 1000 \rfloor + 1 = 10$ tours, contre $1000$ pour une recherche simple.`,
+      },
+      {
+        title: R`Listes et fonctions en Python`,
+        q: R`On exécute ce programme.
+:code python
+def ajoute(l):
+    l.append(4)
+
+t = [1, 2, 3]
+ajoute(t)
+print(t)
+:end
+a) Qu'affiche-t-il ? Pourquoi est-ce différent de l'entier en C ?
+b) Écrire en une ligne la liste des carrés des nombres pairs de $1$ à $10$.
+c) Écrire une fonction qui compte combien de fois chaque lettre apparaît dans un mot.`,
+        solution: R`a) Il affiche [1, 2, 3, 4]. La fonction reçoit une référence vers la même liste, et append modifie cette liste.
+b) Avec une compréhension de liste :
+:code python
+[x * x for x in range(1, 11) if x % 2 == 0]
+:end
+c) Un dictionnaire associe chaque lettre à son compteur :
+:code python
+def lettres(mot):
+    d = {}
+    for c in mot:
+        d[c] = d.get(c, 0) + 1
+    return d
+:end`,
       },
     ],
   },

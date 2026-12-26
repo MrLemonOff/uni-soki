@@ -29,7 +29,7 @@ export async function POST(request, { params }) {
   try {
     const { message, conversation } = await appendUserMessage(auth.user.id, conv.id, cleaned.text, []);
     await recordStudy(auth.user.id, "ai");
-    return replyStream({ user: auth.user, conv, request, access, first: { t: "start", message: publicMessage(conv.id, message), conversation } });
+    return replyStream({ user: auth.user, conv, request, access, at: body.at, first: { t: "start", message: publicMessage(conv.id, message), conversation } });
   } catch (err) {
     releaseStream(auth.user.id);
     console.warn("[soki-ai] Could not save the message:", err?.message ?? "unknown");

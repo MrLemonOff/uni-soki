@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useI18n } from "../../i18n/I18nProvider";
@@ -24,8 +25,14 @@ import { COURSES_AREA } from "./areas";
 import OfflineButton from "../offline/OfflineButton";
 import { guess, inApp, later } from "../offline/sync";
 import { keepEntry } from "../offline/store";
+import { openAi } from "../soki-ai/aiWindow";
+import { StudyTogether } from "../embeds/PageLinks";
 import styles from "./Courses.module.css";
 import { experimentsOfLesson } from "../lab/experiments";
+import LessonLab, { hasCode } from "../lab/LessonLab";
+import { useRoomProgress, useSharedState } from "../../live/shared";
+import { scriptOf } from "../tds/script";
+import { useSite } from "../../site/SiteContext";
 
 const DICTS = { ar, fr, en };
 const TAB_ICONS = { lesson: "book", animation: "play", exercises: "checklist", quiz: "help", lab: "science" };
@@ -59,6 +66,7 @@ function groupSections(blocks) {
 
 export default function CourseLesson({ view, area = COURSES_AREA }) {
   const { t, lang: siteLang } = useI18n();
+  const { off } = useSite();
   const router = useRouter();
   const toast = useToast();
   const { course, chapter, lesson, prev, next } = view;
@@ -94,9 +102,9 @@ export default function CourseLesson({ view, area = COURSES_AREA }) {
     if (hasAnimation) list.push("animation");
     if (variant.exercises.length) list.push("exercises");
     if (variant.quiz.length) list.push("quiz");
-    if (experiments.length) list.push("lab");
+    if ((experiments.length || hasCode(course.slug, lesson.body)) && !off.includes("lab")) list.push("lab");
     return list;
-  }, [hasAnimation, variant.exercises.length, variant.quiz.length, experiments.length]);
+  }, [hasAnimation, variant.exercises.length, variant.quiz.length, experiments.length, course.slug, lesson.body, off]);
   const tracked = lesson.parts;
   const isChecked = (p) => entry.done || entry.parts[p];
   const doneCount = tracked.filter(isChecked).length;
@@ -204,13 +212,20 @@ export default function CourseLesson({ view, area = COURSES_AREA }) {
               <span data-needs-net="" style={{ display: "flex", flexWrap: "wrap", gap: "inherit" }}>
               {area.api === "/api/courses" && <DownloadPdf course={course} lesson={lesson} langs={langs} lang={lang} tab={tab} hasExercises={Boolean(variant.exercises?.length)} hasQuiz={Boolean(variant.quiz?.length)} />}
               {area.ai && (
-                <Link href={`/soki-ai?lesson=${area.ai}:${course.slug}:${lesson.id}`} className={styles.askAi} data-needs-net="">
+                <button type="button" onClick={() => openAi()} className={styles.askAi} data-needs-net="" data-part="ai">
                   <Icon name="sparkle" size={18} />
                   {t("sokiAi.askButton")}
-                </Link>
+                </button>
               )}
               {area.api === "/api/courses" && <ToBoard title={variant.title} body={variant.body} lang={lang} labels={labels} />}
               <ShareLesson title={variant.title} />
+              {area === COURSES_AREA && <StudyTogether className={styles.askAi} />}
+              {area === COURSES_AREA && (
+                <Link href={`/easy/${lesson.id}`} className={styles.askAi} data-part="easy">
+                  <Icon name="lightbulb" size={18} />
+                  {t("nav.easy")}
+                </Link>
+              )}
               </span>
               {langs.length > 1 && (
                 <span className={styles.langInline}>
@@ -273,19 +288,22 @@ export default function CourseLesson({ view, area = COURSES_AREA }) {
             {tab === "quiz" && (
               <section className={styles.quizSection} style={{ "--c": course.color }}>
                 <Quiz area={area} course={{ ...course, lang, dir }} lesson={{ ...lesson, quiz: variant.quiz }} entry={entry} onSaved={apply} tabbed tt={lt} />
+                {lesson.quizzes > 0 && (
+                  <p className={styles.moreQuiz}>
+                    {Array.from({ length: lesson.quizzes }, (_, i) => (
+                      <Link key={i} href={`/arena/quiz/${lesson.id}-${i + 1}`} data-part="arena">
+                        <Icon name="target" size={18} />
+                        {lt("quiz.part", { n: i + 1 })}
+                      </Link>
+                    ))}
+                    <span>{lt("courses.parts.moreQuiz")}</span>
+                  </p>
+                )}
               </section>
             )}
 
             {tab === "lab" && (
-              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-                {experiments.map((e) => (
-                  <li key={e.id}>
-                    <Button variant="tonal" icon="science" onClick={() => router.push(`/lab/${e.lab}#${e.id}`)}>
-                      {t(`sim.${e.id}.title`)}
-                    </Button>
-                  </li>
-                ))}
-              </ul>
+              <LessonLab experiments={experiments} body={lesson.body} />
             )}
 
             {tab !== "lesson" && tracked.includes(tab) && (
@@ -420,13 +438,14 @@ function LessonPart({ body, lang, dir, color, labels, lt, sectionDone, onToggle,
   );
 }
 
-export function SheetExercises({ exercises, color }) {
-  const labels = { ...DICTS.fr.courses.blocks, ...DICTS.fr.courses.parts };
-  return <ExercisesPart exercises={exercises} lang="fr" dir="ltr" color={color} labels={labels} lt={makeLt("fr")} />;
-}
+const MiniIde = dynamic(() => import("../lab/ide/MiniIde"), { ssr: false, loading: () => null });
 
 function ExercisesPart({ exercises, lang, dir, color, labels, lt }) {
-  const [open, setOpen] = useState({});
+  const [state, setState] = useState({ open: {}, code: {}, done: {} });
+  const { open, code, done } = state;
+  useSharedState(state, setState, { maps: ["open", "code", "done"], part: "#exercises" });
+  useRoomProgress(Object.values(done).filter(Boolean).length, exercises.length);
+  const setOpen = (v) => setState((s) => ({ ...s, open: typeof v === "function" ? v(s.open) : v }));
   const allOpen = exercises.every((_, i) => open[i]);
   const setAll = (v) => setOpen(Object.fromEntries(exercises.map((_, i) => [i, v])));
   return (
@@ -439,19 +458,28 @@ function ExercisesPart({ exercises, lang, dir, color, labels, lt }) {
           {allOpen ? lt("courses.parts.hideAllSolutions") : lt("courses.parts.showAllSolutions")}
         </Button>
       </div>
-      {exercises.map((ex, i) => (
-        <article key={i} className={styles.exCard}>
+      {exercises.map((ex, i) => {
+        const script = scriptOf({ a: ex.solution });
+        return (
+        <article key={i} className={styles.exCard} data-done={done[i] || undefined}>
           <header className={styles.exHead}>
             <span className={styles.exNum}>{i + 1}</span>
             <span>
-              <span className="label-medium muted">{lt("courses.parts.exerciseN", { n: i + 1 })}</span>
+              <span className="label-medium muted">
+                {lt("courses.parts.exerciseN", { n: i + 1 })}
+                {ex.level && ` · ${lt(`courses.parts.level${ex.level}`)}`}
+              </span>
               {ex.title && <strong className={styles.exTitle}>{ex.title}</strong>}
             </span>
+            <button type="button" className={styles.exDone} aria-pressed={Boolean(done[i])} aria-label={lt("courses.parts.exDone")} title={lt("courses.parts.exDone")} onClick={() => setState((s) => ({ ...s, done: { ...s.done, [i]: !s.done[i] } }))}>
+              <Icon name={done[i] ? "checkCircle" : "check"} size={22} />
+            </button>
           </header>
           <p className={styles.exStatement}>
             <Inline text={ex.q} />
           </p>
           {ex.img && <img className={styles.exFigure} src={ex.img} alt="Figure" loading="lazy" />}
+          {script && <MiniIde value={code[i] ?? null} lang={script} onChange={(v) => setState((s) => ({ ...s, code: { ...s.code, [i]: v } }))} label={ex.title} />}
           <Button variant="tonal" icon={open[i] ? "visibilityOff" : "visibility"} onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}>
             {open[i] ? lt("courses.parts.hideSolution") : lt("courses.parts.showSolution")}
           </Button>
@@ -466,7 +494,8 @@ function ExercisesPart({ exercises, lang, dir, color, labels, lt }) {
             )}
           </AnimatePresence>
         </article>
-      ))}
+        );
+      })}
     </div>
   );
 }

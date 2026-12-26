@@ -112,4 +112,87 @@ Non : le maximum sur 8 bits est $2^8-1 = 255$.`,
       },
     ],
   },
+  {
+    id: "architecture-boole",
+    title: R`Entraînement : algèbre de Boole et Karnaugh`,
+    by: "soki",
+    exercises: [
+      {
+        title: R`Simplifier avec les théorèmes`,
+        q: R`Simplifier :
+a) $A + A \cdot B$
+b) $A + \overline{A} \cdot B$
+c) $(A + B)(A + \overline{B})$`,
+        solution: R`a) $A(1 + B) = A$.
+b) $(A + \overline{A})(A + B) = A + B$.
+c) $A + B\overline{B} = A$.`,
+      },
+      {
+        title: R`Lois de De Morgan`,
+        q: R`Donner le complément, sans barre sur une expression entière :
+a) $F = A \cdot B + C$
+b) $G = (A + \overline{B}) \cdot C$`,
+        solution: R`a) $\overline{F} = \overline{A \cdot B} \cdot \overline{C} = (\overline{A} + \overline{B}) \cdot \overline{C}$.
+b) $\overline{G} = \overline{A + \overline{B}} + \overline{C} = \overline{A} \cdot B + \overline{C}$.`,
+      },
+      {
+        title: R`La porte NAND suffit`,
+        q: R`Réaliser avec des portes NAND seulement :
+a) NON $A$
+b) $A \cdot B$
+c) $A + B$`,
+        solution: R`a) $\overline{A \cdot A} = \overline{A}$ : une porte, les deux entrées reliées à $A$.
+b) Une NAND suivie d'un NON : $\overline{\overline{A \cdot B}} = A \cdot B$, soit deux portes.
+c) $\overline{\overline{A} \cdot \overline{B}} = A + B$ : deux NON puis une NAND, soit trois portes.`,
+      },
+      {
+        title: R`Vote à la majorité`,
+        q: R`$F(A,B,C)$ vaut $1$ quand au moins deux entrées valent $1$.
+a) Dresser la table de vérité.
+b) Écrire la forme canonique disjonctive.
+c) Simplifier avec un tableau de Karnaugh.`,
+        solution: R`a) $F = 1$ pour $ABC = 011, 101, 110, 111$ et $F = 0$ sinon :
+:table
+$A$ | $B$ | $C$ | $F$
+0 | 0 | 0 | 0
+0 | 0 | 1 | 0
+0 | 1 | 0 | 0
+0 | 1 | 1 | 1
+1 | 0 | 0 | 0
+1 | 0 | 1 | 1
+1 | 1 | 0 | 1
+1 | 1 | 1 | 1
+:end
+b) $F = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$.
+c) Trois groupes de deux cases, qui partagent la case $111$ : $F = AB + BC + AC$.`,
+      },
+      {
+        title: R`Karnaugh à trois variables`,
+        q: R`$A$ est le bit de poids fort. Simplifier :
+a) $F = \sum(0, 2, 4, 6)$
+b) $G = \sum(0, 1, 4, 5)$
+c) $H = \sum(1, 3, 6, 7)$`,
+        solution: R`a) Les nombres pairs ont $C = 0$ : $F = \overline{C}$.
+b) $000, 001, 100, 101$ ont $B = 0$ : $G = \overline{B}$.
+c) $001$ et $011$ donnent $\overline{A}C$, $110$ et $111$ donnent $AB$ : $H = \overline{A}C + AB$.`,
+      },
+      {
+        title: R`Karnaugh à quatre variables`,
+        q: R`$A$ est le bit de poids fort. Simplifier :
+a) $F = \sum(5, 7, 13, 15)$
+b) $G = \sum(0, 2, 8, 10)$
+c) $H = \sum(0, 1, 2, 3, 8, 9, 10, 11)$`,
+        solution: R`a) $B = 1$ et $D = 1$ sur les quatre cases : $F = BD$.
+b) Les quatre coins du tableau se touchent : $G = \overline{B}\,\overline{D}$.
+c) Les lignes du haut et du bas forment un groupe de huit : $H = \overline{B}$.`,
+      },
+      {
+        title: R`Additionneurs`,
+        q: R`a) Demi-additionneur : exprimer la somme $S$ et la retenue $R$ de deux bits $A$ et $B$.
+b) Additionneur complet : exprimer $S$ et $R$ avec la retenue d'entrée $C$.`,
+        solution: R`a) $S = A \oplus B$ et $R = A \cdot B$.
+b) $S = A \oplus B \oplus C$ et $R = A \cdot B + C \cdot (A \oplus B)$.`,
+      },
+    ],
+  },
 ];

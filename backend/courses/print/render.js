@@ -88,11 +88,13 @@ function exercisesPart(items, L, opts, withSolutions) {
   const cards = items
     .map((e, i) => {
       const { lead, items: subs } = splitQuestion(e.q);
-      const body = `${lead ? `<p>${inline(lead)}</p>` : ""}${subs.length ? `<ol class="subs">${subs.map((s) => `<li>${inline(s)}</li>`).join("")}</ol>` : ""}`;
+      const rich = /(^|\n)(:code|[a-z]\)\s|A\.\s)/.test(e.q);
+      const figure = e.img ? `<figure class="exo-fig"><img src="${esc(e.img)}" alt="" style="max-width:100%;max-height:70mm" /></figure>` : "";
+      const body = rich ? solutionHtml(e.q) : `${lead ? `<p>${inline(lead)}</p>` : ""}${subs.length ? `<ol class="subs">${subs.map((s) => `<li>${inline(s)}</li>`).join("")}</ol>` : ""}`;
       const space = withSolutions ? "" : `<div class="work" style="height:${opts.space}mm"><span>${L.yourAnswer}</span></div>`;
       const sol = withSolutions ? `<div class="sol"><span class="tag">${L.solution}</span><div class="sol-body">${solutionHtml(e.solution)}</div></div>` : "";
       const evalRow = `<div class="eval">${L.selfEval.map((s) => `<span>${box("round")}${esc(s)}</span>`).join("")}</div>`;
-      return `<article class="exo"><header><span class="exo-n">${i + 1}</span><h3>${inline(e.title || `${L.exercise} ${i + 1}`)}</h3></header><div class="exo-q">${body}</div>${space}${sol}${evalRow}</article>`;
+      return `<article class="exo"><header><span class="exo-n">${i + 1}</span><h3>${inline(e.title || `${L.exercise} ${i + 1}`)}</h3></header><div class="exo-q">${body}${figure}</div>${space}${sol}${evalRow}</article>`;
     })
     .join("");
   return cards;
@@ -119,6 +121,14 @@ function solutionHtml(text) {
       }
       chunk.push(":end");
       out.push(parseBody(chunk.join("\n")).map((b) => (b.type === "table" ? tableHtml(b) : "")).join(""));
+    } else if (l === ":code" || l.startsWith(":code ")) {
+      const chunk = [];
+      n += 1;
+      while (n < lines.length && lines[n].trim() !== ":end") {
+        chunk.push(lines[n]);
+        n += 1;
+      }
+      out.push(`<pre class="code" dir="ltr">${esc(chunk.join("\n"))}</pre>`);
     } else out.push(lineHtml(l));
   }
   return out.join("");

@@ -23,7 +23,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== location.origin) return;
   if (request.mode === "navigate") return event.respondWith(page(request, url));
   if (request.headers.has("rsc") || url.searchParams.has("_rsc")) return;
-  if (url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/studio/images/")) return;
+  if (url.pathname.startsWith("/api/")) return;
   event.respondWith(fetch(request).catch(async () => (await caches.match(request, { ignoreVary: true })) || Response.error()));
 });
 

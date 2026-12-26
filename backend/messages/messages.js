@@ -8,6 +8,7 @@ import { sendPush } from "../notifications/webpush.js";
 import { languageOf, translate } from "../notifications/deliver.js";
 import { findByUsername } from "./people.js";
 import { areFriends, friendIdsOf, friendPairsAmong, pairOf, relationOf, requestCount } from "../social/friends.js";
+import { connsOf, toUser } from "../live/hub.js";
 import { ATTACH, cleanFileName, removeAttachment, saveUpload, validSticker, isAttachmentFile, readAttachment, voiceType } from "./attachments.js";
 
 const CONVS = "conversations";
@@ -182,7 +183,7 @@ function shapeSys(sys, users, userId) {
 }
 
 export async function listConversations(user) {
-  const convs = (await readAll(CONVS)).filter((c) => isMember(c, user.id) && !c.state[user.id].hidden);
+  const convs = (await readAll(CONVS)).filter((c) => !c.room && isMember(c, user.id) && !c.state[user.id].hidden);
   const ids = new Set();
   for (const c of convs) {
     for (const m of c.members) ids.add(m);
@@ -194,7 +195,7 @@ export async function listConversations(user) {
 }
 
 export async function unreadSummary(user) {
-  const convs = (await readAll(CONVS)).filter((c) => isMember(c, user.id));
+  const convs = (await readAll(CONVS)).filter((c) => !c.room && isMember(c, user.id));
   let count = 0;
   const items = [];
   const authorIds = new Set();
@@ -383,6 +384,7 @@ export async function changesSince(user, convId, revInput) {
 export async function setTyping(user, convId) {
   const conv = await getMemberConv(user.id, convId);
   if (!conv) return { error: "notFound", status: 404 };
+  poke(conv, user.id, "typing");
   const map = typing.get(convId) ?? new Map();
   map.set(user.id, Date.now() + LIMITS.typingMs);
   typing.set(convId, map);
@@ -391,6 +393,15 @@ export async function setTyping(user, convId) {
 
 function clearTyping(convId, userId) {
   typing.get(convId)?.delete(userId);
+}
+
+function poke(conv, except, why = "message") {
+  for (const id of conv.members) if (id !== except && conv.state[id]) toUser(id, "msg", { conv: conv.id, room: conv.room ?? null, why });
+}
+
+async function pokeId(convId, except, why) {
+  const conv = (await readAll(CONVS)).find((c) => c.id === convId);
+  if (conv) poke(conv, except, why);
 }
 
 async function appendMessage(convId, build) {
@@ -427,6 +438,7 @@ export async function addSystem(convId, actorId, sys) {
   const now = new Date().toISOString();
   const msg = await appendMessage(convId, (seq, rev) => ({ id: randomUUID(), seq, rev, authorId: null, kind: "system", body: "", image: null, replyTo: null, reactions: {}, sys: { actorId, ...sys }, createdAt: now, editedAt: null, deleted: false }));
   await afterAppend(convId, msg, { countUnread: false });
+  await pokeId(convId, null);
   return msg;
 }
 
@@ -536,7 +548,8 @@ export async function sendMessage(user, convId, body = {}) {
   });
   await afterAppend(convId, msg);
   clearTyping(convId, user.id);
-  notifyMembers(conv, user, msg).catch(() => {});
+  poke(conv, null);
+  if (!conv.room) notifyMembers(conv, user, msg).catch(() => {});
   const all = await readMessages(convId);
   const byId = new Map(all.map((m) => [m.id, m]));
   const ctx = await viewContext(conv, user.id, [msg, byId.get(msg.replyTo)].filter(Boolean));
@@ -549,7 +562,8 @@ async function notifyMembers(conv, author, msg) {
     if (id === author.id || conv.state[id]?.muted) continue;
     const block = await blockState(id, author.id);
     if (block.iBlocked || block.blockedMe) continue;
-    const text = msg.body ? msg.body.slice(0, 160) : translate(await languageOf(id), "messages.notifPhoto");
+    if (connsOf(id).some((c) => c.send && c.place?.visible && c.place.path === `/messages/${conv.id}`)) continue;
+    const text = /^(https?:\/\/|\/[a-z])\S*$/.test((msg.body ?? "").trim()) ? translate(await languageOf(id), "embed.preview") : msg.body ? msg.body.slice(0, 160) : translate(await languageOf(id), "messages.notifPhoto");
     await sendPush(id, { id: `msg-${conv.id}`, title: conv.kind === "group" ? conv.name : name, body: conv.kind === "group" ? `${name}: ${text}` : text, href: `/messages/${conv.id}` });
   }
 }
@@ -584,6 +598,7 @@ export async function editMessage(user, convId, messageId, body = {}) {
       return { rows: rows.map((r) => (r.id === messageId ? next : r)), result: { message: next } };
     });
     if (result.error) return result;
+    poke(conv, user.id, "change");
     return { ok: true, reactions: shapeReactions(result.message, user.id), rev: result.message.rev };
   }
   const text = cleanText(body.body);
@@ -602,7 +617,39 @@ export async function editMessage(user, convId, messageId, body = {}) {
   });
   if (result.error) return result;
   if (!result.same) await touchLast(convId, result.message);
+  if (!result.same) poke(conv, user.id, "change");
   return { ok: true, body: result.message.body, editedAt: result.message.editedAt, rev: result.message.rev };
+}
+
+export async function eraseConversation(convId) {
+  await dropConversationFiles(convId);
+  await mutate(CONVS, async (rows) => ({ rows: rows.filter((c) => c.id !== convId), result: true }));
+}
+
+export async function openDirect(fromId, toId) {
+  const pair = [fromId, toId].sort().join("|");
+  const now = new Date().toISOString();
+  const made = await mutate(CONVS, async (rows) => {
+    const found = rows.find((c) => c.kind === "dm" && c.pair === pair);
+    const state = { ...(found?.state ?? {}) };
+    for (const id of [fromId, toId]) state[id] = state[id] ? { ...state[id], hidden: false } : newState(found?.lastSeq ?? 0);
+    if (found) return { rows: rows.map((c) => (c === found ? { ...c, state, lastAt: now } : c)), result: { id: found.id, fresh: false } };
+    const conv = { id: randomUUID(), kind: "dm", pair, name: null, ownerId: null, members: [fromId, toId], createdBy: fromId, createdAt: now, lastAt: now, lastSeq: 0, last: null, state };
+    return { rows: [...rows, conv], result: { id: conv.id, fresh: true } };
+  });
+  return made;
+}
+
+export async function friendsNow(fromId, toId) {
+  const { id } = await openDirect(fromId, toId);
+  await addSystem(id, fromId, { type: "friends", targetIds: [toId] });
+  return id;
+}
+
+export async function sendTo(user, targetId, text) {
+  if (!(await areFriends(user.id, targetId))) return { error: "notFriends", status: 403 };
+  const { id } = await openDirect(user.id, targetId);
+  return sendMessage(user, id, { body: text });
 }
 
 async function eraseMessage(convId, messageId, check) {
@@ -620,6 +667,7 @@ async function eraseMessage(convId, messageId, check) {
   await removeAttachment(result.file);
   await removeAttachment(result.voice);
   await touchLast(convId, result.message);
+  await pokeId(convId, null, "change");
   return { ok: true, rev: result.message.rev };
 }
 
@@ -649,6 +697,7 @@ export async function markRead(user, convId, seqInput) {
     rows: rows.map((c) => (c.id === convId && c.state[user.id] ? { ...c, state: { ...c.state, [user.id]: { ...c.state[user.id], readSeq: Math.max(c.state[user.id].readSeq ?? 0, readSeq), unread } } } : c)),
     result: true,
   }));
+  poke(conv, null, "read");
   return { ok: true };
 }
 
@@ -682,6 +731,7 @@ async function leaveGroup(convId, userId, { quiet = false } = {}) {
 export async function updateConversation(user, convId, body = {}) {
   const conv = await getMemberConv(user.id, convId);
   if (!conv) return { error: "notFound", status: 404 };
+  if (conv.room) return { error: "forbidden", status: 403 };
   if (body.leave) {
     if (conv.kind !== "group") return { error: "notGroup", status: 400 };
     return leaveGroup(convId, user.id);
@@ -1037,7 +1087,7 @@ export async function syncDevice(user, body = {}) {
   if (!device) return { error: "device", status: 400 };
   const cursors = body.cursors && typeof body.cursors === "object" ? body.cursors : {};
   const all = await readAll(CONVS);
-  const mine = all.filter((c) => isMember(c, user.id));
+  const mine = all.filter((c) => !c.room && isMember(c, user.id));
   const cursorOf = (id) => Math.max(0, Math.floor(Number(cursors[id]) || 0));
   const advanced = new Set();
   const devices = await mutate(DEVICES, async (rows) => {

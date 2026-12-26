@@ -3,8 +3,9 @@ import { getAuth } from "@/backend/auth/currentUser.js";
 import { isAdmin } from "@/backend/admin/admins.js";
 import { listUsers, overview } from "@/backend/admin/admin.js";
 import AdminScreen from "@/frontend/features/admin/AdminScreen";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Admin" };
+export const generateMetadata = pageTitle("nav.admin");
 
 export default async function AdminPage() {
   const auth = await getAuth();

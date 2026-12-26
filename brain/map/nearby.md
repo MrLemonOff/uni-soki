@@ -1,8 +1,8 @@
 # nearby
 
-Uses: auth, challenges, components, core, courses, i18n, messages, offline
+Uses: auth, challenges, components, core, courses, i18n, messages, offline, site
 
-- `app/(app)/nearby/page.jsx` (6) Page:3
+- `app/(app)/nearby/page.jsx` (9) generateMetadata:4 Page:6
 - `app/api/nearby/card/route.js` (11) POST /api/nearby/card
 - `backend/nearby/nearby.js` (34) issueCard:26 | data: nearbyKey
 - `frontend/features/nearby/bridge.js` (20) nearBridge:1

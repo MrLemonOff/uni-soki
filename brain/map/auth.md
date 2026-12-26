@@ -1,6 +1,6 @@
 # auth
 
-Uses: admin, arena, challenges, components, core, courses, i18n, messages, notifications, planner, social, soki-ai, whiteboard
+Uses: admin, arena, challenges, components, core, courses, i18n, live, messages, notifications, planner, social, soki-ai, together, whiteboard
 
 - `app/api/auth/available/route.js` (14) POST /api/auth/available
 - `app/api/auth/login/route.js` (39) POST /api/auth/login
@@ -9,7 +9,7 @@ Uses: admin, arena, challenges, components, core, courses, i18n, messages, notif
 - `app/api/auth/signup/route.js` (38) POST /api/auth/signup
 - `backend/auth/avatars.js` (56) randomDefault:10 defaultChoice:14 saveUpload:28 deleteUploadFile:43 readUploadFile:48
 - `backend/auth/currentUser.js` (65) getAuth:7 getCurrentUser:16 setSessionCookie:21 readSessionToken:32 clearSessionCookie:37 setPrefCookies:42 readPrefCookies:54
-- `backend/auth/deleteAccount.js` (44) deleteAccount:22
+- `backend/auth/deleteAccount.js` (52) deleteAccount:26
 - `backend/auth/filieres.js` (30) SEMESTERS:1 LEVELS:3 FILIERE_GROUPS:5 TRACK_OF:7 levelKey:9 filiereIds:11 isOpenFiliere:13 isOpenLevel:15 +6
 - `backend/auth/password.js` (33) hashPassword:16 verifyPassword:22
 - `backend/auth/rateLimit.js` (40) isLocked:5 recordFailure:15 clientIp:24 tooMany:30 clearFailures:36

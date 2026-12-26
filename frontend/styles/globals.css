@@ -191,6 +191,10 @@ nextjs-portal {
   height: 0;
 }
 
+::highlight(soki-ai-pen) {
+  background-color: #ffe169;
+  color: #2b2300;
+}
 ::highlight(soki-hl-yellow) {
   background-color: rgb(255 214 64 / 0.55);
   color: inherit;

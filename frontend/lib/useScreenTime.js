@@ -10,7 +10,7 @@ export function localDay(d = new Date()) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-const SECTIONS = new Set(["courses", "exams", "soki-ai", "planner", "whiteboard", "challenges", "community", "messages", "rooms", "arena", "discover", "skills", "studio", "tawjih", "grades", "profile", "settings", "admin"]);
+const SECTIONS = new Set(["courses", "tds", "finals", "lab", "soki-ai", "planner", "whiteboard", "challenges", "messages", "arena", "together", "easy", "profile", "settings", "admin"]);
 
 export function sectionOf(pathname) {
   const first = pathname.split("/")[1] ?? "";

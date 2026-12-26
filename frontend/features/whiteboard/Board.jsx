@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Excalidraw, MainMenu, exportToBlob, reconcileElements } from "@excalidraw/excalidraw";
+import { Excalidraw, MainMenu, exportToBlob } from "@excalidraw/excalidraw";
 import "@excalidraw/excalidraw/index.css";
 import { useI18n } from "../../i18n/I18nProvider";
 import Icon from "../../components/Icon";
@@ -11,19 +11,20 @@ import TutorPanel from "./tutor/TutorPanel";
 import tutor from "./tutor/Tutor.module.css";
 import { getJSON } from "../../lib/api";
 import { confirmLeave, useUnsaved } from "../../components/Unsaved";
+import Avatar from "../../components/Avatar";
+import { colorOf } from "../../live/LiveCursors";
+import { useLiveEvent } from "../../live/useLive";
+import useBoardLive from "./useBoardLive";
 import styles from "./Whiteboard.module.css";
 
 if (typeof window !== "undefined") window.EXCALIDRAW_ASSET_PATH = "/excalidraw/";
 
 const LANG = { ar: "ar-SA", fr: "fr-FR", en: "en" };
 const SAVE_DELAY = 800;
+const PREVIEW_EVERY = 25_000;
 const KEEP_DELETED = 24 * 60 * 60 * 1000;
 
-function signature(elements, appState, files) {
-  let v = 0;
-  for (const el of elements) v += el.version;
-  return `${elements.length}:${v}:${Object.keys(files).length}:${appState.viewBackgroundColor}:${appState.theme}`;
-}
+const settings = (appState, files) => `${Object.keys(files).length}:${appState.viewBackgroundColor}:${appState.theme}`;
 
 function blobToDataUrl(blob) {
   return new Promise((resolve) => {
@@ -34,16 +35,37 @@ function blobToDataUrl(blob) {
   });
 }
 
+function SayButton({ onSay }) {
+  const { t } = useI18n();
+  const [text, setText] = useState(null);
+  if (text === null)
+    return (
+      <button type="button" className={styles.sayBtn} onClick={() => setText("")} title={t("live.say")} aria-label={t("live.say")}>
+        <Icon name="chat" size={18} />
+      </button>
+    );
+  const send = (e) => {
+    e.preventDefault();
+    if (text.trim()) onSay(text.trim());
+    setText(null);
+  };
+  return (
+    <form className={styles.sayForm} onSubmit={send}>
+      <input autoFocus dir="auto" value={text} maxLength={200} placeholder={t("live.sayHint")} aria-label={t("live.sayHint")} onChange={(e) => setText(e.target.value)} onBlur={() => !text.trim() && setText(null)} onKeyDown={(e) => { e.stopPropagation(); if (e.key === "Escape") setText(null); }} />
+    </form>
+  );
+}
+
 export default function Board({ board, scene }) {
   const { lang, t } = useI18n();
   const router = useRouter();
   const [status, setStatus] = useState("saved");
   const timer = useRef(0);
   const latest = useRef(null);
-  const lastSig = useRef(null);
+  const edits = useRef({ made: 0, saved: 0, look: null });
+  const pictured = useRef(0);
   const saving = useRef(false);
   const apiRef = useRef(null);
-  const stamp = useRef(board.updatedAt);
   const [inviting, setInviting] = useState(false);
   const [api, setApi] = useState(null);
   const [tutorOn, setTutorOn] = useState(false);
@@ -66,10 +88,15 @@ export default function Board({ board, scene }) {
     [board.theme, scene]
   );
 
-  const save = useCallback(async () => {
+  const boardLive = useBoardLive({ api, boardId: board.id, canEdit });
+
+  useLiveEvent("board-role", (m) => m.d.id === board.id && window.location.reload());
+
+  const save = useCallback(async (closing = false) => {
     const snap = latest.current;
     if (!snap || saving.current) return;
-    if (snap.sig === lastSig.current) return setStatus("saved");
+    const round = edits.current.made;
+    if (round === edits.current.saved) return setStatus("saved");
     saving.current = true;
     setStatus("saving");
     const live = snap.elements.filter((el) => !el.isDeleted);
@@ -77,7 +104,9 @@ export default function Board({ board, scene }) {
     const used = new Set(live.map((el) => el.fileId).filter(Boolean));
     const files = Object.fromEntries(Object.entries(snap.files).filter(([id]) => used.has(id)));
     let preview = null;
-    if (live.length) {
+    if (live.length && !closing && Date.now() - pictured.current < PREVIEW_EVERY) preview = undefined;
+    else if (live.length) {
+      pictured.current = Date.now();
       try {
         const blob = await exportToBlob({
           elements: live,
@@ -99,24 +128,25 @@ export default function Board({ board, scene }) {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        lastSig.current = snap.sig;
-        if (data.board?.updatedAt) stamp.current = data.board.updatedAt;
-        setStatus(latest.current?.sig === snap.sig ? "saved" : "saving");
+        edits.current.saved = round;
+        setStatus(edits.current.made === round ? "saved" : "saving");
       } else setStatus(data.errors?.board === "too_big" ? "tooBig" : "error");
     } catch {
       setStatus("error");
     }
     saving.current = false;
-    if (latest.current && latest.current.sig !== lastSig.current) {
+    if (edits.current.made !== edits.current.saved) {
       clearTimeout(timer.current);
-      timer.current = setTimeout(save, SAVE_DELAY);
+      timer.current = setTimeout(() => save(), SAVE_DELAY);
     }
   }, [board.id]);
+
+  const saveLast = useCallback(() => save(true), [save]);
 
   useEffect(() => {
     const flush = () => {
       clearTimeout(timer.current);
-      save();
+      saveLast();
     };
     const onHide = () => document.visibilityState === "hidden" && flush();
     document.addEventListener("visibilitychange", onHide);
@@ -126,42 +156,26 @@ export default function Board({ board, scene }) {
       window.removeEventListener("pagehide", flush);
       flush();
     };
-  }, [save]);
+  }, [saveLast]);
 
   useEffect(() => {
     if (status !== "error") return;
-    const id = setTimeout(save, 4000);
+    const id = setTimeout(() => save(), 4000);
     return () => clearTimeout(id);
   }, [status, save]);
 
   function handleChange(elements, appState, files) {
-    const sig = signature(elements, appState, files);
-    if (lastSig.current === null) {
-      lastSig.current = sig;
-      return;
-    }
-    latest.current = { elements, appState, files, sig };
-    if (sig === lastSig.current) return;
+    latest.current = { elements, appState, files };
+    const moved = boardLive.local(elements);
+    const look = settings(appState, files);
+    const styled = edits.current.look !== null && edits.current.look !== look;
+    edits.current.look = look;
+    if (!canEdit || (!moved && !styled)) return;
+    edits.current.made += 1;
     setStatus("saving");
     clearTimeout(timer.current);
-    timer.current = setTimeout(save, SAVE_DELAY);
+    timer.current = setTimeout(() => save(), SAVE_DELAY);
   }
-
-  useEffect(() => {
-    const id = setInterval(async () => {
-      if (document.visibilityState !== "visible" || saving.current) return;
-      const res = await fetch(`/api/boards/${board.id}?since=${encodeURIComponent(stamp.current)}`).then((r) => r.json()).catch(() => null);
-      const api = apiRef.current;
-      if (!res?.ok || res.unchanged || !api) return;
-      if (latest.current && latest.current.sig !== lastSig.current) return;
-      stamp.current = res.board.updatedAt;
-      const merged = reconcileElements(api.getSceneElementsIncludingDeleted(), res.scene.elements ?? [], api.getAppState());
-      api.updateScene({ elements: merged, captureUpdate: "NEVER" });
-      if (res.scene.files && Object.keys(res.scene.files).length) api.addFiles(Object.values(res.scene.files));
-      lastSig.current = signature(merged, api.getAppState(), api.getFiles());
-    }, 3000);
-    return () => clearInterval(id);
-  }, [board.id]);
 
   const onApi = useCallback((api) => {
     apiRef.current = api;
@@ -181,8 +195,8 @@ export default function Board({ board, scene }) {
   const stored = async () => {
     clearTimeout(timer.current);
     while (saving.current) await new Promise((done) => setTimeout(done, 100));
-    await save();
-    return !latest.current || latest.current.sig === lastSig.current;
+    await saveLast();
+    return edits.current.made === edits.current.saved;
   };
   useUnsaved(canEdit && status !== "saved", stored);
 
@@ -202,16 +216,28 @@ export default function Board({ board, scene }) {
       initialData={initialData}
       excalidrawAPI={onApi}
       onChange={handleChange}
+      onPointerUpdate={boardLive.pointer}
+      isCollaborating={boardLive.peers.length > 0}
       langCode={LANG[lang] ?? "en"}
       name={board.name}
       viewModeEnabled={!canEdit}
       UIOptions={{ canvasActions: { toggleTheme: true } }}
       renderTopRightUI={() => (
-        <div className={styles.topRight}>
+        <div className={styles.topRight} data-live={boardLive.peers.length || undefined}>
           <span className={styles.status} data-state={status} title={statusText} role="status">
             {status === "saving" ? <span className={styles.dot} aria-hidden="true" /> : <Icon name={status === "saved" ? "cloudDone" : "error"} size={16} />}
             <span className={styles.statusText}>{statusText}</span>
           </span>
+          {boardLive.peers.length > 0 && (
+            <span className={styles.mates}>
+              {boardLive.peers.slice(0, 5).map((p) => (
+                <button key={p.tab} type="button" style={{ "--c": colorOf(p) }} onClick={() => boardLive.goTo(p.tab)} title={t("live.goTo", { name: p.user.displayName })} aria-label={t("live.goTo", { name: p.user.displayName })}>
+                  <Avatar avatar={p.user.avatar} name={p.user.displayName} size={30} />
+                </button>
+              ))}
+              <SayButton onSay={boardLive.say} />
+            </span>
+          )}
           <button type="button" className={styles.backBtn} onClick={() => setInviting(true)}>
             <Icon name="personAdd" size={18} />
             <span>{t(board.role === "owner" ? "whiteboard.invite.button" : "whiteboard.invite.membersButton")}</span>

@@ -9,6 +9,8 @@ export const NAV_GROUPS = [
       { href: "/", key: "home", icon: "home" },
       { href: "/courses", key: "courses", icon: "school" },
       { href: "/tds", key: "tds", icon: "exam" },
+      { href: "/finals", key: "finals", icon: "history" },
+      { href: "/easy", key: "easy", icon: "lightbulb" },
       { href: "/lab", key: "lab", icon: "science" },
     ],
   },
@@ -27,13 +29,15 @@ export const NAV_GROUPS = [
     key: "social",
     icon: "groups",
     items: [
+      { href: "/together", key: "together", icon: "groups" },
       { href: "/messages", key: "messages", icon: "chat" },
-      { href: "/arena", key: "arena", icon: "swords" },
+      { href: "/arena", key: "arena", icon: "target" },
       { href: "/challenges", key: "challenges", icon: "trophy" },
     ],
   },
 ];
-export const FULL_PAGE = ["/whiteboard/", "/soki-ai", "/messages", "/lab/fonctions"];
+export const FULL_PAGE = ["/whiteboard/", "/soki-ai", "/messages", "/lab/fonctions", "/lab/programmation"];
+export const ROOM_PAGE = /^\/together\/[a-f0-9-]{36}/;
 
 export const groupsFor = (app) => (app ? NAV_GROUPS : NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.appOnly) })));
 

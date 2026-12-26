@@ -110,17 +110,33 @@ function decodePreview(dataUrl) {
   return buf.length > 0 && buf.length <= MAX_PREVIEW_BYTES ? buf : null;
 }
 
+const KEEP_DELETED = 24 * 60 * 60 * 1000;
+
+function mergeElements(old, incoming) {
+  const byId = new Map(old.filter((el) => el?.id).map((el) => [el.id, el]));
+  for (const el of incoming) {
+    if (!el?.id) continue;
+    const was = byId.get(el.id);
+    if (!was || el.version > was.version || (el.version === was.version && el.versionNonce <= was.versionNonce)) byId.set(el.id, el);
+  }
+  return [...byId.values()].filter((el) => !el.isDeleted || Date.now() - (el.updated ?? 0) < KEEP_DELETED).sort((a, b) => (a.index && b.index ? (a.index < b.index ? -1 : a.index > b.index ? 1 : 0) : 0));
+}
+
 export function saveBoard(userId, id, { elements, files, background, theme, preview }) {
   if (!isBoardId(id) || !Array.isArray(elements)) return Promise.resolve({ error: "invalid" });
-  const scene = JSON.stringify({
-    elements,
-    files: files && typeof files === "object" ? files : {},
-    background: /^#[0-9a-fA-F]{3,8}$|^transparent$/.test(String(background)) ? background : "#ffffff",
-  });
-  if (Buffer.byteLength(scene) > MAX_SCENE_BYTES) return Promise.resolve({ error: "too_big" });
   return mutate(META, async (rows) => {
     const i = rows.findIndex((b) => b.id === id && canEdit(roleOf(b, userId)));
     if (i === -1) return { rows: null, result: { error: "not_found" } };
+    const old = await readScene(id);
+    const merged = mergeElements(old.elements ?? [], elements);
+    const used = new Set(merged.filter((el) => !el.isDeleted).map((el) => el.fileId).filter(Boolean));
+    const allFiles = { ...(old.files ?? {}), ...(files && typeof files === "object" ? files : {}) };
+    const scene = JSON.stringify({
+      elements: merged,
+      files: Object.fromEntries(Object.entries(allFiles).filter(([key]) => used.has(key))),
+      background: /^#[0-9a-fA-F]{3,8}$|^transparent$/.test(String(background)) ? background : "#ffffff",
+    });
+    if (Buffer.byteLength(scene) > MAX_SCENE_BYTES) return { rows: null, result: { error: "too_big" } };
     await writeAtomic(scenePath(id), scene);
     let hasPreview = rows[i].hasPreview;
     if (preview === null || elements.length === 0) {

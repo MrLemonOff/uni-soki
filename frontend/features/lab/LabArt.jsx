@@ -16,15 +16,86 @@ const ART = {
       <path d="M26 50 C70 150 90 20 120 84 S180 150 214 100" fill="none" stroke="#c74440" strokeWidth="3" />
     </>
   ),
+  analyse: (
+    <>
+      <rect x="20" y="14" width="200" height="122" rx="8" fill="#14233d" />
+      <path d="M36 122 H206 M36 122 V26" stroke="#6f86ad" strokeWidth="2" strokeLinecap="round" />
+      <path d="M36 122 L132 26" stroke="#6f86ad" strokeWidth="2" strokeDasharray="4 5" />
+      <path d="M36 92 C64 62 104 50 206 38" fill="none" stroke="#5aa9ff" strokeWidth="4" strokeLinecap="round" />
+      <path d="M42 122 V86 H72 V64 H94 V56 H102" fill="none" stroke="#ff6b6b" strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="103" cy="55" r="7" fill="#f5a524" />
+      <rect x="140" y="72" width="66" height="22" rx="4" fill="#33d6a6" opacity="0.28" />
+      <path d="M140 83 H206" stroke="#33d6a6" strokeWidth="1.6" strokeDasharray="3 4" />
+      <g fill="#33d6a6">
+        <circle cx="166" cy="79" r="4" />
+        <circle cx="180" cy="85" r="4" />
+        <circle cx="194" cy="82" r="4" />
+      </g>
+      <circle cx="152" cy="106" r="4" fill="#ff6b6b" />
+    </>
+  ),
+  algebre: (
+    <>
+      <rect x="20" y="14" width="200" height="122" rx="8" fill="#2b1d3f" />
+      <circle cx="84" cy="75" r="44" fill="none" stroke="#6b5590" strokeWidth="3" />
+      <path d="M84 31 L115 106 L40 75 L115 44 L84 119 L53 44 L128 75 L53 106Z" fill="none" stroke="#c792ea" strokeWidth="2.5" strokeLinejoin="round" />
+      <g fill="#ffffff">
+        <circle cx="84" cy="31" r="6" />
+        <circle cx="115" cy="44" r="6" />
+        <circle cx="128" cy="75" r="6" />
+        <circle cx="84" cy="119" r="6" />
+        <circle cx="53" cy="106" r="6" />
+        <circle cx="40" cy="75" r="6" />
+        <circle cx="53" cy="44" r="6" />
+      </g>
+      <circle cx="115" cy="106" r="8" fill="#f5a524" />
+      <rect x="146" y="46" width="36" height="36" rx="3" fill="#5aa9ff" />
+      <rect x="184" y="46" width="22" height="22" rx="3" fill="#f5a524" />
+      <rect x="184" y="70" width="12" height="12" rx="2" fill="#33d6a6" />
+      <rect x="198" y="70" width="8" height="12" rx="2" fill="#ff6b6b" />
+      <path d="M146 98 H206 M146 110 H188" stroke="#8d78b3" strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
   mecanique: (
     <>
-      <rect x="20" y="14" width="200" height="122" rx="8" fill="#1d2433" />
-      <path d="M30 100 L150 126 L30 126Z" fill="#4a5b78" />
-      <rect x="64" y="78" width="26" height="26" rx="3" fill="#e8710a" transform="rotate(12 77 91)" />
-      <circle cx="170" cy="110" r="14" fill="#5aa9ff" />
-      <path d="M52 40 C90 10 140 10 168 60" fill="none" stroke="#ffffff" strokeWidth="2" strokeDasharray="4 5" />
-      <circle cx="168" cy="60" r="7" fill="#f5a524" />
-      <line x1="190" y1="126" x2="212" y2="126" stroke="#8aa" strokeWidth="3" />
+      <rect x="20" y="14" width="200" height="122" rx="8" fill="#33201c" />
+      <rect x="48" y="66" width="72" height="50" fill="#e8710a" opacity="0.35" />
+      <path d="M46 32 V118 H122 V32" fill="none" stroke="#f3e6dc" strokeWidth="4" strokeLinejoin="round" />
+      <rect x="49" y="56" width="70" height="11" rx="2" fill="#b9c2cc" />
+      <path d="M84 56 V24" stroke="#b9c2cc" strokeWidth="7" strokeLinecap="round" />
+      <g fill="#ffb259">
+        <circle cx="62" cy="82" r="5" />
+        <circle cx="82" cy="96" r="5" />
+        <circle cx="104" cy="80" r="5" />
+        <circle cx="66" cy="106" r="5" />
+        <circle cx="106" cy="104" r="5" />
+      </g>
+      <path d="M68 132 C60 126 68 122 70 118 C76 124 78 128 72 132Z M96 132 C88 126 96 122 98 118 C104 124 106 128 100 132Z" fill="#ff6b6b" />
+      <path d="M144 36 V112 H208" fill="none" stroke="#c9a99a" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M156 46 C160 80 176 94 202 98 V112 H156Z" fill="#5aa9ff" opacity="0.3" />
+      <path d="M156 46 C160 80 176 94 202 98" fill="none" stroke="#5aa9ff" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="156" cy="46" r="5" fill="#ffffff" />
+      <circle cx="202" cy="98" r="6" fill="#f5a524" />
+    </>
+  ),
+  architecture: (
+    <>
+      <rect x="20" y="14" width="200" height="122" rx="8" fill="#12302c" />
+      <g stroke="#33d6a6" strokeWidth="3" strokeLinecap="round" fill="none">
+        <path d="M34 54 H78 M34 96 H78" />
+        <path d="M150 75 H182" stroke="#f5a524" />
+      </g>
+      <path d="M78 38 H108 C134 38 150 56 150 75 C150 94 134 112 108 112 H78Z" fill="#1f4f49" stroke="#8ff0d5" strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="34" cy="54" r="7" fill="#33d6a6" />
+      <circle cx="34" cy="96" r="7" fill="#33d6a6" />
+      <circle cx="194" cy="75" r="22" fill="#f5a524" opacity="0.25" />
+      <circle cx="194" cy="75" r="13" fill="#f5a524" />
+      <path d="M100 62 V88 M94 67 L100 62 M112 75 A6 13 0 1 0 124 75 A6 13 0 1 0 112 75" fill="none" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+      <g fill="#8ff0d5" opacity="0.75">
+        {[40, 58, 76, 94, 112, 130, 148, 166].map((x, i) => (
+          <rect key={x} x={x} y="121" width="11" height="6" rx="2" opacity={i % 3 ? 1 : 0.35} />
+        ))}
+      </g>
     </>
   ),
   electrostatique: (

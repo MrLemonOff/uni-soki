@@ -37,9 +37,9 @@ export function claimKey(key) {
   });
 }
 
-export function settleKey(id, username) {
+export function settleKey(id, username, userId = null) {
   return mutate(STORE, (rows) => ({
-    rows: rows.map((r) => (r.id === id ? { ...r, usedAt: username ? r.usedAt : null, usedBy: username || null } : r)),
+    rows: rows.map((r) => (r.id === id ? { ...r, usedAt: username ? r.usedAt : null, usedBy: username || null, userId } : r)),
     result: true,
   }));
 }

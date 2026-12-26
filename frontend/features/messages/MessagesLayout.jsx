@@ -10,6 +10,7 @@ import Icon from "../../components/Icon";
 import { ConvAvatar } from "./parts";
 import NewMessageDialog from "./NewMessageDialog";
 import * as local from "./local";
+import { useLiveEvent } from "../../live/useLive";
 import { UNREAD_EVENT, lastPreview, useClientReady } from "./msgUtils";
 import styles from "./Messages.module.css";
 
@@ -43,13 +44,27 @@ export default function MessagesLayout({ initial, active = null, children }) {
     return () => clearInterval(timer);
   }, [refreshFriends]);
 
+  const again = useRef(false);
   const refresh = useCallback(async () => {
-    if (busy.current) return;
+    if (busy.current) {
+      again.current = true;
+      return;
+    }
     busy.current = true;
-    const res = await getJSON("/api/messages");
+    do {
+      again.current = false;
+      const res = await getJSON("/api/messages");
+      if (res.ok) setConvs(await local.fillPreviews(res.conversations));
+    } while (again.current);
     busy.current = false;
-    if (res.ok) setConvs(await local.fillPreviews(res.conversations));
   }, []);
+
+  useLiveEvent("msg", (m) => !m.d.room && ["message", "change"].includes(m.d.why) && refresh());
+  useLiveEvent("resync", refresh);
+  useLiveEvent("friends", () => {
+    refreshFriends();
+    refresh();
+  });
 
   useEffect(() => {
     local.fillPreviews(initial).then(setConvs);

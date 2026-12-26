@@ -19,6 +19,7 @@ import LessonPanel from "./LessonPanel";
 import { useModel } from "./useModel";
 import { AssistantMessage, ConversationList, FailureRow, UserMessage } from "./parts";
 import { LIMITS, readNdjson } from "./aiUtils";
+import SendTo from "../embeds/SendTo";
 import { studyText } from "../../lib/study";
 import styles from "./SokiAi.module.css";
 
@@ -47,6 +48,8 @@ export default function SokiAiScreen({ initial }) {
   const [sideOpen, setSideOpen] = useState(true);
   const [splitPref, setSplitPref] = useState(null);
   const [wide, setWide] = useState(false);
+  const [share, setShare] = useState(null);
+  const [viewed, setViewed] = useState(null);
   const [needKey, setNeedKey] = useState(false);
   const [model, setModel] = useModel();
 
@@ -63,7 +66,8 @@ export default function SokiAiScreen({ initial }) {
   activeRef.current = activeId;
 
   const activeConv = convs.find((c) => c.id === activeId) ?? null;
-  const lesson = activeId ? activeConv?.lesson ?? null : draftLesson;
+  const attached = activeId ? activeConv?.lesson ?? null : draftLesson;
+  const lesson = viewed ?? attached;
   const lastLesson = useRef(null);
   if (lesson) lastLesson.current = lesson;
   const shownLesson = lesson ?? lastLesson.current;
@@ -92,7 +96,11 @@ export default function SokiAiScreen({ initial }) {
 
   useEffect(() => {
     setSplitPref(null);
-  }, [lesson?.ref]);
+  }, [attached?.ref]);
+
+  useEffect(() => {
+    setViewed(null);
+  }, [activeId]);
 
   useEffect(() => {
     try {
@@ -244,6 +252,11 @@ export default function SokiAiScreen({ initial }) {
             ended = true;
             pushMessage(ev.message);
             upsertConv(ev.conversation);
+            const shownAt = /\[\[open:(courses:([a-z0-9-]+):([a-z0-9-]+))\|([^\]]*)/.exec(ev.message?.text ?? "");
+            if (shownAt && here()) {
+              setViewed({ ref: shownAt[1], href: `/courses/${shownAt[2]}/${shownAt[3]}`, title: shownAt[4], lang: "fr" });
+              setSplitPref(true);
+            }
           } else if (ev.t === "error") {
             ended = true;
             upsertConv(ev.conversation);
@@ -321,7 +334,14 @@ export default function SokiAiScreen({ initial }) {
 
   const stop = () => abortRef.current?.abort();
 
+  const sharing = async () => {
+    const res = await postJSON("/api/ai/share", { id: activeId });
+    if (!res.ok) return toast(t("sokiAi.toasts.failed"), { icon: "error" });
+    setShare(`${window.location.origin}${res.url}`);
+  };
+
   const removeLesson = async () => {
+    if (viewed) return setViewed(null);
     if (!activeId) return setDraftLesson(null);
     const res = await patchJSON(`/api/ai/conversations/${activeId}`, { lessonRef: null });
     if (!res.ok) return toast(t("sokiAi.toasts.failed"), { icon: "error" });
@@ -360,11 +380,10 @@ export default function SokiAiScreen({ initial }) {
   const empty = !loading && messages.length === 0 && !streamingHere;
   const canAct = !streaming && canSend;
   const trackName = studyText(t, initial.study);
-  const chipKey = "general";
   const chips = useMemo(() => {
-    const list = t(`sokiAi.chips.${chipKey}`);
+    const list = t("sokiAi.chips.general");
     return Array.isArray(list) ? list : [];
-  }, [t, chipKey]);
+  }, [t]);
 
   const wasEmpty = useRef(empty);
   useEffect(() => {
@@ -454,6 +473,7 @@ export default function SokiAiScreen({ initial }) {
             <MoreMenu
               label={t("sokiAi.chatOptions")}
               items={[
+                ...(messages.length && !streaming ? [{ icon: "share", label: t("sokiAi.window.share"), onSelect: sharing }] : []),
                 { icon: "edit", label: t("sokiAi.rename"), onSelect: () => setRenaming(activeConv) },
                 { icon: "delete", label: t("sokiAi.delete"), onSelect: () => setDeleting(activeConv), danger: true },
               ]}
@@ -555,6 +575,7 @@ export default function SokiAiScreen({ initial }) {
         )}
       </AnimatePresence>
 
+      <SendTo open={Boolean(share)} onClose={() => setShare(null)} url={share} title={t("sokiAi.window.share")} />
       <RenameDialog conv={renaming} onClose={() => setRenaming(null)} onDone={onRenamed} />
       <Dialog
         open={Boolean(deleting)}

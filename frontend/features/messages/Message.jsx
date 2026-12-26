@@ -12,6 +12,8 @@ import { RichText } from "../social/parts";
 import ReactionMenu, { ReactionGlyph } from "./Reactions";
 import { StickerImage, useStickerPacks } from "./Stickers";
 import { VoicePlayer } from "./Voice";
+import LinkCards from "../embeds/LinkCard";
+import { onlyLink } from "../embeds/links";
 import { LIMITS, attachLabel, clock, dayLabel, formatBytes, plainPreview, reactionLabel, sysText, useClientReady } from "./msgUtils";
 import styles from "./Messages.module.css";
 import media from "./Chat.module.css";
@@ -188,12 +190,13 @@ function MessageBase({ m, start, person, seen, readOnly, flash, lite = false, on
           </span>
         ) : (
           <>
-            {m.body && (
+            {m.body && !onlyLink(m.body) && (
               <div className={styles.line}>
                 <RichText text={m.body} links className={styles.text} />
                 {m.editedAt && <span className={styles.edited}>({t("messages.edited")})</span>}
               </div>
             )}
+            {m.body && !pending && <LinkCards text={m.body} />}
             {m.image && (
               <button type="button" className={styles.media} style={{ aspectRatio: `${1 / ratio}` }} onClick={() => onImage(m.image)} aria-label={t("messages.photo")}>
                 <img src={m.image.url} alt="" loading="lazy" draggable={false} />

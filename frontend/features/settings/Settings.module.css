@@ -590,3 +590,14 @@
   background: #fff;
   color: #000;
 }
+
+.keysLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  min-height: 44px;
+  padding-inline: 16px;
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+}

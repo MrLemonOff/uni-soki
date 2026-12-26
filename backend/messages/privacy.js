@@ -7,7 +7,8 @@ export const DM_MODES = ["everyone", "nobody"];
 export const CHALLENGE_MODES = ["everyone", "contacts", "nobody"];
 export const SEE_MODES = ["everyone", "friends", "nobody"];
 export const COMMUNITY_SEE_MODES = ["everyone", "mutual", "nobody"];
-export const DEFAULT_PRIVACY = { dms: "everyone", showStreak: true, streakWho: "everyone", badgesWho: "everyone", communitiesWho: "everyone", mutualFriendsWho: "everyone", readReceipts: true, roomStats: true, challenges: "everyone", leaderboard: true, showOnline: true };
+export const DEFAULT_PRIVACY = { dms: "everyone", showStreak: true, streakWho: "everyone", badgesWho: "everyone", communitiesWho: "everyone", mutualFriendsWho: "everyone", readReceipts: true, roomStats: true, challenges: "everyone", leaderboard: true, showOnline: true, showPage: true, joinWho: "friends" };
+export const JOIN_MODES = ["friends", "nobody"];
 
 const pick = (value, modes, fallback) => (modes.includes(value) ? value : fallback);
 
@@ -25,6 +26,8 @@ const shape = (row) => ({
   challenges: CHALLENGE_MODES.includes(row?.challenges) ? row.challenges : DEFAULT_PRIVACY.challenges,
   leaderboard: typeof row?.leaderboard === "boolean" ? row.leaderboard : DEFAULT_PRIVACY.leaderboard,
   showOnline: typeof row?.showOnline === "boolean" ? row.showOnline : DEFAULT_PRIVACY.showOnline,
+  showPage: typeof row?.showPage === "boolean" ? row.showPage : DEFAULT_PRIVACY.showPage,
+  joinWho: pick(row?.joinWho, JOIN_MODES, DEFAULT_PRIVACY.joinWho),
 });
 
 export async function getPrivacy(userId) {
@@ -55,6 +58,8 @@ export function setPrivacy(userId, body = {}) {
       challenges: CHALLENGE_MODES.includes(body.challenges) ? body.challenges : prev.challenges,
       leaderboard: typeof body.leaderboard === "boolean" ? body.leaderboard : prev.leaderboard,
       showOnline: typeof body.showOnline === "boolean" ? body.showOnline : prev.showOnline,
+      showPage: typeof body.showPage === "boolean" ? body.showPage : prev.showPage,
+      joinWho: pick(body.joinWho, JOIN_MODES, prev.joinWho),
     };
     const row = { userId, ...next, updatedAt: new Date().toISOString() };
     const out = [...rows];

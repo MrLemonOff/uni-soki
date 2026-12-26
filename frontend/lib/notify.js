@@ -46,6 +46,14 @@ export async function refreshNotify() {
   } catch {}
 }
 
+export async function startNotify() {
+  try {
+    if ((bridge() || desktop()) && localStorage.getItem(KEY) === null) return await enableNotify();
+    if (bridge() && notifyEnabled()) return bridge().enable(window.__sokiNotifyKey);
+  } catch {}
+  return refreshNotify();
+}
+
 export async function enableNotify() {
   if (bridge()) {
     store("1");

@@ -46,3 +46,28 @@
 .link {
   text-decoration: none;
 }
+
+.broken {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60svh;
+  padding: 24px 16px;
+  text-align: center;
+}
+.broken[data-full] {
+  min-height: 100svh;
+}
+.broken h1,
+.broken p {
+  max-width: 440px;
+  margin: 0;
+}
+.brokenCat {
+  width: 150px;
+  height: auto;
+  --mascot-ink: var(--md-sys-color-on-surface);
+  --mascot-paper: var(--md-sys-color-surface-container-lowest);
+}

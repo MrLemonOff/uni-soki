@@ -5,66 +5,6 @@ const ask = (title, q, solution, img) => (img ? { title, q, solution, img: fig(i
 
 export default [
   {
-    id: "mecanique-td2",
-    title: "Mécanique, TD 2 : forces, travail, énergie (QCM)",
-    exercises: [
-      ask(R`Deux forces`, R`$\vec{F}_1 = 2\vec{i}+6\vec{j}$ et $\vec{F}_2 = \vec{i}-2\vec{j}$ agissent sur un objet de $2$ kg. Accélération ?
-A. $2$ m/s²  B. $2{,}5$ m/s²  C. $3$ m/s²  D. $3{,}5$ m/s²`, R`Réponse B : $\vec{F} = 3\vec{i}+4\vec{j}$, de norme $5$ N, donc $a = \frac{5}{2} = 2{,}5$ m/s².`),
-      ask(R`Frottement`, R`Un bloc de $0{,}60$ kg soumis à $12$ N accélère à $4{,}0$ m/s². Frottement ?
-A. $2{,}4$ N  B. $9{,}6$ N  C. $14$ N  D. $16$ N`, R`Réponse B : $f = 12 - 0{,}60 \times 4{,}0 = 9{,}6$ N.`),
-      ask(R`Directions`, R`Une force $F$ agit sur un objet de vitesse $v$ et d'accélération $a$. Qu'est-ce qui a forcément la même direction ?
-A. $a$ et $v$  B. $a$ et $F$  C. $v$ et $F$  D. les trois`, R`Réponse B : $\vec{F} = m\vec{a}$. La vitesse peut avoir une autre direction.`),
-      ask(R`Force normale`, R`Un bloc de poids $W$ est tiré à vitesse constante par une force inclinée vers le haut. La normale est :
-A. supérieure à $W$  B. entre $0$ et $W$  C. égale à $W$  D. nulle`, R`Réponse B : $N = W - F\sin\theta$.`),
-      ask(R`Accélération nulle`, R`Dans quel mouvement l'accélération est-elle toujours nulle ?
-A. tout mouvement rectiligne  B. harmonique simple  C. à vitesse de norme constante  D. objet isolé à quantité de mouvement constante`, R`Réponse D. Un mouvement circulaire uniforme a une norme de vitesse constante mais une accélération.`),
-      ask(R`De la vitesse à la force`, R`La vitesse varie comme $t^2$. Quel graphique représente la force résultante ?`, R`Réponse A : $a = \frac{dv}{dt}$ est proportionnelle à $t$, la force croît linéairement.`, "meca-q6"),
-      ask(R`Balle frappée`, R`Une balle horizontale repart verticalement, moins vite. Quelle direction a la force moyenne du bâton ?`, R`Réponse B : la force suit $\vec{v_f}-\vec{v_i}$, vers l'arrière et un peu vers le haut.`, "meca-q7"),
-      ask(R`Projectile`, R`Sans frottement, quelle est la direction de la force au point $P$ de la trajectoire ?`, R`Réponse D : seul le poids agit, vers le bas.`, "meca-q8"),
-      ask(R`Trois blocs`, R`Des blocs $3m$, $2m$, $m$ sont tirés par la corde $C$, avec le même coefficient de frottement. Quelle corde doit être la plus solide ?
-A. A  B. B  C. C  D. toutes pareilles`, R`Réponse C : elle entraîne la masse totale, sa tension est la plus grande.`, "meca-q9"),
-      ask(R`Frottement et sens`, R`Une boîte de $10$ kg glisse vers la droite, poussée par $10$ N à droite, avec $20$ N de frottement. Elle a :
-A. une accélération vers la gauche  B. vers la droite  C. une vitesse constante`, R`Réponse A : la résultante vaut $10$ N vers la gauche, elle ralentit.`),
-      ask(R`Action et réaction`, R`La remorque est 4 fois plus lourde que le tracteur qui accélère. La force de la remorque sur le tracteur est :
-A. 4 fois celle du tracteur  B. 2 fois  C. égale  D. le quart`, R`Réponse C : troisième loi de Newton.`),
-      ask(R`Trois chariots`, R`D'après les positions à chaque seconde : quel chariot a la plus grande vitesse moyenne ? Comment se comparent les forces ?`, R`Les trois parcourent la même distance en $8$ s : vitesses moyennes égales.
-$A$ ralentit, $B$ est uniforme, $C$ accélère : $F_A = F_C > F_B = 0$.`, "meca-q12"),
-      ask(R`Parachutiste`, R`La force vers le haut à la vitesse limite, avant et après l'ouverture du parachute, est :
-A. dans le rapport des vitesses  B. dépendante de la taille  C. plus grande avant  D. la même`, R`Réponse D : à vitesse constante elle équilibre le poids dans les deux cas.`),
-      ask(R`Pièce sur un plateau`, R`Une pièce tourne avec un plateau à vitesse constante. Direction du frottement ?`, R`Réponse C : il fournit la force centripète, dirigée vers le centre.`, "meca-q14"),
-      ask(R`Bas de la colline`, R`Une voiture passe à vitesse constante au point le plus bas. Directions de la vitesse et de l'accélération ?`, R`Réponse B : vitesse tangente (horizontale), accélération vers le centre de courbure (vers le haut).`, "meca-q15"),
-      ask(R`Travail en rotation`, R`Une balle de $2$ kg tourne sur un cercle horizontal de $0{,}80$ m à $6$ m/s. Travail par tour ?
-A. $90$ J  B. $72$ J  C. $16$ J  D. zéro`, R`Réponse D : la tension est perpendiculaire au déplacement.`),
-      ask(R`Pendule`, R`Un pendule de longueur $L$ est écarté d'un angle $\theta$. Variation d'énergie potentielle ?
-A. $mgL(1-\cos\theta)$  B. $mgL(1-\sin\theta)$  C. $mgL\sin\theta$  D. $mgL\cos\theta$`, R`Réponse A : la masse monte de $h = L(1-\cos\theta)$.`, "meca-q17"),
-      ask(R`Sommet de la trajectoire`, R`Au point culminant d'un ballon, quelle affirmation est fausse ?
-A. toute l'énergie cinétique est devenue potentielle  B. la vitesse horizontale est inchangée  C. c'est la mi-temps du vol  D. la composante verticale est nulle`, R`Réponse A : la vitesse horizontale subsiste, donc de l'énergie cinétique aussi.`),
-      ask(R`Lancer horizontal`, R`Quel graphique représente l'énergie cinétique en fonction du temps ?`, R`Réponse D : $E_c = \frac{1}{2}m(v_0^2+g^2t^2)$, une parabole qui part d'une valeur non nulle.`, "meca-q19"),
-      ask(R`Ventilateur`, R`Une heure après l'arrêt du ventilateur, l'énergie cinétique de l'air :
-A. disparaît  B. devient potentielle  C. devient thermique  D. devient sonore`, R`Réponse C : les frottements internes la transforment en chaleur.`),
-      ask(R`Temps de freinage`, R`Une voiture de masse $m$ à la vitesse $v$ s'arrête en un temps $t$. Avec la même force, pour $2m$ :
-A. $t/2$  B. $t$  C. $\sqrt{2}\,t$  D. $2t$`, R`Réponse D : $t = \frac{mv}{F}$.`),
-      ask(R`Chute d'une balle`, R`Choc élastique : quel graphique donne l'énergie totale en fonction de la hauteur ?`, R`Réponse A : l'énergie totale est constante.`, "meca-q22"),
-      ask(R`Deux rampes`, R`Deux boules partent de la même hauteur sur deux rampes lisses d'inclinaisons différentes. Laquelle arrive en premier ?`, R`La feuille indique « en même temps », ce qui est inexact. La durée est $t = \sqrt{\frac{2h}{g\sin^2\alpha}}$ : la boule sur la rampe la plus raide arrive la première. Les deux ont en revanche la même vitesse en bas.`, "meca-q23"),
-      ask(R`Énergie et quantité de mouvement`, R`Quelle affirmation est correcte ?
-A. l'énergie cinétique d'un système peut changer sans que sa quantité de mouvement change  B. elle ne le peut pas  C. la quantité de mouvement ne change pas sans l'énergie cinétique  D. pas d'énergie sans quantité de mouvement`, R`Réponse A : dans une explosion, la quantité de mouvement se conserve mais l'énergie cinétique augmente.`),
-      ask(R`Masse doublée, vitesse divisée`, R`La masse est doublée et la vitesse divisée par deux :
-A. l'énergie cinétique est divisée par deux  B. l'énergie potentielle aussi  C. la quantité de mouvement aussi  D. rien ne change`, R`Réponse A : $\frac{1}{2}(2m)\left(\frac{v}{2}\right)^2 = \frac{1}{2}E_c$. La quantité de mouvement $mv$ est inchangée.`),
-      ask(R`Énergie cinétique`, R`Quel cas illustre l'énergie cinétique ?
-A. un livre sur une étagère  B. un élastique étiré  C. une voiture en mouvement  D. une batterie chargée`, R`Réponse C.`),
-      ask(R`Objet au repos`, R`Un objet au repos :
-A. n'a que de l'énergie cinétique  B. n'a que de l'énergie potentielle  C. a les deux  D. n'a ni l'une ni l'autre`, R`Réponse attendue B : son énergie cinétique est nulle. Son énergie potentielle dépend de la référence choisie et peut elle aussi être nulle.`),
-      ask(R`Vitesse triplée`, R`Quand la vitesse triple, l'énergie cinétique :
-A. reste la même  B. triple  C. est multipliée par quatre  D. par neuf`, R`Réponse D : $E_c$ est proportionnelle à $v^2$.`),
-      ask(R`Travail et puissance`, R`Une force de $100$ N déplace un objet de $8$ m en $5$ s. Travail et puissance ?
-A. $12{,}5$ J et $2{,}5$ W  B. $800$ J et $4$ kW  C. $800$ J et $160$ W  D. $12{,}5$ J et $62{,}5$ kW`, R`Réponse C : $W = 800$ J, $P = \frac{800}{5} = 160$ W.`),
-      ask(R`Travail net`, R`Un objet passe de la vitesse $v$ à $2v$. Travail net ?
-A. $\frac{1}{2}mv^2$  B. $\frac{3}{2}mv^2$  C. $mv^2$  D. $2mv^2$`, R`Réponse B : théorème de l'énergie cinétique, $\frac{1}{2}m(4v^2-v^2)$.`),
-      ask(R`Aire sous la force`, R`Que représente l'aire sous la courbe de $F$ en fonction de $t$ ?
-A. le déplacement  B. l'accélération  C. la variation de quantité de mouvement  D. la variation d'énergie cinétique`, R`Réponse C : $\int F\, dt = \Delta p$.`, "meca-q31"),
-    ],
-  },
-  {
     id: "thermodynamique-td",
     title: "Thermodynamique (QCM)",
     exercises: [
@@ -110,6 +50,63 @@ A. thermique  B. sonore  C. potentielle  D. électrique`, R`Réponse A.`),
 A. $0{,}0048$ mol  B. $0{,}018$ mol  C. $0{,}49$ mol  D. $1{,}83$ mol`, R`Réponse C : $n = \frac{pV}{RT} = \frac{2{,}5 \times 6}{0{,}082 \times 373} \approx 0{,}49$.`),
       ask(R`Variables d'un gaz parfait`, R`Ce qui fixe les propriétés d'un gaz parfait :
 A. la pression  B. la température  C. le volume  D. tout ce qui précède`, R`Réponse D.`),
+    ],
+  },
+  {
+    id: "thermodynamique-calculs",
+    title: R`Entraînement : calculs de thermodynamique`,
+    by: "soki",
+    exercises: [
+      {
+        title: R`Chauffer une bouteille fermée`,
+        q: R`$2$ mol de gaz parfait occupent $10$ L à $27\,^\circ$C. On donne $R = 8{,}314$ J/(mol·K).
+a) Calculer la pression.
+b) On chauffe à $127\,^\circ$C sans changer le volume. Nouvelle pression ?`,
+        solution: R`a) $P = \frac{nRT}{V} = \frac{2 \times 8{,}314 \times 300}{0{,}010} \approx 4{,}99 \times 10^5$ Pa.
+b) À volume constant, $\frac{P}{T}$ est constant : $P' = P \times \frac{400}{300} \approx 6{,}65 \times 10^5$ Pa.`,
+      },
+      {
+        title: R`Détente isotherme réversible`,
+        q: R`$1$ mol de gaz parfait passe de $10$ L à $20$ L à $300$ K.
+a) Calculer le travail reçu par le gaz.
+b) En déduire $\Delta U$ et $Q$.`,
+        solution: R`a) $W = -nRT\ln\frac{V_2}{V_1} = -8{,}314 \times 300 \times \ln 2 \approx -1729$ J.
+b) $T$ est constante, donc $\Delta U = 0$ et $Q = -W \approx 1729$ J.`,
+      },
+      {
+        title: R`Chauffage isobare`,
+        q: R`$1$ mol de gaz parfait diatomique est chauffée de $300$ K à $400$ K sous pression constante. On donne $C_p = \frac{7}{2}R$ et $C_v = \frac{5}{2}R$.
+a) Calculer $Q$.
+b) Calculer $W$.
+c) Vérifier le premier principe avec $\Delta U = nC_v\Delta T$.`,
+        solution: R`a) $Q = nC_p\Delta T = 3{,}5 \times 8{,}314 \times 100 \approx 2910$ J.
+b) $W = -P\Delta V = -nR\Delta T \approx -831$ J.
+c) $\Delta U = 2{,}5 \times 8{,}314 \times 100 \approx 2079$ J, et $W + Q = 2910 - 831 = 2079$ J.`,
+      },
+      {
+        title: R`Mélange dans un calorimètre`,
+        q: R`On plonge $100$ g de cuivre à $100\,^\circ$C dans $200$ g d'eau à $20\,^\circ$C. Le calorimètre est parfait et sa capacité est négligée. $c_{eau} = 4185$ et $c_{Cu} = 385$ J/(kg·K).
+a) Écrire le bilan d'énergie.
+b) Calculer la température finale.`,
+        solution: R`a) $m_1c_{eau}(T_f - 20) + m_2c_{Cu}(T_f - 100) = 0$.
+b) $T_f = \frac{0{,}2 \times 4185 \times 20 + 0{,}1 \times 385 \times 100}{0{,}2 \times 4185 + 0{,}1 \times 385} \approx 23{,}5\,^\circ$C.`,
+      },
+      {
+        title: R`Un glaçon dans l'eau`,
+        q: R`On met $50$ g de glace à $0\,^\circ$C dans $300$ g d'eau à $40\,^\circ$C. $L_f = 334$ kJ/kg, $c_{eau} = 4185$ J/(kg·K).
+a) La glace fond-elle entièrement ?
+b) Calculer la température finale.`,
+        solution: R`a) Fondre demande $0{,}05 \times 334\,000 = 16\,700$ J. L'eau peut céder $0{,}3 \times 4185 \times 40 = 50\,220$ J avant d'atteindre $0\,^\circ$C : oui.
+b) $T_f = \frac{50\,220 - 16\,700}{0{,}35 \times 4185} \approx 22{,}9\,^\circ$C.`,
+      },
+      {
+        title: R`Compression adiabatique`,
+        q: R`De l'air ($\gamma = 1{,}4$) à $300$ K est comprimé de façon adiabatique réversible jusqu'au dixième de son volume.
+a) Calculer la température finale.
+b) Par combien la pression est-elle multipliée ?`,
+        solution: R`a) $TV^{\gamma-1}$ est constant : $T_2 = 300 \times 10^{0{,}4} \approx 754$ K.
+b) $PV^\gamma$ est constant : la pression est multipliée par $10^{1{,}4} \approx 25$.`,
+      },
     ],
   },
 ];

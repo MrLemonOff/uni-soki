@@ -33,7 +33,7 @@
 
 ## challenges
 - Home: `frontend/features/challenges/ChallengesHome.jsx` + `backend/challenges/home.js`. Questions come from lesson quizzes (`bank.js`).
-- Practice and Sprint pages still exist but have no entry point on the home (owner removed the cards).
+- Sprint is linked from Practice only; the owner removed both cards from the challenges home, do not add them back there.
 
 ## discover
 - Likes: `data/discoverLikes.json`, `setLiked` in `backend/discover/discover.js`. Kind icons: `public/discover/`, made by `tools/make-discover-icons.py`.
@@ -140,3 +140,26 @@
 - Desktop `cargo check` needs `C:\Users\hp\winlibs\mingw64\bin` on PATH (dlltool).
 - JSXGraph resizeContainer writes a fixed px size on the board; keep resize disabled and dontset true in features/lab/graph/Graph.jsx
 - Client files must not import `backend/courses/catalog.js` or `tds.js`: they bundle every lesson. Pass colour and titles from the server page.
+
+## lab bench (2026-12-24)
+- `Array.from({ length }, fn)` gives `fn` only (value, index): no third argument. It broke a 3D scene silently.
+- A `build()` error in 3D only shows as an empty stage. Test every scene with a fake kit in node before opening the browser.
+
+## code editor, Old CF, review (2026-12-25)
+- Editor engines compile to synchronous JS in a worker: Stop = terminate, input = run again with the lines given so far. No `await` in generated code.
+- Browser tools that insert text send no keydown: brackets are not auto-closed there. Not a bug.
+- Section texts live in several files (`admin/`, main dictionary): join them with `dictionaries/merge.js`, a plain spread hides labels.
+- Links to a section that admin can switch off need `data-part="tds|finals|lab|ai|challenges|together|easy|arena"` (rule in `AppShell.module.css`).
+- Before pruning dictionary keys look for keys built with + or `${}` (`chat.call.ended` + kind).
+- `generateMetadata` with a missing import passes the build and gives a 500 at runtime.
+- Two choices printed identical on a paper are kept, with `either` and a `note`.
+
+## live, Together, apps (2026-12-26)
+- `backend/live/hub.js` keeps everything in `globalThis.__sokiLive`: one Node process only, no cluster.
+- The room page is an iframe of the site; inside it `window.parent.__sokiRoom` gives the room. Shared answers go through `useSharedState` in `frontend/live/shared.js`.
+- Mouse position is saved as a path of child indexes from `main` plus a ratio (`frontend/live/anchor.js`), never pixels. Hidden blocks fall back to their parent.
+- A section off by default needs `off: true` in `backend/admin/features.js` and is also closed in `proxy.js` when never saved.
+- Every push goes through `sendPush`, which also wakes the Android app (`backend/notifications/bell.js`).
+- A new function added to a backend file sometimes needs a dev server restart ("is not a function").
+- TD and CF answers stay in the browser, so the admin page cannot show them.
+- The quizzes, extra exercises and easy lessons are in `backend/courses/content/{quiz,more,easy}/`; `quizMaker.js` checks them.

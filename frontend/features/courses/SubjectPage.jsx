@@ -13,10 +13,11 @@ import { useToast } from "../../components/Providers";
 import { postJSON } from "../../lib/api";
 import { ProgressRing, SubjectBadge } from "./parts";
 import { COURSES_AREA } from "./areas";
+import { findLab } from "../lab/experiments";
 import OfflineButton from "../offline/OfflineButton";
 import styles from "./Courses.module.css";
 
-export default function SubjectPage({ view, area = COURSES_AREA }) {
+export default function SubjectPage({ view, area = COURSES_AREA, more }) {
   const { t } = useI18n();
   const router = useRouter();
   const toast = useToast();
@@ -144,10 +145,28 @@ export default function SubjectPage({ view, area = COURSES_AREA }) {
         )}
       </motion.header>
 
-      {!empty && (area.api === "/api/courses" || area.api === "/api/skills") && (
-        <div>
-          <OfflineButton ids={course.lessons.map((l) => `${area.api === "/api/skills" ? "skill" : "lesson"}/${course.slug}/${l.id}`)} />
-        </div>
+      {!empty && (
+        <nav className={styles.moreRow} aria-label={t("courses.more.title")}>
+          {more?.tds > 0 && (
+            <Link href={`/tds?subject=${course.subject}`} data-part="tds">
+              <Icon name="exam" size={18} />
+              {t("courses.more.tds", { n: more.tds })}
+            </Link>
+          )}
+          {more?.finals > 0 && (
+            <Link href={`/finals?subject=${course.subject}`} data-part="finals">
+              <Icon name="history" size={18} />
+              {t("courses.more.finals", { n: more.finals })}
+            </Link>
+          )}
+          {findLab(course.subject) && (
+            <Link href={`/lab/${course.subject}`} data-part="lab">
+              <Icon name={course.subject === "programmation" ? "code" : "science"} size={18} />
+              {t(course.subject === "programmation" ? "courses.more.editor" : "courses.more.lab")}
+            </Link>
+          )}
+          <OfflineButton ids={course.lessons.map((l) => `lesson/${course.slug}/${l.id}`)} />
+        </nav>
       )}
 
       {empty && (

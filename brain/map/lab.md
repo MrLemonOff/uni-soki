@@ -1,23 +1,53 @@
 # lab
 
-Uses: components, core, courses, i18n
+Uses: components, core, courses, embeds, i18n, live, site, soki-ai, tds
 
-- `app/(app)/lab/[lab]/page.jsx` (13) metadata:5 LabRoomPage:7
-- `app/(app)/lab/page.jsx` (8) metadata:3 LabPage:5
-- `frontend/features/lab/experiments.js` (24) LABS:1 EXPERIMENTS:8 findLab:19 experimentsOfLab:21 experimentsOfLesson:23
+- `app/(app)/lab/[lab]/page.jsx` (16) generateMetadata:6 LabRoomPage:8
+- `app/(app)/lab/page.jsx` (9) generateMetadata:4 LabPage:6
+- `frontend/features/lab/bench/Bench.jsx` (283) Bench:77
+- `frontend/features/lab/bench/kit3d.js` (340) loadThree:18 createEngine:33
+- `frontend/features/lab/bench/paint.js` (250) W:1 H:2 G:3 readTheme:27 clamp:34 rad:35 deg:36 num:56 +7
+- `frontend/features/lab/bench/sims/algebra.js` (198) algebra:197
+- `frontend/features/lab/bench/sims/analysis.js` (210) analysis:209
+- `frontend/features/lab/bench/sims/electro.js` (524) electro:523
+- `frontend/features/lab/bench/sims/logic.js` (193) logic:192
+- `frontend/features/lab/bench/sims/more.js` (313) limit:12 truth:79 venn:138 mirror:196 cpu:257
+- `frontend/features/lab/bench/sims/thermo.js` (226) thermo:225
+- `frontend/features/lab/bench/Stage.jsx` (180) Stage:42
+- `frontend/features/lab/experiments.js` (41) LABS:1 EXPERIMENTS:11 findLab:36 experimentsOfLab:38 experimentsOfLesson:40
 - `frontend/features/lab/graph/Graph.jsx` (682) Graph:87
-- `frontend/features/lab/graph/keyboard/MathKeyboard.jsx` (233) loadMathLive:14 useMathKeyboard:26 MathKeyboardProvider:30 Keyboard:74
+- `frontend/features/lab/graph/keyboard/MathKeyboard.jsx` (251) loadMathLive:15 useMathKeyboard:27 MathKeyboardProvider:31 Keyboard:75
 - `frontend/features/lab/graph/keyboard/mathKeys.js` (90) k:1 MATH_TABS:5 ABC_ROWS:89
 - `frontend/features/lab/graph/keyboard/suggest.js` (80) contextOf:12 suggestKeys:47
 - `frontend/features/lab/graph/keys.js` (18) GRAPH_TABS:5
 - `frontend/features/lab/graph/latex.js` (128) latexToText:123
 - `frontend/features/lab/graph/points.js` (85) keyPoints:32
 - `frontend/features/lab/graph/Row.jsx` (123) Row:67
-- `frontend/features/lab/LabArt.jsx` (90) LabArt:83
-- `frontend/features/lab/LabScreens.jsx` (118) LabHome:20 FunctionsRoom:57 LabRoom:74
-- `frontend/features/lab/sims/code.jsx` (206) Tracer:78 Bits:166
-- `frontend/features/lab/sims/kit.jsx` (55) useWord:6 fmt:11 Range:13 Controls:27 Readouts:31 Arrow:44
-- `frontend/features/lab/sims/mechanics.jsx` (149) Projectile:7 Collision:50 Cooling:103
-- `frontend/features/lab/sims/physics.jsx` (205) Field:47 Refraction:98 Lens:144
-- `frontend/features/lab/TdSheetScreen.jsx` (31) TdSheetScreen:8
-- `frontend/features/lab/TdsScreen.jsx` (43) TdsScreen:10
+- `frontend/features/lab/ide/basics.js` (101) BASICS:6 PLAIN:27 starterOf:80
+- `frontend/features/lab/ide/Console.jsx` (189) commandOf:11 Console:18 snapshot:180
+- `frontend/features/lab/ide/Editor.jsx` (331) Editor:330
+- `frontend/features/lab/ide/engine/algo.js` (741) parseAlgo:102 algoTools:667 runAlgo:731
+- `frontend/features/lab/ide/engine/c.js` (43) runC:6
+- `frontend/features/lab/ide/engine/cgen.js` (920) LIBRARY:14 generateC:93
+- `frontend/features/lab/ide/engine/cparse.js` (832) HEADERS:7 lexC:32 preprocess:148 TY:236 ptr:252 arr:253 alignOf:254 typeName:256 +1
+- `frontend/features/lab/ide/engine/crt.js` (738) createMachine:15
+- `frontend/features/lab/ide/engine/numbers.js` (54) fixed:5 expo:26 general:32 shortest:45
+- `frontend/features/lab/ide/engine/pygen.js` (512) generate:101
+- `frontend/features/lab/ide/engine/pyparse.js` (828) lex:18 parse:149
+- `frontend/features/lab/ide/engine/pyrt.js` (2079) Flt:9 createRuntime:110
+- `frontend/features/lab/ide/engine/python.js` (54) runAst:8 runPython:44
+- `frontend/features/lab/ide/engine/run.js` (14) execute:7
+- `frontend/features/lab/ide/engine/stop.js` (17) NeedInput:1 Halt:3 Fault:9
+- `frontend/features/lab/ide/engine/worker.js` (16) 
+- `frontend/features/lab/ide/exercises.js` (899) TOPICS:7 EXERCISES:878 matches:882 STARTERS:894
+- `frontend/features/lab/ide/Exercises.jsx` (169) ExerciseList:15 ExerciseView:68
+- `frontend/features/lab/ide/Ide.jsx` (679) Ide:35
+- `frontend/features/lab/ide/MiniIde.jsx` (82) MiniIde:20
+- `frontend/features/lab/ide/Steps.jsx` (152) Steps:24
+- `frontend/features/lab/ide/store.js` (147) HANDOFF:2 LANGS:4 langOf:6 fresh:60 loadCode:62 saveCode:78 cleanName:87 freeName:95 +4
+- `frontend/features/lab/ide/useLiveCode.js` (155) mark:10 useLiveCode:16
+- `frontend/features/lab/ide/useRunner.js` (95) useRunner:5
+- `frontend/features/lab/ide/words.js` (116) paint:23 suggest:81 SYMBOLS:101 COMMENT:107 opens:109
+- `frontend/features/lab/LabArt.jsx` (161) LabArt:154
+- `frontend/features/lab/LabScreens.jsx` (91) LabHome:13 FunctionsRoom:50 CodeRoom:71 LabRoom:75
+- `frontend/features/lab/LessonLab.jsx` (34) hasCode:13 LessonLab:30

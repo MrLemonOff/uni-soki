@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private static final int PRIMARY = Color.parseColor("#BEC8D0");
     private static final int ON_PRIMARY = Color.parseColor("#283238");
 
+    static volatile boolean visible;
     private final String token = UUID.randomUUID().toString();
     private final String nearToken = UUID.randomUUID().toString();
     private final String notifyToken = UUID.randomUUID().toString();
@@ -333,6 +334,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        if (code == ASK_NOTIFY) Stay.start(this);
         if (code == ASK_MEDIA) grantMedia();
         if (code == ASK_NEAR && near != null) new Thread(near::start).start();
     }
@@ -587,8 +589,16 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        visible = true;
+        Stay.start(this);
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        visible = false;
         CookieManager.getInstance().flush();
     }
 

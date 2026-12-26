@@ -4,7 +4,7 @@ import { cleanLine, personOf, publicAvatar } from "../social/shared.js";
 import { isAdmin } from "../admin/admins.js";
 import { badgesOf } from "../social/badges.js";
 import { getSite } from "../admin/site.js";
-import { friendIdsOf } from "../social/friends.js";
+import { friendIdsOf, whereabouts } from "../social/friends.js";
 import { allBlocks, blockState, canContact, getPrivacy } from "./privacy.js";
 
 const USERNAME = /^[a-z0-9._]{3,30}$/;
@@ -71,6 +71,7 @@ export async function getPublicProfile(me, username) {
   }
   const contact = self ? { ok: false } : await canContact(me.id, target.id);
   const friendly = !self && (await friendIdsOf(me.id)).has(target.id);
+  const status = self ? null : isAdmin(me) ? whereabouts(target.id, { showOnline: true, showPage: true }) : friendly ? whereabouts(target.id, privacy) : null;
   return {
     profile: {
       username: target.username,
@@ -93,6 +94,7 @@ export async function getPublicProfile(me, username) {
       mutualFriends,
       mutualFriendsHidden: !self && !showMutualFriends,
       isFriend,
+      status,
       sees: self ? { streak: privacy.streakWho, badges: privacy.badgesWho, communities: privacy.communitiesWho, mutualFriends: privacy.mutualFriendsWho } : null,
     },
     relation: { self, iBlocked: blocks.iBlocked, canMessage: Boolean(contact.ok) && friendly, reason: !contact.ok ? contact.error ?? null : friendly ? null : "notFriends" },

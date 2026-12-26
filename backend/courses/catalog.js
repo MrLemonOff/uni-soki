@@ -5,6 +5,7 @@ import programmation from "./content/programmation.js";
 import architecture from "./content/architecture.js";
 import electrostatique from "./content/electrostatique.js";
 import mecanique from "./content/mecanique.js";
+import { withMore } from "./exercises.js";
 
 export const SUBJECTS = {
   analyse: { color: "#2f6fd6", icon: "functions" },
@@ -36,7 +37,7 @@ export const validQuiz = (quiz) =>
   );
 
 export const validExercises = (list) =>
-  (Array.isArray(list) ? list : []).filter((e) => e && typeof e.q === "string" && typeof e.solution === "string").map((e) => ({ title: typeof e.title === "string" ? e.title : "", q: e.q, solution: e.solution }));
+  (Array.isArray(list) ? list : []).filter((e) => e && typeof e.q === "string" && typeof e.solution === "string").map((e) => ({ title: typeof e.title === "string" ? e.title : "", q: e.q, solution: e.solution, ...(e.level ? { level: e.level } : {}) }));
 
 const LANGS = ["fr", "ar", "en"];
 
@@ -51,7 +52,7 @@ function buildCourse(raw) {
   const chapters = raw.chapters.map((c) => {
     const lessons = c.lessons
       .filter((l) => raw.content[l.id] && typeof raw.content[l.id].body === "string")
-      .map((l) => ({ ...l, quizCount: validQuiz(raw.content[l.id].quiz).length, exerciseCount: validExercises(raw.content[l.id].exercises).length }));
+      .map((l) => ({ ...l, quizCount: validQuiz(raw.content[l.id].quiz).length, exerciseCount: withMore(l.id, validExercises(raw.content[l.id].exercises)).length }));
     return { id: c.id, title: c.title, part: c.part, lessons };
   });
   const lessons = chapters.flatMap((c) => c.lessons.map((l) => ({ ...l, chapter: c.id })));
@@ -108,7 +109,7 @@ export function findLesson(courseSlug, lessonId) {
   return {
     course,
     chapter,
-    lesson: { ...meta, body: body.body, quiz: validQuiz(body.quiz), exercises: validExercises(body.exercises), source: typeof body.source === "string" ? body.source : "", translations, animation: validAnimation(body.animation) },
+    lesson: { ...meta, body: body.body, quiz: validQuiz(body.quiz), exercises: withMore(lessonId, validExercises(body.exercises)), source: typeof body.source === "string" ? body.source : "", translations, animation: validAnimation(body.animation) },
     prev: index > 0 ? course.lessons[index - 1] : null,
     next: index < course.lessons.length - 1 ? course.lessons[index + 1] : null,
   };

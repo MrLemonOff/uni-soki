@@ -55,7 +55,7 @@ const admin = {
   reportsSome: "{n} signalements vous attendent",
   recent: "Derniers changements",
   seeAll: "Voir tout l'historique",
-  filters: { all: "Tous", new: "Nouveaux cette semaine", blocked: "Bloqués", admins: "Admins" },
+  filters: { all: "Tous", new: "Nouveaux cette semaine", blocked: "Bloqués", admins: "Admins", online: "En ligne" },
   noResults: "Aucun résultat.",
   contentSearch: "Chercher par titre ou nom d'utilisateur",
   on: "Activé",
@@ -160,7 +160,7 @@ const admin = {
     settings_limits: "A changé une limite",
     settings_maintenance: "A changé le mode maintenance",
     settings_legal: "A changé les informations juridiques",
-  },
+  }, keys: { gone: "Utilisée par {name} (compte supprimé ou renommé)", used: "Utilisée" }, person: { back: "Tous les utilisateurs", seen: "Vu le {date}", never: "Jamais revenu sur le site", profile: "Profil public", tabs: { life: "Activité", work: "Progression", account: "Compte" }, streak: "jours de série (record : {n})", time: "sur Soki au total", quizzes: "Quiz", quizAverage: "quiz, moyenne {n}/20", ai: "messages à l'IA ({n} ce mois)", friends: "amis", duels: "duels gagnés", rooms: "salles Ensemble", days: "Temps par jour, 14 derniers jours", where: "Où passe le temps, 30 derniers jours", other: "Autres pages", min: "{m} min", hours: "{h} h {m}", joined: "Inscription le {date}", lessons: "Leçons finies : {done} sur {total}", recent: "Dernières leçons ouvertes", devices: "Appareils connectés", careful: "Actions" },
 };
 
 export default admin;

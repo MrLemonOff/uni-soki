@@ -3,12 +3,13 @@ import { getAuth } from "@/backend/auth/currentUser.js";
 import { getPublicProfile } from "@/backend/messages/people.js";
 import { duelRelation } from "@/backend/challenges/duels.js";
 import PublicProfile from "@/frontend/features/people/PublicProfile";
+import { titled } from "@/frontend/site/title";
 
 export async function generateMetadata({ params }) {
   const { username } = await params;
   const auth = await getAuth();
   const found = auth ? await getPublicProfile(auth.user, username) : null;
-  return { title: found ? `Soki · ${found.profile.displayName}` : "Soki · Profile", robots: { index: false } };
+  return { title: titled(found?.profile.displayName), robots: { index: false } };
 }
 
 export default async function UserPage({ params }) {

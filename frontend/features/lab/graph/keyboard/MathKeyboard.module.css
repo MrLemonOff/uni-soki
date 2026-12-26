@@ -247,3 +247,41 @@
     display: none;
   }
 }
+
+.key {
+  position: relative;
+}
+
+.key kbd {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 4px;
+  color: var(--md-sys-color-on-surface-variant);
+  font: 500 8.5px/1 system-ui, sans-serif;
+  opacity: 0.6;
+}
+
+.kb[data-held] .key kbd {
+  color: var(--md-sys-color-primary);
+  font-weight: 800;
+  opacity: 1;
+}
+
+.kb[data-held] .grid .key {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 12%, var(--md-sys-color-surface));
+}
+
+.hold {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.kb[data-held] .hold {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}

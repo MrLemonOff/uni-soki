@@ -111,3 +111,14 @@ export function savePlanner(userId, body) {
 export function deletePlanner(userId) {
   return mutate(STORE, (rows) => ({ rows: rows.filter((r) => r.userId !== userId), result: true }));
 }
+
+export function addCountdown(userId, shared) {
+  return mutate(STORE, (rows) => {
+    const row = rows.find((r) => r.userId === userId) ?? { userId, ...cleanPlanner({}) };
+    const countdowns = row.countdowns ?? [];
+    if (countdowns.some((c) => c.kind === "date" && c.title === shared.title && c.target === shared.target)) return { rows: null, result: { ok: true, had: true } };
+    if (countdowns.length >= MAX_COUNTDOWNS) return { rows: null, result: { error: "full" } };
+    const next = { ...row, countdowns: [cleanCountdown({ ...shared, kind: "date" }), ...countdowns], updatedAt: new Date().toISOString() };
+    return { rows: [...rows.filter((r) => r.userId !== userId), next], result: { ok: true } };
+  });
+}

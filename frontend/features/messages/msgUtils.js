@@ -1,3 +1,4 @@
+import { isSitePath } from "../embeds/links";
 import { useSyncExternalStore } from "react";
 
 const noop = () => () => {};
@@ -100,7 +101,7 @@ export function lastPreview(conv, t, locale) {
   const last = conv.last;
   if (!last) return t("messages.noMessages");
   if (last.sys) return sysText(last.sys, t, locale);
-  const body = last.deleted ? t("messages.deleted") : plainPreview(last.text) || (last.image ? t("messages.photo") : attachLabel(last.attach, t));
+  const body = last.deleted ? t("messages.deleted") : (isSitePath(last.text) ? t("embed.preview") : plainPreview(last.text)) || (last.image ? t("messages.photo") : attachLabel(last.attach, t));
   if (last.deleted) return body;
   if (last.mine) return t("messages.youPrefix", { text: body });
   if (conv.kind === "group" && last.by) return t("messages.byPrefix", { name: last.by, text: body });

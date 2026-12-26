@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { plain } from "./plain.js";
 
 const DIR = process.env.ARENA_DATA || path.join(process.cwd(), "data", "razzia");
 const owner = (userId) => `soki-${userId}`;
@@ -130,4 +131,17 @@ export async function syncDiscoverQuizzes(userId, wanted) {
     await fs.writeFile(path.join(dir, `${id}.json`), JSON.stringify(body, null, 2));
     owned += 1;
   }
+}
+
+export async function addArenaQuiz(userId, itemId, title, list) {
+  const questions = list
+    .map((q) => ({ q: plain(q.q), choices: q.choices.map(plain), answer: q.answer, explain: plain(q.why ?? "") || undefined }))
+    .filter((q) => q.q && q.choices.every(Boolean) && new Set(q.choices).size === q.choices.length)
+    .map(toArenaQuestion);
+  if (questions.length < 5) return 0;
+  const dir = path.join(DIR, "quizz");
+  await fs.mkdir(dir, { recursive: true });
+  const id = `${prefix(userId)}q-${itemId}`;
+  await fs.writeFile(path.join(dir, `${id}.json`), JSON.stringify({ id, ownerId: owner(userId), gameMode: "quiz", subject: title, questions }, null, 2));
+  return questions.length;
 }

@@ -10,13 +10,21 @@ import { riseItem, spring, stagger } from "../../motion/springs";
 import { localDay } from "../../lib/useScreenTime";
 import Button from "../../components/Button";
 import Icon from "../../components/Icon";
-import Avatar from "../../components/Avatar";
 import StreakRestore from "../../components/StreakRestore";
 import SokiMascot from "../../mascot/SokiMascot";
 import { ProgressRing, SubjectBadge } from "../courses/parts";
+import FriendsNow from "./FriendsNow";
 import styles from "./Home.module.css";
 
-export default function HomeScreen({ stats, subjects = [], next, friends = [] }) {
+const QUICK = [
+  { key: "together", href: "/together", icon: "groups", name: "nav.together", color: "#2f6fd6" },
+  { key: "tds", href: "/tds", icon: "exam", name: "nav.tds", color: "#ec4899" },
+  { key: "finals", href: "/finals", icon: "history", name: "nav.finals", color: "#7c5cd6" },
+  { key: "editor", href: "/lab/programmation", icon: "code", name: "lab.editor", color: "#1f9a78" },
+  { key: "ai", href: "/soki-ai", icon: "sparkle", name: "nav.sokiAi", color: "#d946ef" },
+];
+
+export default function HomeScreen({ stats, subjects = [], next, friends = [], questions = 0 }) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const [today, setToday] = useState(null);
@@ -42,7 +50,6 @@ export default function HomeScreen({ stats, subjects = [], next, friends = [] })
   ];
   const near = useNear();
   const nearby = new Set(near.peers.map((p) => p.username));
-  const online = friends.filter((f) => f.online || nearby.has(f.username));
 
   return (
     <motion.div className={styles.page} initial="initial" animate="animate" variants={stagger(0.07, 0.05)}>
@@ -56,8 +63,11 @@ export default function HomeScreen({ stats, subjects = [], next, friends = [] })
           <p className={`body-large muted ${styles.subtitle}`}>{t("home.subtitle")}</p>
           <div className={styles.buttons}>
             <Button onClick={() => router.push(next ? `/courses/${next.course}/${next.lesson}` : "/courses")}>
-              {t("home.start")}
+              {t(next?.resume ? "home.resume" : "home.start")}
               <Icon name="arrowForward" size={20} flipRtl />
+            </Button>
+            <Button variant="tonal" icon="history" data-part="finals" onClick={() => router.push("/finals")}>
+              {t("home.takeFinal")}
             </Button>
           </div>
         </div>
@@ -66,9 +76,25 @@ export default function HomeScreen({ stats, subjects = [], next, friends = [] })
         </motion.div>
       </motion.section>
 
+      <motion.section variants={riseItem}>
+        <div className={styles.quick}>
+          {QUICK.map((q) => (
+            <Link key={q.key} href={q.href} data-part={q.key === "editor" ? "lab" : q.key} className={styles.quickItem} style={{ "--h": q.color }}>
+              <span className={styles.quickIcon}>
+                <Icon name={q.icon} size={24} />
+              </span>
+              <span className={styles.rowText}>
+                <span className="title-small">{t(q.name)}</span>
+                <span className="body-small muted">{t(`home.tiles.${q.key}`, { n: questions })}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </motion.section>
+
       <motion.section className={styles.board} variants={riseItem} aria-label={t("home.stats.title")}>
         {streaks.map((s) => (
-          <Link key={s.key} href={s.href} className={`${styles.card} ${styles[s.key]}`}>
+          <Link key={s.key} href={s.href} data-part={s.key === "daily" ? "challenges" : undefined} className={`${styles.card} ${styles[s.key]}`}>
             <span className={styles.cardHead}>
               <span className={styles.chip}>
                 <Icon name={s.icon} size={22} />
@@ -127,25 +153,6 @@ export default function HomeScreen({ stats, subjects = [], next, friends = [] })
         </motion.section>
       )}
 
-      {next && (
-        <motion.section variants={riseItem}>
-          <Link href={`/courses/${next.course}/${next.lesson}`} className={styles.next}>
-            <span className={styles.play}>
-              <Icon name="play" size={24} flipRtl />
-            </span>
-            <span className={styles.rowText}>
-              <span className={styles.nextKicker}>
-                {next.resume ? t("courses.continueTitle") : t("courses.startTitle")} · {t(`courses.subjects.${next.subject}`)}
-              </span>
-              <span className="title-medium" lang={next.lang} dir="auto">
-                {next.title}
-              </span>
-            </span>
-            <Icon name="arrowForward" size={22} flipRtl />
-          </Link>
-        </motion.section>
-      )}
-
       {subjects.length > 0 && (
         <motion.section variants={riseItem}>
           <h2 className={styles.heading}>{t("home.subjects")}</h2>
@@ -165,47 +172,9 @@ export default function HomeScreen({ stats, subjects = [], next, friends = [] })
         </motion.section>
       )}
 
-      {online.length > 0 && (
-        <motion.section variants={riseItem}>
-          <h2 className={styles.heading}>{t("home.friends.online")}</h2>
-          <div className={styles.online}>
-            {online.map((f) => (
-              <Link key={f.username} href={`/u/${f.username}`} className={styles.onlineItem}>
-                <span className={styles.face} data-online data-near={nearby.has(f.username) || undefined}>
-                  <Avatar avatar={f.avatar} name={f.displayName} size={64} alt="" />
-                </span>
-                <span className="title-small" dir="auto">
-                  {f.displayName}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </motion.section>
-      )}
-
       <motion.section variants={riseItem}>
         <h2 className={styles.heading}>{t("home.friends.title")}</h2>
-        {friends.length === 0 ? (
-          <p className={`body-medium muted ${styles.empty}`}>
-            {t("home.friends.empty")} <Link href="/messages">{t("nav.messages")}</Link>
-          </p>
-        ) : (
-          <div className={styles.friends}>
-            {friends.map((f) => (
-              <Link key={f.username} href={`/u/${f.username}`} className={styles.friend}>
-                <span className={styles.face} data-online={f.online || undefined} data-near={nearby.has(f.username) || undefined}>
-                  <Avatar avatar={f.avatar} name={f.displayName} size={44} alt="" />
-                </span>
-                <span className={styles.rowText}>
-                  <span className="title-small" dir="auto">
-                    {f.displayName}
-                  </span>
-                  <span className="body-small muted">{f.online ? t("home.friends.now") : <bdi dir="ltr">@{f.username}</bdi>}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        )}
+        <FriendsNow initial={friends} nearby={nearby} />
       </motion.section>
     </motion.div>
   );

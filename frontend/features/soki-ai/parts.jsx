@@ -7,7 +7,9 @@ import { useToast } from "../../components/Providers";
 import { spring } from "../../motion/springs";
 import Icon from "../../components/Icon";
 import MoreMenu from "../../components/MoreMenu";
-import Markdown from "./Markdown";
+import Markdown, { Inline } from "./Markdown";
+import { splitQuote } from "./aiWindow";
+import win from "./AiWindow.module.css";
 import { dayGroup } from "./aiUtils";
 import styles from "./SokiAi.module.css";
 
@@ -113,7 +115,7 @@ function CopyButton({ text }) {
 
 export function useCodeLabels() {
   const { t } = useI18n();
-  return useMemo(() => ({ copy: t("courses.blocks.copy"), copied: t("courses.blocks.copied"), langs: t("courses.blocks.langs") }), [t]);
+  return useMemo(() => ({ copy: t("courses.blocks.copy"), copied: t("courses.blocks.copied"), openCode: t("courses.blocks.openCode"), langs: t("courses.blocks.langs") }), [t]);
 }
 
 export function UserMessage({ message, animate }) {
@@ -131,7 +133,17 @@ export function UserMessage({ message, animate }) {
       )}
       {message.text && (
         <div className={styles.userBubble} dir="auto">
-          {message.text}
+          {splitQuote(message.text).map((p, i) =>
+            p.quote ? (
+              <blockquote key={i} className={win.quote}>
+                <Inline text={p.text} plain />
+              </blockquote>
+            ) : (
+              <span key={i} className={win.said}>
+                <Inline text={p.text} plain />
+              </span>
+            ),
+          )}
         </div>
       )}
     </motion.div>

@@ -1,4 +1,3 @@
-import reels from "./lessons/nombres-reels.js";
 import suites from "./lessons/suites-numeriques.js";
 import cauchy from "./lessons/suites-recurrentes-cauchy.js";
 import limites from "./lessons/limites-continuite.js";
@@ -7,7 +6,6 @@ import dl from "./lessons/developpements-limites.js";
 
 export default {
   chapters: [
-    { id: "reels", title: "Nombres réels", lessons: [{ id: "nombres-reels", title: "Les nombres réels : sup, inf, Archimède", minutes: 40 }] },
     {
       id: "suites",
       title: "Suites numériques",
@@ -27,7 +25,6 @@ export default {
     },
   ],
   content: {
-    "nombres-reels": reels,
     "suites-numeriques": suites,
     "suites-recurrentes-cauchy": cauchy,
     "limites-continuite": limites,

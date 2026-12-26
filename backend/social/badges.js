@@ -9,7 +9,7 @@ const DAY_MS = 86_400_000;
 
 export const BADGES = [
   { id: "streak", icon: "flame", group: "study", needs: "streak", goals: [7, 30, 100] },
-  { id: "lessons", icon: "book", group: "study", goals: [10, 50, 150] },
+  { id: "lessons", icon: "book", group: "study", goals: [5, 15, 29] },
   { id: "practice", icon: "target", group: "study", goals: [100, 500, 2000] },
   { id: "daily", icon: "bolt", group: "challenges", goals: [5, 20, 60] },
   { id: "perfect", icon: "star", group: "challenges", goals: [1, 5, 15] },

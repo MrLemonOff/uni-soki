@@ -10,6 +10,8 @@ import Button from "../../components/Button";
 import Icon from "../../components/Icon";
 import MoreMenu from "../../components/MoreMenu";
 import SokiMascot from "../../mascot/SokiMascot";
+import { useVisit } from "../../live/LiveProvider";
+import { placeText } from "../../live/where";
 import { useInbox } from "./MessagesLayout";
 import { Confirm } from "./parts";
 import { errorKey, friendErrorKey } from "./msgUtils";
@@ -53,6 +55,7 @@ export default function FriendsView() {
   const toast = useToast();
   const router = useRouter();
   const inbox = useInbox();
+  const { visit } = useVisit();
   const data = inbox?.friends ?? { friends: [], incoming: [], outgoing: [] };
   const [tab, setTab] = useState("online");
   const [query, setQuery] = useState("");
@@ -196,7 +199,8 @@ export default function FriendsView() {
                 list
                   .filter((r) => match(r.user))
                   .map((r) => (
-                    <Person key={r.id} user={r.user} online={r.online} sub={t(r.online ? "chat.status.online" : "chat.status.offline")}>
+                    <Person key={r.id} user={r.user} online={r.online} sub={r.online ? placeText(t, r.place) ?? t("chat.status.online") : t("chat.status.offline")}>
+                      {r.joinable && <RoundButton icon="visibility" label={t("live.joinTitle", { name: r.user.displayName })} onClick={() => visit(r.user.username)} />}
                       <RoundButton icon="chat" label={t("chat.friends.message")} onClick={() => open(r)} />
                       <MoreMenu
                         label={t("messages.actions.more")}

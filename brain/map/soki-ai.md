@@ -1,43 +1,51 @@
 # soki-ai
 
-Uses: admin, auth, challenges, components, core, courses, i18n, site, social
+Uses: admin, auth, challenges, components, core, courses, embeds, i18n, site, social
 
-- `app/(app)/soki-ai/page.jsx` (37) metadata:10 SokiAiPage:12
+- `app/(app)/soki-ai/page.jsx` (38) generateMetadata:11 SokiAiPage:13
+- `app/(app)/soki-ai/s/[id]/page.jsx` (17) generateMetadata:7 SharedChatPage:9
 - `app/api/ai/conversations/[id]/messages/route.js` (39) POST /api/ai/conversations/[id]/messages
 - `app/api/ai/conversations/[id]/regenerate/route.js` (25) POST /api/ai/conversations/[id]/regenerate
 - `app/api/ai/conversations/[id]/route.js` (32) GET/PATCH/DELETE /api/ai/conversations/[id]
 - `app/api/ai/conversations/route.js` (26) GET/POST/DELETE /api/ai/conversations
 - `app/api/ai/images/[conversationId]/[imageId]/route.js` (19) GET /api/ai/images/[conversationId]/[imageId]
-- `app/api/ai/keys/route.js` (31) GET/PUT/DELETE /api/ai/keys
+- `app/api/ai/keys/route.js` (30) GET/PUT/DELETE /api/ai/keys
 - `app/api/ai/keys/test/route.js` (23) POST /api/ai/keys/test
 - `app/api/ai/lesson/route.js` (14) GET /api/ai/lesson
+- `app/api/ai/share/[id]/route.js` (13) POST /api/ai/share/[id]
+- `app/api/ai/share/route.js` (20) POST/DELETE /api/ai/share
 - `app/api/ai/status/route.js` (10) GET /api/ai/status
-- `backend/ai/access.js` (61) cleanChoice:10 accessFor:28 modelStates:42 aiStatus:56
+- `backend/ai/access.js` (55) cleanChoice:7 accessFor:25 modelStates:37 aiStatus:50
 - `backend/ai/board/lessonSearch.js` (96) isChat:8 tokens:12 findLessons:41 lessonBlock:83
 - `backend/ai/board/prompt.js` (149) BOARD_PROMPT:138 BOARD_EXAMPLES:148
 - `backend/ai/board/reply.js` (157) cleanBoard:25 boardReply:83
 - `backend/ai/board/steps.js` (352) MAX_STEPS:3 BOARD_TOOL:16 createNormalizer:263 createExtractor:301
 - `backend/ai/boardChat.js` (55) readChat:8 startTurn:23 endTurn:27 clearChat:31 deleteBoardChats:45 deleteUserBoardChats:47 exportBoardChats:49 | data: boardTutor
-- `backend/ai/chat.js` (95) replyStream:31
-- `backend/ai/claude.js` (121) DEFAULT_MODEL:1 HISTORY_LIMIT:2 IMAGE_WINDOW:3 LESSON_CHARS:4 SYSTEM_PROMPT:8 trackLabel:63 aiModel:65 serverKey:67 +5
+- `backend/ai/chat.js` (118) replyStream:53
+- `backend/ai/claude.js` (123) HISTORY_LIMIT:1 IMAGE_WINDOW:2 LESSON_CHARS:3 SYSTEM_PROMPT:5 trackLabel:69 buildContext:71 selectHistory:86 withImages:116
 - `backend/ai/keys.js` (82) cleanKey:34 listKeys:39 readKey:44 saveKey:59 removeKey:69 deleteUserKeys:76 | data: aiKeys
 - `backend/ai/lessons.js` (86) cleanLessonRef:15 compactLesson:29 lessonContext:70 lessonInfo:76 lessonView:81
-- `backend/ai/providers/anthropic.js` (94) request:22 testRequest:43 classify:51 translator:57
+- `backend/ai/library.js` (134) fold:8 words:12 searchLessons:72 bestLesson:101 wantsLesson:117 isRef:123 lessonList:125
 - `backend/ai/providers/compat.js` (78) compatible:13
 - `backend/ai/providers/google.js` (76) request:15 testRequest:21 classify:29 translator:36
 - `backend/ai/providers/http.js` (67) endpoint:3 isAbort:10 openRequest:37 classifyCommon:58
-- `backend/ai/providers/index.js` (95) streamModel:20 testKey:88
-- `backend/ai/providers/models.js` (38) PROVIDER_INFO:1 PROVIDERS:9 MODELS:11 CATALOG:31 ALIASES:33 TEST_MODELS:35 DEFAULT_CHOICE:37
-- `backend/ai/providers/openai.js` (78) request:15 testRequest:24 classify:28 translator:33
+- `backend/ai/providers/index.js` (91) streamModel:16 testKey:84
+- `backend/ai/providers/models.js` (27) PROVIDER_INFO:1 PROVIDERS:7 MODELS:9 CATALOG:20 ALIASES:22 TEST_MODELS:24 DEFAULT_CHOICE:26
+- `backend/ai/shares.js` (50) shareChat:11 keepShared:25 unshareChat:31 sharedChat:36 deleteUserShares:45 exportUserShares:49 | data: aishares,users
 - `backend/ai/sse.js` (59) createSseParser:24
-- `backend/ai/store.js` (336) LIMITS:20 dailyLimit:31 isConvId:36 isImageId:37 claimStream:42 releaseStream:48 titleFrom:56 publicMessage:71 +23 | data: aiConversations,aiUsage
+- `backend/ai/store.js` (352) LIMITS:20 dailyLimit:31 isConvId:36 isImageId:37 claimStream:42 releaseStream:48 titleFrom:56 publicMessage:72 +24 | data: aiConversations,aiUsage
 - `frontend/features/soki-ai/aiUtils.js` (97) LIMITS:1 IMAGE_TYPES:3 prepareImage:28 dayGroup:60 readNdjson:69
+- `frontend/features/soki-ai/aiWindow.js` (38) lessonRefOf:3 openAi:8 onAiOpen:12 quoted:18 splitQuote:26
+- `frontend/features/soki-ai/AiWindow.jsx` (350) AiWindow:84
 - `frontend/features/soki-ai/Composer.jsx` (113) Composer:22
 - `frontend/features/soki-ai/KeyDialog.jsx` (133) KeyDialog:16
 - `frontend/features/soki-ai/LessonPanel.jsx` (82) LessonPanel:20
-- `frontend/features/soki-ai/Markdown.jsx` (428) parseMarkdown:66 Inline:225
+- `frontend/features/soki-ai/Markdown.jsx` (448) parseMarkdown:70 Inline:235
 - `frontend/features/soki-ai/ModelPicker.jsx` (121) ModelPicker:17
-- `frontend/features/soki-ai/parts.jsx` (209) ConversationList:16 TypingDots:82 useCodeLabels:114 UserMessage:119 AssistantMessage:141 FAIL_KEYS:189 FailureRow:191
-- `frontend/features/soki-ai/SokiAiScreen.jsx` (649) SokiAiScreen:31
+- `frontend/features/soki-ai/parts.jsx` (221) ConversationList:18 TypingDots:84 useCodeLabels:116 UserMessage:121 AssistantMessage:153 FAIL_KEYS:201 FailureRow:203
+- `frontend/features/soki-ai/pen.js` (101) rangeOf:32 textOf:63 paint:96
+- `frontend/features/soki-ai/SharedChat.jsx` (56) SharedChat:16
+- `frontend/features/soki-ai/SokiAiScreen.jsx` (670) SokiAiScreen:32
 - `frontend/features/soki-ai/UsageMeter.jsx` (87) UsageMeter:13
+- `frontend/features/soki-ai/useAiChat.js` (132) useAiChat:9
 - `frontend/features/soki-ai/useModel.js` (28) useModel:8

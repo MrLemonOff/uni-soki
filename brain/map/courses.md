@@ -1,36 +1,42 @@
 # courses
 
-Uses: auth, components, core, i18n, lab, learn, offline, whiteboard
+Uses: auth, challenges, components, core, embeds, i18n, lab, learn, live, offline, site, soki-ai, tds, whiteboard
 
-- `app/(app)/courses/[course]/[lesson]/page.jsx` (21) generateMetadata:7 CourseLessonPage:13
-- `app/(app)/courses/[course]/page.jsx` (16) metadata:6 CoursePage:8
-- `app/(app)/courses/page.jsx` (15) metadata:6 CoursesPage:8
+- `app/(app)/courses/[course]/[lesson]/page.jsx` (22) generateMetadata:8 CourseLessonPage:14
+- `app/(app)/courses/[course]/page.jsx` (20) generateMetadata:9 CoursePage:11
+- `app/(app)/courses/page.jsx` (16) generateMetadata:7 CoursesPage:9
 - `app/api/courses/lessons/route.js` (25) POST /api/courses/lessons
 - `app/api/courses/print/route.js` (53) GET /api/courses/print
 - `app/api/courses/quiz/route.js` (15) POST /api/courses/quiz
 - `app/api/courses/route.js` (10) GET /api/courses
 - `app/api/courses/track/route.js` (13) PUT /api/courses/track
-- `backend/courses/catalog.js` (120) SUBJECTS:9 RAW_COURSES:20 TRACKS:29 OPEN_TRACKS:31 validQuiz:33 validExercises:38 validAnimation:43 trackHasQuiz:45 +9
+- `backend/courses/catalog.js` (121) SUBJECTS:10 RAW_COURSES:21 TRACKS:30 OPEN_TRACKS:32 validQuiz:34 validExercises:39 validAnimation:44 trackHasQuiz:46 +9
+- `backend/courses/easy.js` (33) easyList:17 findEasy:26
+- `backend/courses/exercises.js` (27) withMore:23
+- `backend/courses/finals.js` (108) finalList:79 findFinal:99 finalFile:101
+- `backend/courses/finals/pages.js` (24) 
 - `backend/courses/media.js` (30) IMAGE_FILE:1 VIDEO_ID:2 ICON_SUBJECTS:3 youtubeId:5 imageUrl:23 iconUrl:25
 - `backend/courses/print/document.js` (45) PRINT_MODES:13 PRINT_CORRECTIONS:14 PRINT_LANGS:15 printHtml:19
 - `backend/courses/print/labels.js` (94) LABELS:1 LETTERS:90
 - `backend/courses/print/markup.js` (168) esc:5 inline:17 parseBody:63 groupSections:129 splitQuestion:151
 - `backend/courses/print/pdf.js` (68) chromePath:20 publicBase:22 htmlToPdf:42
-- `backend/courses/print/render.js` (233) lessonPart:70 buildDocument:175
-- `backend/courses/progress.js` (347) getTrackChoice:8 setTrack:14 openLesson:22 PARTS:34 sectionCount:38 setLessonComplete:57 setLessonPart:73 setLessonSection:100 +11
-- `backend/courses/tds.js` (20) tdList:11 findSheet:13
+- `backend/courses/print/render.js` (243) lessonPart:70 buildDocument:185
+- `backend/courses/progress.js` (349) getTrackChoice:9 setTrack:15 openLesson:23 PARTS:35 sectionCount:39 setLessonComplete:58 setLessonPart:74 setLessonSection:101 +11
+- `backend/courses/quizMaker.js` (723) canMake:703 makeQuestions:705
+- `backend/courses/quizzes.js` (71) QUIZ_SIZE:11 quizList:68 findQuiz:69 isQuiz:70
+- `backend/courses/tds.js` (135) tdList:81 shuffler:91 findSheet:127 rawSheet:134
 - `frontend/features/courses/Animation.jsx` (36) Animation:9
 - `frontend/features/courses/areas.js` (12) COURSES_AREA:1
-- `frontend/features/courses/CourseLesson.jsx` (478) CourseLesson:60 SheetExercises:423
+- `frontend/features/courses/CourseLesson.jsx` (507) CourseLesson:67
 - `frontend/features/courses/CoursesHome.jsx` (207) CoursesHome:19
 - `frontend/features/courses/deck/engine.js` (503) W:3 H:4 clamp:8 lerp:9 easeOut:10 easeIO:11 easeBack:15 at:20 +7
 - `frontend/features/courses/DownloadPdf.jsx` (172) ShareLesson:28 ToBoard:42 DownloadPdf:74
 - `frontend/features/courses/highlight.js` (71) CODE_LANGS:1 CODE_NAMES:3 codeLang:7 highlight:49
 - `frontend/features/courses/Inline.jsx` (25) Inline:7
 - `frontend/features/courses/lessonBoard.js` (225) plain:91 lessonElements:140
-- `frontend/features/courses/LessonPage.jsx` (354) LessonPage:21 useActiveSection:229 Quiz:249
-- `frontend/features/courses/parts.jsx` (535) ProgressRing:15 SubjectBadge:46 StreakChip:70 Bar:79 ChoiceQuestion:87 parseBody:133 CodeBlock:288 sectionsOf:376 +1
-- `frontend/features/courses/SubjectPage.jsx` (249) SubjectPage:19
+- `frontend/features/courses/LessonPage.jsx` (355) LessonPage:22 useActiveSection:230 Quiz:250
+- `frontend/features/courses/parts.jsx` (545) ProgressRing:17 SubjectBadge:48 StreakChip:72 Bar:81 ChoiceQuestion:89 parseBody:135 CodeBlock:290 sectionsOf:386 +1
+- `frontend/features/courses/SubjectPage.jsx` (268) SubjectPage:20
 - `frontend/features/courses/Tex.jsx` (11) Tex:7
 - `frontend/features/courses/TrackPicker.jsx` (81) TrackPicker:15
 - `frontend/features/courses/Widgets.jsx` (36) TrueFalse:9

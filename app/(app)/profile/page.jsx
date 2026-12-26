@@ -4,8 +4,9 @@ import { getScreenTime } from "@/backend/activity/screenTime.js";
 import { getStreak } from "@/backend/activity/studyDays.js";
 import { countCompletedLessons } from "@/backend/courses/progress.js";
 import ProfileScreen from "@/frontend/features/profile/ProfileScreen";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Profile" };
+export const generateMetadata = pageTitle("nav.profile");
 
 export default async function ProfilePage() {
   const user = await getCurrentUser();

@@ -7,6 +7,7 @@ import Icon from "../../../../components/Icon";
 import { spring } from "../../../../motion/springs";
 import { ABC_ROWS, MATH_TABS } from "./mathKeys";
 import { suggestKeys } from "./suggest";
+import useHoldKeys from "../../../tds/useHoldKeys";
 import styles from "./MathKeyboard.module.css";
 
 let loading = null;
@@ -120,6 +121,15 @@ export function Keyboard({ target, collapsed, setCollapsed, onClose, t, tabs = M
   const isSuggest = tab === "suggest";
   const current = isSuggest ? { rows: suggested } : tabs.find((x) => x.id === tab);
   const isAbc = tab === "abc";
+  const pages = [...(suggest ? ["suggest"] : []), ...tabs.map((x) => x.id)];
+  const hold = useHoldKeys(
+    (row, col) => {
+      const k = (isAbc ? ABC_ROWS : current.rows)[row]?.[col];
+      if (k && !collapsed) press(k);
+    },
+    () => setTab(pages[(pages.indexOf(tab) + 1) % pages.length]),
+    mode !== "text",
+  );
 
   const Shell = inline ? "div" : motion.div;
   const motionProps = inline ? {} : { initial: { y: "100%", opacity: 0 }, animate: { y: 0, opacity: 1 }, exit: { y: "100%", opacity: 0 }, transition: spring.ios };
@@ -128,6 +138,7 @@ export function Keyboard({ target, collapsed, setCollapsed, onClose, t, tabs = M
       className={styles.kb}
       data-inline={inline || undefined}
       data-collapsed={collapsed || undefined}
+      data-held={hold.held || undefined}
       onPointerDown={keep}
       onMouseDown={keep}
       {...motionProps}
@@ -152,6 +163,11 @@ export function Keyboard({ target, collapsed, setCollapsed, onClose, t, tabs = M
             <span className={styles.plain}>abc</span>
           </button>
         </div>
+        {hold.pc && !collapsed && (
+          <span className={styles.hold} title={t("exams.kb.hold")}>
+            {t("exams.kb.holdShort")}
+          </span>
+        )}
         {!inline && (
         <button type="button" className={styles.icon} onClick={() => setCollapsed(!collapsed)} aria-label={t(collapsed ? "exams.kb.expand" : "exams.kb.collapse")} title={t(collapsed ? "exams.kb.expand" : "exams.kb.collapse")}>
           <Icon name={collapsed ? "expandLess" : "expand"} size={22} />
@@ -174,9 +190,10 @@ export function Keyboard({ target, collapsed, setCollapsed, onClose, t, tabs = M
                         <Icon name="arrowUp" size={18} />
                       </button>
                     )}
-                    {row.map((k) => (
+                    {row.map((k, j) => (
                       <button key={k.label} type="button" className={styles.key} onClick={() => press(k)}>
                         <span className={styles.plain}>{shift ? k.label.toUpperCase() : k.label}</span>
+                        {hold.nameOf(i, j) && <kbd>{hold.nameOf(i, j)}</kbd>}
                       </button>
                     ))}
                     {i === 2 && (
@@ -191,6 +208,7 @@ export function Keyboard({ target, collapsed, setCollapsed, onClose, t, tabs = M
                     {row.map((k, j) => (
                       <button key={j} type="button" className={styles.key} data-tone={k.tone} onClick={() => press(k)}>
                         <KeyLabel k={k} />
+                        {hold.nameOf(i, j) && <kbd>{hold.nameOf(i, j)}</kbd>}
                       </button>
                     ))}
                   </div>

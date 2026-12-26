@@ -18,6 +18,10 @@ import { deleteUserKeys } from "../ai/keys.js";
 import { deleteUserBoardChats } from "../ai/boardChat.js";
 import { deleteUserArena } from "../arena/data.js";
 import { deleteUserPush } from "../notifications/webpush.js";
+import { deleteUserRooms } from "../together/rooms.js";
+import { deleteUserCode } from "../live/code.js";
+import { deleteUserShares } from "../ai/shares.js";
+import { deleteQuizScores } from "../arena/quizScores.js";
 
 export async function deleteAccount(user) {
   await deleteUserPush(user.id);
@@ -39,5 +43,9 @@ export async function deleteAccount(user) {
   await deleteUserKeys(user.id);
   await deleteUserBoardChats(user.id);
   await deleteUserArena(user.id);
+  await deleteUserRooms(user.id);
+  await deleteUserCode(user.id);
+  await deleteUserShares(user.id);
+  await deleteQuizScores(user.id);
   await deleteUploadFile(user.avatar);
 }

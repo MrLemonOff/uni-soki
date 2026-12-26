@@ -7,12 +7,14 @@ import { deleteStudyHistory } from "../auth/studyHistory.js";
 import { defaultChoice, deleteUploadFile, randomDefault } from "../auth/avatars.js";
 import { normalizeProfilePatch, normalizeStudy } from "../auth/validation.js";
 import { validStudy } from "../auth/filieres.js";
-import { deleteStudyDays, getStreak } from "../activity/studyDays.js";
+import { deleteStudyDays } from "../activity/studyDays.js";
 import { deleteCourseProgress } from "../courses/progress.js";
 import { deleteChallengeData } from "../challenges/challenges.js";
 import { deleteBoard } from "../boards/boards.js";
 import { isAdminName } from "./admins.js";
 import { logAction, readLog, getSite } from "./site.js";
+import { glance, portrait } from "./people.js";
+import { isLive } from "../live/hub.js";
 
 const PAGE = 31;
 const DAY = 86_400_000;
@@ -58,6 +60,7 @@ const USER_FILTERS = Object.freeze({
   new: (u) => u.createdAt >= new Date(Date.now() - 7 * DAY).toISOString(),
   blocked: (u) => Boolean(u.blocked),
   admins: (u) => isAdminName(u.username),
+  online: (u) => isLive(u.id),
 });
 
 export async function listUsers(query = "", page = 0, filter = "all") {
@@ -69,15 +72,14 @@ export async function listUsers(query = "", page = 0, filter = "all") {
     .filter((u) => !q || [u.username, u.displayName].some((v) => String(v ?? "").toLowerCase().includes(q)))
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   const from = Math.max(0, Number(page) || 0) * PAGE;
-  return { users: found.slice(from, from + PAGE).map(row), total: found.length, more: from + PAGE < found.length };
+  const shown = found.slice(from, from + PAGE);
+  const extra = await glance(shown.map((u) => u.id));
+  return { users: shown.map((u) => ({ ...row(u), ...extra.get(u.id) })), total: found.length, more: from + PAGE < found.length };
 }
 
 export async function userDetail(id) {
   const user = await findUserById(id);
   if (!user) return null;
-  const names = ["sessions", "boards", "courseProgress"];
-  const [sessions, boards, courses] = await Promise.all(names.map(readAll));
-  const streak = await getStreak(id);
   return {
     ...row(user),
     bio: user.bio ?? "",
@@ -85,12 +87,7 @@ export async function userDetail(id) {
     filiere: user.filiere ?? "",
     free: user.free === true,
     other: user.other === true,
-    counts: {
-      sessions: count(sessions, (s) => s.userId === id),
-      boards: count(boards, (b) => b.userId === id),
-      done: courses.filter((c) => c.userId === id).reduce((n, c) => n + count(Object.values(c.lessons ?? {}), (l) => l.completedAt), 0),
-      streak: streak.current ?? 0,
-    },
+    life: await portrait(id),
   };
 }
 

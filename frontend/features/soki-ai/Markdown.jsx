@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, memo, useMemo } from "react";
+import Link from "next/link";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { plainMath, repairLatex } from "../../lib/mathText";
@@ -8,6 +9,7 @@ import Icon from "../../components/Icon";
 import { CodeBlock } from "../courses/parts";
 import lesson from "../courses/Courses.module.css";
 import styles from "./SokiAi.module.css";
+import win from "./AiWindow.module.css";
 
 const ICONS = new Set(["lightbulb", "info", "warning", "star", "bookmark", "checkCircle", "check", "error", "target", "calculate", "science", "school", "flame", "bolt", "schedule", "help", "book", "trophy", "flag", "pin", "edit", "functions", "quote", "checklist", "timer", "heart", "thumbUp", "explore", "chart", "table", "globe", "eco", "waterDrop", "gavel", "landmark", "calendar", "comment"]);
 const CALLOUTS = { tip: "lightbulb", note: "info", warning: "warning", example: "edit", key: "star", method: "target", remember: "bookmark", result: "checkCircle" };
@@ -63,8 +65,10 @@ function softenMath(raw) {
   return out;
 }
 
+const CARD = /^\s*\[\[(open|lesson):courses:([a-z0-9-]+):([a-z0-9-]+)(?:\|([^\]]*))?\]\]\s*$/;
+
 export function parseMarkdown(src, streaming = false) {
-  const lines = String(src ?? "").replace(/\r\n?/g, "\n").split("\n");
+  const lines = String(src ?? "").replace(/\r\n?/g, "\n").replace(streaming ? /\[\[(?:open|lesson)?[^\]\n]*\]?\]?/g : /(?!)/, "").split("\n");
   const blocks = [];
   let para = null;
   let list = null;
@@ -76,6 +80,12 @@ export function parseMarkdown(src, streaming = false) {
   };
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
+    const card = CARD.exec(line);
+    if (card) {
+      close();
+      blocks.push({ type: "card", href: `/courses/${card[2]}/${card[3]}`, title: card[4] || card[3].replace(/-/g, " ") });
+      continue;
+    }
     const callout = CALLOUT_OPEN.exec(line);
     if (callout && CALLOUTS[callout[1]]) {
       close();
@@ -346,6 +356,16 @@ function Blocks({ blocks, labels, calloutTitles }) {
     switch (b.type) {
       case "h":
         return <Heading key={i} block={b} />;
+      case "card":
+        return (
+          <Link key={i} href={b.href} className={win.card} dir="auto">
+            <span className={win.cardIcon}>
+              <Icon name="book" size={20} />
+            </span>
+            <span className={win.cardText}>{b.title}</span>
+            <Icon name="chevronRight" flipRtl size={20} />
+          </Link>
+        );
       case "hr":
         return <hr key={i} className={styles.mdRule} />;
       case "code":

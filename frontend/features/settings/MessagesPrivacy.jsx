@@ -76,6 +76,26 @@ export default function MessagesPrivacy({ username }) {
               </span>
             </div>
             <div className={styles.row}>
+              <Icon name="place" className={styles.rowIcon} />
+              <span className={styles.rowText}>
+                <span className="title-medium">{t("live.privacy.page")}</span>
+                <span className="body-medium muted">{t("live.privacy.pageSub")}</span>
+              </span>
+              <span className={styles.rowAction}>
+                <Switch checked={prefs.showPage !== false} onChange={(v) => save({ showPage: v })} label={t("live.privacy.page")} />
+              </span>
+            </div>
+            <div className={styles.row}>
+              <Icon name="visibility" className={styles.rowIcon} />
+              <span className={styles.rowText}>
+                <span className="title-medium">{t("live.privacy.join")}</span>
+                <span className="body-medium muted">{t("live.privacy.joinSub")}</span>
+              </span>
+              <span className={styles.rowAction}>
+                <Switch checked={prefs.joinWho !== "nobody"} onChange={(v) => save({ joinWho: v ? "friends" : "nobody" })} label={t("live.privacy.join")} />
+              </span>
+            </div>
+            <div className={styles.row}>
               <Icon name="doneAll" className={styles.rowIcon} />
               <span className={styles.rowText}>
                 <span className="title-medium">{t("messages.privacy.receipts")}</span>

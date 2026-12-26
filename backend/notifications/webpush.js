@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { createCipheriv, createECDH, createPrivateKey, generateKeyPairSync, hkdfSync, randomBytes, sign } from "node:crypto";
 import { mutate, readAll } from "../db/jsonStore.js";
+import { ring } from "./bell.js";
 
 const STORE = "pushSubs";
 const FILE = path.join(process.cwd(), "data", "vapid.json");
@@ -99,6 +100,7 @@ async function liveSubs() {
 export const subscribedUsers = async () => [...new Set((await liveSubs()).map((s) => s.userId))];
 
 export async function sendPush(userId, message) {
+  ring(userId);
   const mine = (await liveSubs()).filter((s) => s.userId === userId);
   const payload = JSON.stringify(message);
   await Promise.all(

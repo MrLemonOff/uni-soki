@@ -2,8 +2,9 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/backend/auth/currentUser.js";
 import { listBoards, listSharedBoards, publicBoard } from "@/backend/boards/boards.js";
 import BoardsScreen from "@/frontend/features/whiteboard/BoardsScreen";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Whiteboard" };
+export const generateMetadata = pageTitle("nav.whiteboard");
 
 export default async function WhiteboardPage() {
   const user = await getCurrentUser();

@@ -1,27 +1,21 @@
+import merge from "./merge";
 import studio from "./studio/en";
+import labs from "./labs/en";
 import adminExtra from "./admin/en";
 import siteExtra from "./site/en";
 import chat from "./chat/en";
 
 const en = {
   studio,
+  labs,
   common: {
     tagline: "Your university study companion",
-    continue: "Continue",
-    skip: "Skip",
-    back: "Back",
     save: "Save",
     saveChanges: "Save changes",
     cancel: "Cancel",
-    saved: "Saved",
     close: "Close",
     logout: "Log out",
-    profile: "Profile",
-    settings: "Settings",
-    home: "Home",
-    or: "or",
     change: "Change",
-    remove: "Remove",
     account: "Account",
     language: "Language",
     showPassword: "Show password",
@@ -41,25 +35,7 @@ const en = {
     copyImageLink: "Copy picture link",
     copyPage: "Copy page link",
     open: "Open",
-    openProfile: "Open profile"
-  },
-  levels: {
-    "1": "1st year Bac",
-    "2": "2nd year Bac",
-    free: "Bac libre",
-    sub1: "Bac 1 · Regional exam",
-    sub2: "Bac 2 · National exam",
-    subfree: "Free candidate · National exam",
-    freeBadge: "Free",
-    other: "Other",
-    subother: "No regional (Jihawi) or national (Watani) exam",
-    otherNote: "No Bac exam"
-  },
-  streams: {
-    science: "Science",
-    literary: "Literary",
-    scienceSub: "Experimental, math, technical sciences...",
-    literarySub: "Literature & humanities",
+    
   },
   login: {
     title: "Welcome back",
@@ -69,59 +45,15 @@ const en = {
     submit: "Log in",
     createAccount: "Create a new account",
   },
-  authCode: {
-    "title": {
-      "signup": "Confirm your email",
-      "login": "Enter your sign-in code",
-      "reset": "Enter the reset code",
-      "enable": "Confirm your email"
-    },
-    "lead": "We sent a 6-digit code to {email}. It works for 10 minutes.",
-    "digit": "Digit {n}",
-    "confirm": "Confirm",
-    "resend": "Send a new code",
-    "resendIn": "Send a new code in {s}s",
-    "resent": "A new code is on its way.",
-    "sendFailed": "We could not send the email. Try again in a moment.",
-    "triesLeft": "{n} tries left",
-    "checkSpam": "Nothing yet? Look in your spam folder.",
-    "back": "Back"
-  },
-  reset: {
-    "link": "Forgot your password?",
-    "title": "Reset your password",
-    "lead": "Enter the email of your account and we will send you a code.",
-    "email": "Email",
-    "send": "Send the code",
-    "newTitle": "Choose a new password",
-    "newPassword": "New password",
-    "save": "Save the password",
-    "done": "Password changed. Log in with your new password.",
-    "back": "Back to log in"
-  },
   signup: {
     haveAccount: "Already have an account?",
     signIn: "Log in",
-    yearTitle: "Which year are you in?",
-    yearSubtitle: "We'll prepare content that fits your level.",
-    groupTitle: "Which field are you in?",
-    groupSubtitle: "Pick the big group first, then your exact filière.",
-    streamTitle: "What's your filière?",
-    streamSubtitle: "Pick the one you study in.",
-    profileTitle: "Tell us about you",
-    profileSubtitle: "This is how your name appears in Soki.",
     displayName: "Display name",
     username: "Username",
     usernameHint: "Lowercase letters, numbers, _ or . only",
-    avatarTitle: "Your profile picture",
-    avatarSubtitle: "Everyone starts with Soki on a lucky colour. You can upload your own photo instead.",
     accountTitle: "Create your account",
-    accountSubtitle: "Last step! You'll use these to log in.",
-    email: "Email",
     password: "Password",
     passwordHint: "At least 8 characters",
-    strength: "Password strength: {level}",
-    strengthLevels: { 1: "weak", 2: "fair", 3: "good", 4: "strong" },
     create: "Create account",
     welcome: "Welcome to Soki, {name}!",
     ready: "Your account is ready. Let's go.", keySubtitle: "You need an activation key from an admin to create an account.", key: "Activation key", keyHint: "SOKI-XXXXX-XXXXX-XXXXX. It works once.",
@@ -148,16 +80,9 @@ const en = {
     title: "Profile picture",
   },
   planner: {
-    subtitle: "Your to-do lists and countdowns, all in one place.",
-    summary: "{open} tasks to do · {today} for today",
-    tabTodo: "To-do",
-    tabCountdowns: "Countdowns",
-    pinned: "Pinned",
     today: "Today",
     tomorrow: "Tomorrow",
     overdue: "Overdue",
-    todayHint: "Everything due today or late, from all your lists",
-    todayEmpty: "Nothing due today. Enjoy!",
     saveError: "Couldn't save your planner. Check your connection.",
     options: "Options",
     pin: "Pin",
@@ -167,10 +92,7 @@ const en = {
     icon: "Icon",
     pinList: "Pin this list",
     pinListHint: "Pinned lists stay at the top.",
-    pinTask: "Pin this task",
-    pinTaskHint: "Pinned tasks stay at the top of the planner.",
     list: {
-      lists: "My lists",
       new: "New list",
       edit: "Edit list",
       delete: "Delete list",
@@ -178,49 +100,22 @@ const en = {
       deleteBody: "\"{name}\" and its {count} tasks will be deleted for good.",
       name: "List name",
       namePh: "Maths, Homework, Revision…",
-      progress: "{done} of {total} done",
       clearDone: "Clear finished tasks",
-      emptyTitle: "No lists yet",
-      emptyBody: "Make a list for a subject, homework or anything you want to get done.",
-      count: "{n} tasks to do"
+      
     },
     task: {
-      quick: "Add a task and press Enter",
-      more: "More options",
       add: "Add",
-      new: "New task",
       edit: "Edit task",
       delete: "Delete",
-      title: "Task",
-      note: "Note",
       due: "Date",
       time: "Time",
-      noDue: "Remove date",
       priority: "Priority",
       repeat: "Repeat",
       repeatHint: "Pick a due date to repeat a task.",
-      list: "List",
-      none: "No tasks here. Add one above.",
-      noneDone: "No finished tasks yet.",
       complete: "Mark as done",
       undo: "Mark as not done",
       repeated: "Done! Next time: {date}",
       deleted: "Task deleted"
-    },
-    filter: {
-      label: "Show",
-      open: "To do",
-      done: "Done",
-      all: "All"
-    },
-    sort: {
-      manual: "Sort: newest first",
-      due: "Sort: by date",
-      priority: "Sort: by priority",
-      by: {
-        due: "Sorted by date",
-        priority: "Sorted by priority"
-      }
     },
     priority: {
       p0: "No priority",
@@ -243,14 +138,9 @@ const en = {
     cd: {
       new: "New",
       done: "Done",
-      short: "{d}d {h}h",
       finished: "\"{name}\" is finished!",
-      emptyTitle: "No countdowns yet",
-      emptyBody: "Count down to a day (like the Bac exam), or start a timer or a cooldown that restarts by itself.",
       newDate: "Countdown to a date",
       newTimer: "Timer or cooldown",
-      newDateHint: "Exam, holiday, birthday…",
-      newTimerHint: "Study session, break…",
       cooldownLabel: "Cooldown · {time}",
       timerLabel: "Timer · {time}",
       drag: "Drag to reorder",
@@ -267,12 +157,8 @@ const en = {
       },
       pause: "Pause",
       again: "Start again",
-      resume: "Resume",
       start: "Start",
       reset: "Reset",
-      autoRestartShort: "Restarts by itself",
-      notifyOn: "Alert on",
-      notifyOff: "Alert off",
       kind: "Type",
       kindDate: "A date",
       kindTimer: "A timer",
@@ -317,26 +203,18 @@ const en = {
     reschedule: "Move all to today",
     later: "Later",
     yesterday: "Yesterday",
-    tasks: "Tasks",
     doneShort: "done today",
     progress: "{done} of {total} done today",
     daysLeft: "{n} days",
-    upcomingSub: "Your next 7 days, then everything after.",
-    pinnedSub: "The tasks and countdowns you keep in front of you.",
     completedSub: "{n} finished tasks",
-    countdownsSub: "Count down to big days, or run timers and cooldowns.",
     todayEmptyTitle: "Nothing planned for today",
     todayEmptyBody: "Add a task above, or press Q anywhere on this page.",
     todayEmptyTouch: "Add your first task above.",
     todayDoneTitle: "All done for today",
     todayDoneBody: "You finished everything you planned. Nice work.",
     completedToday: "Completed today",
-    pinnedEmptyTitle: "Nothing pinned yet",
-    pinnedEmptyBody: "Pin a task or a countdown to keep it here and on top of your lists.",
     completedEmptyTitle: "No finished tasks yet",
     completedEmptyBody: "Tasks you tick off show up here, grouped by day.",
-    listEmptyTitle: "This list is empty",
-    listEmptyBody: "Add your first task above.",
     clearAll: "Clear all",
     clearAllTitle: "Delete all finished tasks?",
     clearAllBody: "{n} finished tasks will be deleted for good.",
@@ -358,18 +236,14 @@ const en = {
     quick: {
       title: "Task name",
       note: "Description",
-      hint: "Tip: type \"tomorrow\" or \"p1\" in the name."
+      
     },
     panel: {
       subtasks: "Subtasks",
       addSubtask: "Add a subtask",
       created: "Created {date}"
-    },
-    sortShort: {
-      manual: "Newest first",
-      due: "By date",
-      priority: "By priority"
-    }
+    }, share: { menu: "Send to a friend", added: "Added to your planner", had: "It is already in your planner", failed: "Could not add it. Try again." },
+    
   },
   download: {
     badge: "Apps coming soon",
@@ -419,7 +293,7 @@ const en = {
       },
       notify: {
         title: "Notifications on time",
-        text: "Deadlines, new concours and finished timers, right when they happen."
+        text: "Deadlines, messages and finished timers, right when they happen."
       },
       free: {
         title: "Free, no ads",
@@ -427,128 +301,10 @@ const en = {
       }
     }
   },
-  tawjih: {
-    subtitle: "Concours, schools and results after the Bac, made simple.",
-    savedToast: "Saved. Find it in the Saved tab.",
-    unsavedToast: "Removed from Saved.",
-    noDate: "No deadline",
-    closed: "Closed",
-    closesToday: "Last day today!",
-    daysLeft: "{n} days left",
-    until: "Open until {date}",
-    save: "Save",
-    unsave: "Remove from Saved",
-    savedBtn: "Saved",
-    forYou: "For your Bac",
-    inCities: "In {n} cities",
-    years: "{n} years",
-    dorm: "Dorm",
-    showMore: "Show more ({n})",
-    showAllBacs: "Show all Bacs instead",
-    offline: "Tawjih can't load right now. Try again in a minute.",
-    retry: "Try again",
-    help: {
-      s1: "Pick your Bac",
-      s1b: "We show only what you can apply to.",
-      s2: "Save what you like",
-      s2b: "Tap the bookmark on any card.",
-      s3: "Get reminded",
-      s3b: "We tell you before deadlines and when new concours come out.",
-      hide: "Hide tips"
-    },
-    myBac: "My Bac",
-    pickBac: "Choose your Bac",
-    onlyMine: "Only for my Bac",
-    search: "Search a school, a city, a concours…",
-    scope: {
-      label: "Show",
-      all: "All",
-      mine: "For my filière"
-    },
-    mine: {
-      accept: "They accept:",
-      after: "After 2 Bac, your filière can lead to:",
-      noFiliere: "Choose your filière in Settings and Soki will show what fits it.",
-      goSettings: "Open Settings"
-    },
-    tabs: {
-      concours: "Concours",
-      results: "Results",
-      schools: "Schools",
-      qa: "Questions",
-      saved: "Saved"
-    },
-    hints: {
-      concours: "Concours are entrance exams for schools. Apply before the deadline.",
-      results: "Lists of who passed. Open one to see the PDF lists.",
-      schools: "Schools and faculties you can join after the Bac.",
-      qa: "Answers to the questions students ask the most.",
-      saved: "Everything you saved, in one place. We remind you before saved concours close."
-    },
-    openNow: "Open now",
-    emptyConcours: "No concours found.",
-    emptyResults: "No results found.",
-    emptySchools: "No schools match these filters.",
-    emptySearch: "Nothing matches your search.",
-    f: {
-      sector: "Field",
-      allSectors: "All fields",
-      city: "City",
-      allCities: "All cities",
-      duration: "Length",
-      anyDuration: "Any length",
-      dorm: "Has a dorm",
-      clear: "Clear filters"
-    },
-    savedEmpty: "Nothing saved yet",
-    savedEmptyBody: "Tap the bookmark on a concours, a result or a school to keep it here.",
-    credit: "Information from",
-    openSource: "Open the source",
-    close: "Close",
-    website: "Website",
-    whoCan: "Who can apply (Bac types)",
-    loadError: "Couldn't load the details. Try again.",
-    bacTitle: "What's your Bac?",
-    bacBody: "We'll show the concours and schools that accept it.",
-    clearBac: "Show everything (no Bac)",
-    alerts: {
-      button: "Alerts",
-      title: "Alerts",
-      done: "Done",
-      testBody: "Notifications are on.",
-      modeTitle: "New concours and results",
-      off: "Off",
-      all: "Everything",
-      offHint: "You won't get alerts for new concours or results.",
-      mineHint: "You get an alert when a new concours or result opens for your Bac.",
-      allHint: "You get an alert for every new concours and result.",
-      needBac: "Pick your Bac first, or you'll get everything.",
-      deadlines: "Deadline reminders",
-      deadlinesHint: "3 days and 1 day before a saved concours closes.",
-      device: "Notifications on this device",
-      device_on: "On: alerts also pop up on this device while Soki is open.",
-      device_off: "Off: alerts only show in the bell.",
-      device_blocked: "Blocked in your browser settings. Allow notifications for this site to turn it on.",
-      device_unsupported: "This browser doesn't support notifications."
-    }
-  },
   notif: {
     markAll: "Mark all as read",
     clear: "Clear all",
-    new_concours: "New concours",
-    new_result: "New results are out",
-    deadline_today: "Last day to apply is today!",
-    deadline_soon: "Closes in {days} days",
     countdown_done: "Your countdown is finished",
-    community_comment: "{name} commented on your post",
-    community_comments_one: "{name} and one other person commented on your post",
-    community_replies_one: "{name} and one other person replied to your comment",
-    community_comments: "{name} and {n} others commented on your post",
-    community_reply: "{name} replied to your comment",
-    community_replies: "{name} and {n} others replied to your comment",
-    community_accepted: "{name} accepted your answer",
-    community_removed: "A moderator removed your post",
-    community_comment_removed: "A moderator removed your comment",
     board_invite: "{name} invited you to a whiteboard",
     duel_invite: "{name} challenged you to a duel",
     duel_finished: "{name} finished your duel. Your turn!",
@@ -556,186 +312,7 @@ const en = {
     duel_lost: "{name} won your duel",
     duel_draw: "Your duel with {name} is a draw",
     duel_declined: "{name} declined your duel",
-    duel_expired: "Your duel with {name} expired"
-  },
-  discover: {"lessonN":"Lesson {n}","lessonsList":"Lessons","lessonsCount":"{done} of {total} lessons done","nextLesson":"Next lesson",
-    like: "Like",
-    unlike: "Remove like",
-    lead: "A store of communities, lessons, skills, quizzes and whiteboards. Add what you like to your library, or publish your own.",
-    publish: "Publish",
-    search: "Search lessons, quizzes, packs…",
-    clear: "Clear search",
-    breadcrumb: "Breadcrumb",
-    tabs: {
-      all: "All",
-      community: "Communities",
-      lesson: "Lessons",
-      skill: "Skills",
-      quiz: "Quizzes",
-      whiteboard: "Whiteboards",
-      library: "My library"
-    },
-    kinds: {
-      community: "Community",
-      lesson: "Lesson",
-      skill: "Skill",
-      quiz: "Quiz",
-      whiteboard: "Whiteboard"
-    },
-    pack: "Pack",
-    packOf: "Pack · {kind}",
-    packs: "Packs",
-    more: "More {kind}",
-    results: "Results",
-    seeAll: "See all",
-    sizes: {"lessons":"{n} lessons",
-      items: "{n} items",
-      quiz: "{n} questions",
-      skill: "{n} steps",
-      community: "{n} topics"
-    },
-    allSubjects: "All subjects",
-    allLangs: "All languages",
-    langs: {
-      fr: "Français",
-      ar: "العربية",
-      en: "English"
-    },
-    subjects: {
-      math: "Maths",
-      physics: "Physics and chemistry",
-      svt: "Life and earth sciences",
-      french: "French",
-      english: "English",
-      arabic: "Arabic",
-      philosophy: "Philosophy",
-      history: "History and geography",
-      islamic: "Islamic education",
-      economy: "Economics",
-      programming: "Programming",
-      methods: "Study methods",
-      other: "Other"
-    },
-    sortLabel: "Sort",
-    sort: {
-      popular: "Popular",
-      new: "New"
-    },
-    official: "Soki",
-    adds: "{n} added",
-    members: "{n} joined",
-    add: "Add",
-    added: "In your library",
-    join: "Join",
-    joined: "Joined",
-    addAll: "Add all",
-    addedAll: "All in your library",
-    removeAll: "Remove all",
-    openBoard: "Open in Whiteboard",
-    emptySearch: {
-      title: "Nothing found",
-      body: "Try other words, or clear the subject and language filters."
-    },
-    emptyLibrary: {
-      title: "Your library is empty",
-      body: "Press the plus button on anything in Discover to keep it here."
-    },
-    emptyPack: {
-      title: "This pack is empty",
-      body: "Its author has not added anything yet.",
-      mine: "Use the three dots menu to add your items to this pack."
-    },
-    toasts: {
-      error: "Something went wrong. Try again.",
-      boardLimit: "You have reached the whiteboard limit, so some boards were not copied.",
-      removed: "Removed from your library",
-      board: "Copied to your whiteboards",
-      joined: "You joined the community",
-      added: "Added to your library",
-      deleted: "Deleted",
-      published: "Published to Discover"
-    },
-    moreOptions: "More options",
-    managePack: "Edit pack items",
-    delete: "Delete",
-    deleteTitle: "Delete from Discover?",
-    deleteBody: "It will disappear from Discover and from everyone's library. Copies of whiteboards stay in their boards. This cannot be undone.",
-    deletePackBody: "The pack will be deleted. The items inside it stay published on their own. This cannot be undone.",
-    cancel: "Cancel",
-    save: "Save",
-    lessonDone: "Done",
-    markDone: "Mark as done",
-    addToTrack: "Add it to your library to keep track of your progress.",
-    best: "Your best: {score} / {total}",
-    startQuiz: "Start the quiz",
-    quizPerfect: "Perfect score",
-    quizGood: "Well done",
-    quizRetry: "Keep practising, you will get there",
-    retry: "Try again",
-    questionOf: "Question {n} of {total}",
-    correct: "Correct",
-    wrong: "Not quite",
-    next: "Next",
-    seeResult: "See result",
-    stepsDone: "{done} of {total} steps done",
-    topics: "Topics",
-    communityNote: "Joined communities are kept in your library. Their discussions happen on the Community page, where members can post, ask questions and reply.",
-    openCommunity: "Open discussions",
-    boardNote: "Adding it makes your own copy in Whiteboard, ready to edit. The original does not change.",
-    inPack: "In this pack",
-    noOwnItems: "You have no free {kind} to put in a pack yet. Publish some first.",
-    publishTitle: "Publish to Discover",
-    publishAs: "Publish a {kind}",
-    back: "Back",
-    publishBtn: "Publish",
-    choose: "What do you want to share?",
-    typeHints: {
-      community: "A group around a subject or a stream",
-      lesson: "A written lesson with headings and formulas",
-      skill: "A path of steps to learn something",
-      quiz: "Multiple choice questions with answers",
-      whiteboard: "One of your whiteboards, as a template",
-      pack: "A folder that groups your items of one kind"
-    },
-    packKind: "What goes in this pack",
-    fields: {
-      title: "Title",
-      summary: "Short description",
-      subject: "Subject",
-      lang: "Language",
-      body: "Lesson",
-      bodyHint: "Start a line with ## for a heading, - for a list item and > for a key formula.",
-      question: "Question",
-      questionN: "Question {n}",
-      removeQuestion: "Remove question",
-      correct: "Mark as the correct answer",
-      choice: "Choice {n}",
-      explain: "Explanation (optional)",
-      addQuestion: "Add a question",
-      stepN: "Step {n}",
-      removeStep: "Remove step",
-      stepTitle: "Step title",
-      stepText: "What to do",
-      addStep: "Add a step",
-      topics: "Topics",
-      topicsHint: "Separate topics with commas, up to 8.",
-      board: "Choose a whiteboard",
-      noBoards: "You have no whiteboards yet. Draw one in Whiteboard first.",
-      packItems: "Items in the pack"
-    },
-    visibility: "What you publish is visible to every signed-in Soki user. Only share your own work and follow the community guidelines.",
-    errors: {
-      title: "Give it a title.",
-      kind: "Choose what to publish.",
-      body: "Write the lesson first.",
-      questions: "Add at least one question with a text and two choices.",
-      steps: "Add at least one step with a title.",
-      board: "Choose one of your whiteboards.",
-      emptyBoard: "This whiteboard is empty. Draw something first.",
-      tooBig: "This whiteboard is too big to publish (5 MB at most).",
-      limit: "You have reached the limit of 60 published items.",
-      unknown: "Something went wrong. Try again."
-    }
+    duel_expired: "Your duel with {name} expired", code_invite: "{name} invites you to write code together", room_invite: "{name} invites you to a Together room"
   },
   courses: {
     title: "Lessons",
@@ -762,24 +339,10 @@ const en = {
     streakToday: "You studied today. Nice.",
     streakKeep: "Finish a lesson or a quiz today to keep it going.",
     subjectsTitle: "Your subjects",
-    savedTitle: "Saved subjects",
-    savedEmpty: "Nothing saved yet. Add lessons from Discover and they show up here.",
-    savedFind: "Open Discover",
-    savedDone: "Done",
     emptyTitle: "No subjects for this semester yet.",
-    noLessons: {
-      title: "Lessons for {study} are coming soon",
-      body: "Soki does not have lessons for this filière yet. You can still use the other pages, and you can browse the lessons of another branch.",
-      browse: "Browse other lessons",
-    },
     comingSoon: {"title":"Coming soon","body":"Lessons for {track} are on their way. For now only S1 is open."},
-    otherLevel: {
-      title: "No courses for your level",
-      body: "Your account is set to Other, so there are no Bac lessons here. The other pages work as usual.",
-    },
     progressLabel: "{pct}% done",
     breadcrumb: "Breadcrumb",
-    allYears: "Both years",
     soon: "Soon",
     soonCourse: "Coming soon",
     emptyCourseTitle: "No lessons yet",
@@ -870,7 +433,7 @@ const en = {
       progress: "{done} of {total} parts done",
 
       next: "Next part",
-      empty: "No lessons yet. The first lesson is on its way.", lab: "Lab"
+      empty: "No lessons yet. The first lesson is on its way.", lab: "Lab", codeTry: "Try the code of the lesson", codeExample: "Example {n}", level1: "Easy", level2: "Medium", level3: "Hard", exDone: "I did it", moreQuiz: "20-question quizzes on this lesson"
     },
     prev: "Previous",
     next: "Next",
@@ -902,104 +465,16 @@ const en = {
       philosophy: "Philosophy",
       arabic: "Arabic",
       history: "History and geography",
-      english: "English", analyse: "Analysis", algebre: "Algebra", electrostatique: "Electrostatics", mecanique: "Point mechanics", architecture: "Computer architecture", programmation: "Algorithms and programming"
+      english: "English", analyse: "Analysis", algebre: "Algebra", electrostatique: "Electrostatics and optics", mecanique: "Thermodynamics", architecture: "Computer architecture", programmation: "Algorithms and programming"
     },
     tracks: {
-      "2bac-smb": {
-        name: "Mathematical sciences B",
-        hint: "2nd year Bac, science stream"
-      },
-      "2bac-agro": {
-        name: "Agronomic sciences",
-        hint: "2nd year Bac, science stream"
-      },
-      "2bac-ste": {
-        name: "Electrical sciences and technologies (STE)",
-        hint: "2nd year Bac, technology stream"
-      },
-      "2bac-stm": {
-        name: "Mechanical sciences and technologies (STM)",
-        hint: "2nd year Bac, technology stream"
-      },
-      "2bac-seg": {
-        name: "Economic sciences (SEG)",
-        hint: "2nd year Bac, economics stream"
-      },
-      "2bac-sgc": {
-        name: "Accounting management sciences (SGC)",
-        hint: "2nd year Bac, economics stream"
-      },
-      "2bac-arts": {
-        name: "Applied arts",
-        hint: "2nd year Bac, arts stream"
-      },
-      "2bac-charia": {
-        name: "Sharia sciences",
-        hint: "2nd year Bac, original education"
-      },
-      "2bac-arabic": {
-        name: "Arabic language",
-        hint: "2nd year Bac, original education"
-      },
-      "1bac-st": {
-        name: "Sciences and technologies",
-        hint: "1st year Bac, technology stream"
-      },
-      "1bac-seg": {
-        name: "Economics and management",
-        hint: "1st year Bac, economics stream"
-      },
-      "1bac-arts": {
-        name: "Applied arts",
-        hint: "1st year Bac, arts stream"
-      },
-      "1bac-charia": {
-        name: "Sharia sciences",
-        hint: "1st year Bac, original education"
-      },
-      "1bac-arabic": {
-        name: "Arabic language",
-        hint: "1st year Bac, original education"
-      },
-      "2bac-pc": {
-        name: "Physical sciences (PC)",
-        hint: "2nd year Bac, science stream"
-      },
-      "2bac-svt": {
-        name: "Life and earth sciences (SVT)",
-        hint: "2nd year Bac, science stream"
-      },
-      "2bac-sm": {
-        name: "Mathematical sciences A",
-        hint: "2nd year Bac, science stream"
-      },
-      "2bac-lettres": {
-        name: "Literature",
-        hint: "2nd year Bac, literary stream"
-      },
-      "2bac-sh": {
-        name: "Human sciences",
-        hint: "2nd year Bac, literary stream"
-      },
-      "1bac-sx": {
-        name: "Experimental sciences",
-        hint: "1st year Bac, science stream"
-      },
-      "1bac-sm": {
-        name: "Mathematical sciences",
-        hint: "1st year Bac, science stream"
-      },
-      "1bac-lsh": {
-        name: "Literature and human sciences",
-        hint: "1st year Bac, literary stream"
-      }, s1: {"name":"Semester 1","hint":"University"}, s2: {"name":"Semester 2","hint":"University"}, s3: {"name":"Semester 3","hint":"University"}, s4: {"name":"Semester 4","hint":"University"}, s5: {"name":"Semester 5","hint":"University"}, s6: {"name":"Semester 6","hint":"University"}
+      s1: {"name":"Semester 1",}, s2: {"name":"Semester 2",}, s3: {"name":"Semester 3",}, s4: {"name":"Semester 4",}, s5: {"name":"Semester 5",}, s6: {"name":"Semester 6",}
     },
     picker: {
       title: "Which semester are you in?",
       bodyFirst: "Choose your semester so your courses match.",
       body: "Your subjects follow the semester you pick. Your progress is kept.",
       confirm: "This is my semester",
-      otherNote: "Other: no Bac lessons here. You can still use everything else in Soki.",
       change: "Change semester"
     },
     blocks: {
@@ -1019,7 +494,7 @@ const en = {
         pseudo: "Pseudo-code",
         sheet: "Spreadsheet",
         text: "Text"
-      }
+      }, openCode: "Run in the editor"
     },
     quiz: {
       title: "Mini quiz",
@@ -1036,505 +511,26 @@ const en = {
       retryMsg: "Read the lesson again and give it another go.",
       saving: "Saving...",
       unlockedDone: "Quiz passed: lesson completed"
-    }
-  },
-  skills: {"savedTitle":"Skills you saved",
-    title: "Skills",
-    lead: "Short courses you can learn at your own pace: pick a course, follow the lessons and practise with exercises.",
-    completedCount: "Lessons done: {n}",
-    startTitle: "A good place to start",
-    all: "All",
-    error: "Something went wrong. Try again.",
-    unitN: "Unit {n}",
-    unitsCount: "Units: {n}",
-    exercisesOf: "Exercises: {done}/{total}",
-    backToSkill: "Back to the units",
-    search: "Search courses",
-    clearSearch: "Clear search",
-    filters: {
-      category: "Category",
-      level: "Level",
-      status: "Progress"
-    },
-    status: {
-      all: "All",
-      new: "Not started",
-      going: "In progress",
-      done: "Completed"
-    },
-    resumeLabel: "Continue where you stopped",
-    results: "Courses found: {n}",
-    allCourses: "All courses",
-    clearFilters: "Clear filters",
-    noMatchTitle: "No course matches",
-    noMatchBody: "Try another word or remove a filter.",
-    comingSoon: "Coming soon",
-    minutes: "{n} min",
-    categories: {
-      programming: "Programming",
-      maths: "Maths",
-      languages: "Languages",
-      technology: "Technology"
-    },
-    levels: {
-      beginner: "Beginner",
-      intermediate: "Intermediate",
-      advanced: "Advanced"
-    },
-    items: {
-      python: {
-        name: "Python from zero",
-        desc: "Your first steps in programming: variables, types, printing and reading input. Short lessons with exercises you can check."
-      },
-      sql: {
-        name: "SQL",
-        desc: "Learn to store, search and combine data in databases with simple queries."
-      },
-      c: {
-        name: "C programming",
-        desc: "The classic language behind many systems: variables, loops, functions and memory."
-      },
-      cpp: {
-        name: "C++",
-        desc: "Go further with C++: classes, objects and the standard library."
-      },
-      git: {
-        name: "Git and GitHub",
-        desc: "Save your work in steps, go back in time and share code with others."
-      },
-      java: {
-        name: "Java",
-        desc: "Learn Java and object-oriented programming, step by step."
-      },
-      spanish: {
-        name: "Spanish",
-        desc: "Start speaking Spanish: greetings, everyday words and simple sentences."
-      },
-      electronics: {
-        name: "Electronics and robotics",
-        desc: "Circuits, sensors and small robots: learn how electronic things work."
-      },
-      ai: {
-        name: "AI and LLMs",
-        desc: "How artificial intelligence and chatbots work, and how to use them well."
-      },
-      html: {
-        name: "HTML",
-        desc: "The language of web pages: headings, text, links, images and forms."
-      },
-      css: {
-        name: "CSS",
-        desc: "Make web pages beautiful: colors, fonts, spacing and layouts."
-      },
-      javascript: {
-        name: "JavaScript",
-        desc: "Make web pages come alive: variables, functions, events and the DOM."
-      },
-      "mental-math": {
-        name: "Mental calculation",
-        desc: "Calculate faster in your head: tricks for adding, multiplying, percentages and estimates."
-      }
-    },
-    ex: {
-      label: "Exercise",
-      types: {"question":"Question",
-        js: "JavaScript",
-        web: "HTML and CSS",
-        dom: "HTML, CSS and JavaScript",
-        predict: "Predict the output"
-      },
-      passed: "Passed",
-      passedToast: "Exercise passed",
-      lessonDone: "All exercises passed: lesson completed",
-      allPassed: "All checks passed. Well done!",
-      someFailed: "{n} of {total} checks passed. Keep going.",
-      console: "Console",
-      running: "Running...",
-      line: "line {n}",
-      timeout: "Stopped after 2 seconds. Is there a loop that never ends?",
-      solution: "Solution",
-      useSolution: "Put it in the editor",
-      editorLabel: "Code editor",
-      editorFile: "{file} editor",
-      editorHint: "Tab adds two spaces. Ctrl + Enter runs. Press Esc, then Tab, to leave the editor.",
-      fileTabs: "Files",
-      run: "Run",
-      reset: "Reset",
-      showSolution: "Show solution",
-      hideSolution: "Hide solution",
-      noOutput: "No output. Use console.log() to print something.",
-      pressRun: "Press Run to see what your code prints.",
-      preview: "Preview",
-      check: "Check",
-      yourAnswer: "Your answer",
-      multilineHint: "Put each printed line on its own line.",
-      checkAnswer: "Check",
-      showAnswer: "Show the answer",
-      right: "Correct!",
-      wrong: "Not quite. Read the code line by line and try again.",
-      answerIs: "The answer",
-      tryAgain: "Try again"
-    }
+    }, more: {"title":"To practise","tds":"{n} TD sheets","finals":"{n} old finals","lab":"Lab","editor":"Code editor"}
   },
   community: {
-    link: {
-      title: "Join with a link",
-      placeholder: "Paste an invite link",
-      copy: "Copy invite link",
-      copied: "Invite link copied",
-      joinTitle: "Join {name}",
-      invalid: "This invite link does not work.",
-      banned: "You cannot join this community.",
-      back: "Back to communities",
-    },
-    explore: "Explore communities",
-    panel: {
-      title: "Members",
-      close: "Close the members list",
-      show: "Show members",
-      hide: "Hide members",
-      loading: "Loading the members",
-      joinToSee: "Join the community to see its members.",
-      error: "Could not load the members.",
-      more: "And {n} more members.",
-      copyUsername: "Copy username",
-      openCommunity: "Open community"
-    },
-    space: {
-      createShort: "Create community",
-      createTitle: "Create a community",
-      create: "Create",
-      createLead: "You have created {used} of {n}. You can change everything later.",
-      limitReached: "You already have {n} communities, the maximum. Delete one to create another.",
-      picture: "Picture",
-      pictureHint: "A square photo or logo. You can crop it.",
-      addPicture: "Add picture",
-      changePicture: "Change picture",
-      removePicture: "Remove",
-      name: "Name",
-      summary: "Description",
-      topics: "Topics",
-      topicsHint: "Separate them with commas, up to 8.",
-      subject: "Subject",
-      language: "Language",
-      posting: "Who can post",
-      postingMembers: "All members",
-      postingMods: "Only roles that can post",
-      postingMembersHint: "Every member can start a post.",
-      postingModsHint: "Members can read and comment. Only you and roles with the post permission start posts.",
-      rules: "Community rules",
-      rulesHint: "One rule per line, up to {n}. They show next to the Soki rules.",
-      created: "Community created",
-      save: "Save changes",
-      saved: "Saved",
-      deleted: "Community deleted",
-      manage: "Manage",
-      manageTitle: "Manage community",
-      manageLead: "Change anything about your community, and look after the people in it.",
-      manageLeadMod: "As a moderator you can remove members who break the rules.",
-      back: "Back to community",
-      details: "Details",
-      members: "Members",
-      membersLead: "Give a role to a member from the menu next to their name. Create and edit roles above.",
-      membersLeadMod: "You can remove members who break the rules.",
-      roles: {
-        owner: "Owner",
-        mod: "Moderator",
-      },
-      banner: "Banner",
-      bannerHint: "The wide picture at the top of your community.",
-      bannerFallback: "No banner yet, so the community picture is shown as the banner.",
-      addBanner: "Add a banner",
-      changeBanner: "Change banner",
-      removeBanner: "Remove banner",
-      bannerCropTitle: "Position the banner",
-      bannerCropHint: "Drag the picture to move it, and use the slider to zoom.",
-      rolesTitle: "Roles",
-      rolesLead: "Make up to {n} roles with a name, a colour and what they are allowed to do. Then give them to members.",
-      roleName: "Role name",
-      roleColor: "Colour",
-      deleteRole: "Delete role",
-      roleHolders: "{n} members have this role",
-      addRole: "Add a role",
-      saveRoles: "Save roles",
-      rolesSaved: "Roles saved",
-      giveRole: "Give role: {role}",
-      removeRole: "Remove their role",
-      perms: {
-        post: "Post",
-        postHint: "Start posts when posting is limited.",
-        delete: "Remove content",
-        deleteHint: "Remove posts and comments.",
-        pin: "Pin posts",
-        pinHint: "Pin or unpin posts at the top.",
-        kick: "Remove members",
-        kickHint: "Remove members from the community.",
-        ban: "Ban members",
-        banHint: "Ban and unban members."
-      },
-      mod: "Make moderator",
-      unmod: "Remove moderator",
-      kick: "Remove from community",
-      ban: "Ban",
-      unban: "Unban",
-      bannedTitle: "Banned",
-      bannedEmpty: "Nobody is banned.",
-      bannedBadge: "You are banned",
-      dangerTitle: "Delete community",
-      dangerBody: "This deletes the community with all its posts, comments and votes for everyone. You cannot undo it.",
-      delete: "Delete community",
-      deleteTitle: "Delete this community?",
-      deleteBody: "All posts and comments in it will be deleted for everyone. This cannot be undone.",
-      transfer: "Make owner",
-      transferTitle: "Make {name} the owner?",
-      transferBody: "They become the owner of this community and you become a regular member. Only they can give it back.",
-      kickTitle: "Remove {name}?",
-      kickBody: "They leave the community but can join again.",
-      banTitle: "Ban {name}?",
-      banBody: "They leave the community and cannot join it again until you unban them.",
-      done: {
-        role: "Role of {name} updated",
-        transfer: "{name} is now the owner",
-        kick: "{name} was removed",
-        ban: "{name} was banned",
-        unban: "{name} can join again",
-        mod: "{name} is now a moderator",
-        unmod: "{name} is no longer a moderator",
-      },
-      pin: "Pin to community",
-      unpin: "Unpin",
-      pinned: "Pinned",
-      toastPinned: "Post pinned",
-      toastUnpinned: "Post unpinned",
-      modsOnlyNote: "Only some roles can post here",
-      ownRules: "Community rules",
-      sokiRules: "Soki rules",
-      errors: {
-        roleName: "Every role needs a name.",
-        role: "This role does not exist anymore.",
-        title: "Give your community a name.",
-        limit: "You can only have 3 communities.",
-        imageType: "Use a PNG, JPG or WebP picture.",
-        imageSize: "The picture is too big.",
-        modsLimit: "You reached the limit of moderators.",
-        target: "You cannot do that to this person.",
-        forbidden: "You are not allowed to do that.",
-        banned: "You are banned from this community.",
-        pinLimit: "You can pin up to 3 posts.",
-        modsOnly: "Only moderators can post here.",
-        generic: "Something went wrong. Try again.",
-      },
-    },
-    title: "Community",
-    lead: "Ask questions, share what you know and help each other get ready for the Bac.",
-    home: "Home feed",
-    saved: "Saved",
-    savedTitle: "Saved posts",
-    savedLead: "Posts you bookmarked, newest first. Only you can see this list.",
-    yours: "Your communities",
-    browseAll: "Browse communities",
-    noneJoined: "You have not joined a community yet. Ask for an invite link, or create one.",
-    invite: "You are seeing posts from every community. Join the ones you like to make this feed yours.",
-    members: "{n} members",
-    official: "Official",
-    join: "Join",
-    leave: "Leave",
-    newPost: "New post",
-    inDiscover: "See it in Discover",
-    guidelinesLink: "Community guidelines",
-    breadcrumb: "Breadcrumb",
-    sortLabel: "Sort",
-    sorts: {
-      hot: "Hot",
-      new: "New",
-      top: "Top",
-      best: "Best"
-    },
-    periods: {
-      week: "This week",
-      all: "All time"
-    },
-    filters: {
-      all: "All posts",
-      questions: "Questions",
-      unanswered: "Unanswered"
-    },
-    discussion: "Discussion",
-    question: "Question",
-    solved: "Solved",
-    underReview: "Under review",
-    edited: "edited",
-    deletedUser: "[deleted]",
-    deletedComment: "[deleted]",
-    hiddenComment: "This comment is hidden while moderators review it.",
-    hiddenPost: "This post is hidden from other students while moderators review the reports it received.",
-    upvote: "Upvote",
-    unvote: "Remove upvote",
-    save: "Save",
-    unsave: "Remove from saved",
-    copyLink: "Copy link",
-    more: "More options",
-    edit: "Edit",
-    delete: "Delete",
     cancel: "Cancel",
-    close: "Close",
-    retry: "Try again",
-    reportAction: "Report",
-    modRemove: "Remove as moderator",
-    modRemoveTitle: "Remove this content?",
-    modRemoveBody: "It will be deleted for everyone and its author will be told that a moderator removed it.",
-    deletePostTitle: "Delete this post?",
-    deletePostBody: "The post, its picture and all its comments will be deleted. This cannot be undone.",
-    deleteCommentTitle: "Delete this comment?",
-    deleteCommentBody: "If someone already replied, it will stay as [deleted] so the conversation still makes sense.",
-    commentsCount: "{n} comments",
-    comment: "Comment",
-    reply: "Reply",
-    accept: "Accept answer",
-    unaccept: "Unaccept",
-    acceptedAnswer: "Accepted answer",
-    commentPlaceholder: "Add a comment",
-    answerPlaceholder: "Write an answer. Explain the steps, not only the result.",
-    replyPlaceholder: "Reply to {name}",
-    joinToReply: "Join this community to comment and answer questions.",
-    loadMore: "Load more",
-    end: "You are all caught up.",
-    rules: {
-      title: "Rules",
-      kind: {
-        t: "Be kind",
-        d: "Respect everyone. Disagree with ideas, never attack people."
-      },
-      honest: {
-        t: "Help, don't hand out answers",
-        d: "Explain the method so others really learn."
-      },
-      noLeaks: {
-        t: "No cheating or exam leaks",
-        d: "Never share leaked exam papers or help anyone cheat during an exam."
-      },
-      private: {
-        t: "Keep private things private",
-        d: "No phone numbers, addresses or personal data of anyone."
-      },
-      search: {
-        t: "Make it useful",
-        d: "Clear titles, the right community, no spam or ads."
-      }
-    },
-    composer: {
-      title: "New post",
-      editTitle: "Edit post",
-      post: "Post",
-      save: "Save",
-      pickCommunity: "Choose a community",
-      noCommunities: "Join a community first to post in it.",
-      type: "Post type",
-      questionHint: "A question can be marked as solved when you accept the answer that helped you.",
-      discussionHint: "Share a tip, a resource or start a conversation.",
-      titleLabel: "Title",
-      titleRequired: "Add a title",
-      bodyLabel: "Text (optional)",
-      write: "Write",
-      preview: "Preview",
-      nothing: "Nothing to preview yet.",
-      formatting: "Formatting",
-      helpHeading: "Heading",
-      helpList: "List item",
-      helpQuote: "Formula or quote box",
-      helpCode: "Inline code",
-      helpBold: "Bold",
-      addImage: "Add a picture",
-      removeImage: "Remove picture",
-      imageType: "This file is not a picture Soki can read.",
-      imageTooBig: "This picture is too large, even after resizing.",
-      subject: "Subject",
-      noSubject: "No subject",
-      guidelines: "Posts and pictures are visible to every signed-in Soki user. No exam leaks, no personal data of others."
-    },
     report: {
-      titlePost: "Report this post",
-      titleComment: "Report this comment",
-      lead: "Reports are anonymous. Moderators review them, and content reported by several students is hidden until then.",
       reason: "Reason",
       note: "Add details (optional)",
       send: "Send report",
-      reasons: {
-        spam: "Spam or ads",
-        harassment: "Harassment or hate",
-        cheating: "Cheating or exam leak",
-        wrong: "Wrong information",
-        other: "Something else"
-      },
-      hints: {
-        spam: "Advertising, links or repeated posts.",
-        harassment: "Insults, bullying, threats or hateful content.",
-        cheating: "Leaked exam papers or help to cheat during an exam.",
-        wrong: "A mistake that could mislead other students.",
-        other: "Another problem with the guidelines."
-      }
-    },
-    empty: {
-      homeTitle: "It is quiet here",
-      homeBody: "Nobody has posted in your communities yet. Ask the first question.",
-      homeJoin: "Paste an invite link to see a community's posts here.",
-      spaceTitle: "No posts yet",
-      spaceBody: "Be the first to ask a question or share a tip.",
-      spaceJoin: "Join this community to write the first post.",
-      savedTitle: "Nothing saved yet",
-      savedBody: "Tap the bookmark on a post to keep it here for later.",
-      filterTitle: "No posts match",
-      filterBody: "Try another sort or filter.",
-      reset: "Show all posts",
-      commentsTitle: "No comments yet",
-      answersTitle: "No answers yet",
-      commentsBody: "Start the conversation."
+      
     },
     toasts: {
-      posted: "Your post is live",
-      edited: "Post updated",
-      postDeleted: "Post deleted",
-      commentDeleted: "Comment deleted",
-      removed: "Removed",
-      saved: "Saved",
-      unsaved: "Removed from saved",
       reported: "Thanks, moderators will review it",
       alreadyReported: "You already reported this",
-      accepted: "Answer accepted, question solved",
-      unaccepted: "Answer no longer accepted",
-      copied: "Link copied",
-      joined: "You joined the community",
-      left: "You left the community",
       error: "Something went wrong. Try again."
     },
-    errors: {
-      generic: "Something went wrong. Try again.",
-      rate: "You are posting a lot. Take a short break and try again later.",
-      notMember: "Join this community first.",
-      imageType: "This picture could not be used. Try a JPEG, PNG or WebP.",
-      imageSize: "This picture is too large (1.5 MB at most).",
-      title: "Add a title.",
-      titleLong: "The title is too long.",
-      bodyLong: "The text is too long.",
-      parent: "This comment can no longer be replied to.",
-      loadTitle: "Could not load posts",
-      loadBody: "Check your connection and try again."
-    },
     moderation: {
-      title: "Moderation",
-      short: "Moderation",
-      lead: "Reported posts and comments. Keep what follows the guidelines, remove what does not.",
       refresh: "Refresh",
-      post: "Post",
-      comment: "Comment",
-      hidden: "Hidden",
       reports: "{n} reports",
-      open: "Open",
-      keep: "Keep",
-      remove: "Remove",
       kept: "Kept, reports closed",
-      emptyTitle: "All clear",
-      emptyBody: "No reports are waiting for review."
+      
     }
   },
   messages: {
@@ -1543,16 +539,9 @@ const en = {
     newMessage: "New message",
     archived: "Archived",
     archivedCount: "Archived ({n})",
-    backToChats: "Back to chats",
     emptyListTitle: "No conversations yet",
-    emptyListBody: "Message a classmate or create a study group. Your chats show up here.",
-    start: "Start a conversation",
-    pickTitle: "Your messages",
-    pickBody: "Pick a chat, or start a new one with a classmate.",
     noResults: "No chats match \"{q}\"",
     noArchived: "No archived chats",
-    loadError: "Couldn't load this chat.",
-    retry: "Try again",
     you: "You",
     youPrefix: "You: {text}",
     byPrefix: "{name}: {text}",
@@ -1570,7 +559,7 @@ const en = {
       left: "{actor} left",
       leftOwner: "{actor} left. {targets} is now the group admin.",
       renamed: "{actor} renamed the group to \"{name}\"",
-      transferred: "{actor} made {targets} the group admin"
+      transferred: "{actor} made {targets} the group admin", friends: "{actor} and {targets} are now friends", joined: "{actor} joined"
     },
     back: "Back",
     viewProfile: "View profile",
@@ -1596,7 +585,6 @@ const en = {
     seen: "Seen",
     seenBy: "Seen by {n}",
     sent: "Sent",
-    sending: "Sending",
     failed: "Not sent. Tap to retry",
     edited: "edited",
     actions: {
@@ -1635,7 +623,6 @@ const en = {
     editing: "Editing message",
     cancel: "Cancel",
     placeholder: "Message",
-    attach: "Add a photo",
     removeImage: "Remove photo",
     send: "Send",
     save: "Save",
@@ -1690,15 +677,13 @@ const en = {
     },
     newDialog: {
       title: "New message",
-      search: "Search by name or @username",
-      hint: "Type at least 2 letters",
       none: "No one found",
       groupName: "Group name",
       groupHint: "You picked several people, so this will be a group chat.",
       startChat: "Chat",
       createGroup: "Create group",
       max: "A group can have up to 20 members, you included.",
-      remove: "Remove {name}"
+      
     },
     groupDialog: {
       title: "Group settings",
@@ -1730,7 +715,7 @@ const en = {
         spam: "Ads, repeated messages or suspicious links.",
         harassment: "Insults, bullying, threats, hate or unwanted sexual content.",
         cheating: "Leaked exam papers or help to cheat during an exam.",
-        other: "Another problem with the community guidelines."
+        other: "Another problem with Soki's rules."
       }
     },
     notifPhoto: "Sent a photo",
@@ -1739,7 +724,6 @@ const en = {
       who: "Who can send me friend requests",
       whoSub: "Applies to new chats and group invites. Existing chats stay open; block someone to stop them.",
       everyone: "Everyone",
-      communities: "My communities",
       nobody: "Nobody",
       online: "Show when I am online",
       onlineSub: "Friends see a green dot on their home page while you are using Soki.",
@@ -1756,9 +740,7 @@ const en = {
       streak: "Day streak",
       streakSub: "Who can see your current and best streak.",
       badges: "Badges",
-      badgesSub: "Who can see the badges you earned. Badges that would reveal a hidden streak or hidden communities stay hidden too.",
-      communities: "Communities",
-      communitiesSub: "Who can see the communities you joined. \"Mutual only\" shows a visitor just the communities you both joined.",
+      badgesSub: "Who can see the badges you earned. Badges that would reveal a hidden streak stay hidden too.",
       mutualFriends: "Mutual friends",
       mutualFriendsSub: "Who can see which friends you have in common with them.",
       everyone: "Everyone",
@@ -1777,10 +759,7 @@ const en = {
       joined: "Joined {date}",
       streak: "Day streak",
       best: "Best: {n}",
-      days: "{n} days",
       streakHidden: "This student keeps their streak private.",
-      communities: "Communities",
-      noCommunities: "Not in any community yet.",
       friend: "Friend",
       visibilitySettings: "Who sees what",
       sees: {
@@ -1792,8 +771,6 @@ const en = {
       inCommon: "In common",
       mutualFriends: "Mutual friends",
       noMutualFriends: "No friends in common yet.",
-      mutualCommunities: "Mutual communities",
-      noMutualCommunities: "No communities in common.",
       listSep: ", ",
       badges: "Badges",
       badgesCount: "{n} of {total}",
@@ -1811,11 +788,6 @@ const en = {
         "2": "Silver",
         "3": "Gold"
       },
-      communitiesHidden: "This student keeps their communities private.",
-      communitiesMutualOnly: "Only the communities you both joined are shown.",
-      owner: "Owner",
-      moderator: "Moderator",
-      shared: "Shared",
       badge: {
         streak: {
           name: "On fire",
@@ -1852,26 +824,6 @@ const en = {
           desc: "Duels won: {n}",
           how: "Win duels: {n}"
         },
-        builder: {
-          name: "Community builder",
-          desc: "Created a community",
-          how: "Create a community"
-        },
-        moderator: {
-          name: "Moderator",
-          desc: "Holds a role in a community",
-          how: "Get a role in a community"
-        },
-        joined: {
-          name: "Social student",
-          desc: "Joined {n} communities or more",
-          how: "Join {n} communities"
-        },
-        posts: {
-          name: "Voice of the community",
-          desc: "Community posts shared: {n}",
-          how: "Share posts in a community: {n}"
-        },
         early: {
           name: "Early member",
           desc: "One of the first {n} students on Soki",
@@ -1886,13 +838,9 @@ const en = {
       youBlocked: "You blocked this account. They can't message you or see your profile.",
       cantMessage: "{name} doesn't accept messages from you right now.",
       self: "This is how other students see your profile. Anything you hide stays hidden for them.",
-      official: "Official",
-      answered: "Solved",
       profileMenu: "More options", addFriendFirst: "Add {name} as a friend to send a message."
     },
     mod: {
-      tabCommunity: "Community",
-      tabMessages: "Messages",
       message: "Private message",
       user: "Account",
       lead: "Reported private messages and accounts. Only the reported message is shown, never the rest of the chat.",
@@ -1937,20 +885,13 @@ const en = {
     openLesson: "Open the lesson",
     errors: {
       generic: "Something went wrong. Please try again.",
-      empty: "There are no questions for your track yet."
+      empty: "There are no questions for your semester yet."
     },
     streak: {
       label: "day streak",
       best: "Best challenge streak: {n} days"
     },
     home: {
-      pickTitle: "Pick a branch to play",
-      pickSub: "Challenges use the lessons of the branch you choose.",
-      pickBtn: "Choose",
-      playingFor: "Playing: {track}",
-      change: "Change",
-      pickerTitle: "Which branch do you want to play?",
-      pickerBody: "Daily challenges, practice and duels use the quizzes of this branch. You can change it any time.",
       lead: "A small challenge every day, based on your lessons, and duels with friends.",
       dailyKicker: "Daily challenge",
       newTitle: "Today's 5 questions are ready",
@@ -1962,12 +903,9 @@ const en = {
       start: "Start",
       continue: "Continue",
       seeResult: "See results",
-      practice: "Practice",
-      practiceSub: "10 questions on the subject you choose, with instant feedback.",
       sprint: "Exam sprint",
       sprintSub: "20 questions in 20 minutes, like a real test.",
       duel: "Duel a friend",
-      duelSub: "Same 5 questions, 48 hours. Best score wins.",
       duels: "Duels",
       tab: {
         yourTurn: "Your turn",
@@ -1993,7 +931,7 @@ const en = {
         expired: "Expired",
         cancelled: "Cancelled"
       },
-      board: "This week in your track",
+      board: "This week in your semester",
       seeBoard: "Full leaderboard",
       boardEmpty: "Nobody has finished a daily challenge this week yet. Be the first.",
       badges: "Achievements"
@@ -2001,7 +939,7 @@ const en = {
     daily: {
       title: "Daily challenge",
       introTitle: "5 questions for today",
-      introBody: "Everyone in {track} gets the same questions today, picked from your courses.",
+      introBody: "Everyone in {track} gets the same questions today, picked from your lessons.",
       rule1: "5 multiple-choice questions from different subjects",
       rule2: "One attempt only: once you answer, you can't change it",
       rule3: "The timer is shown but there is no time limit",
@@ -2027,8 +965,6 @@ const en = {
       questions: "{n} questions",
       notYet: "Not practised yet",
       accuracy: "{pct}% correct on {n} answers",
-      skills: "Skills",
-      skillsSub: "Questions from the Skills courses: programming, languages and more",
       pickChapter: "Practise the whole subject or a single chapter.",
       allChapters: "All chapters",
       start: "Start",
@@ -2036,7 +972,7 @@ const en = {
       other: "Another subject",
       subjects: "Subjects",
       emptyTitle: "No questions yet",
-      emptyBody: "Your track has no quiz questions yet. Try the Skills below."
+      emptyBody: "Your semester has no quiz questions yet."
     },
     sprint: {
       title: "Exam sprint",
@@ -2149,7 +1085,7 @@ const en = {
     },
     board: {
       global: "All semesters",
-      globalRule: "Everyone on Soki, all branches together. Ranked by daily challenges completed this week, then correct answers, then time.",
+      globalRule: "Everyone on Soki, all semesters together. Ranked by daily challenges completed this week, then correct answers, then time.",
       emptyGlobal: "Nobody has finished a daily challenge this week yet.",
       title: "Leaderboard",
       week: "This week: {range}",
@@ -2159,7 +1095,7 @@ const en = {
       you: "You",
       dailies: "{n}/7 days",
       correct: "{n} correct",
-      empty: "Nobody in your track has finished a daily challenge this week yet.",
+      empty: "Nobody in your semester has finished a daily challenge this week yet.",
       emptyFriends: "None of your friends has played this week yet.",
       playDaily: "Play today's challenge",
       hiddenNote: "You're hidden from other people's leaderboards. You can still see your own rank.",
@@ -2199,7 +1135,7 @@ const en = {
       },
       all_subjects: {
         name: "All-rounder",
-        desc: "Finish a practice session in each of the {n} subjects of your track."
+        desc: "Finish a practice session in each of the {n} subjects of your semester."
       },
       practice_100: {
         name: "Hundred",
@@ -2244,7 +1180,7 @@ const en = {
       everyone: "Everyone",
       contacts: "People I know",
       nobody: "Nobody",
-      contactsHint: "People I know: people you've messaged or who share a community with you.",
+      contactsHint: "People I know: the people you've messaged.",
       board: "Show me on leaderboards",
       boardSub: "Your name, photo, username and weekly daily-challenge results appear on challenge leaderboards. When off, only you see your rank."
     },
@@ -2320,22 +1256,11 @@ const en = {
       refused: "The model declined to answer this."
     },
     placeholder: "Ask Soki AI anything about your lessons",
-    attach: "Add an image",
-    attachHint: "Add an image (JPEG, PNG or WebP, up to 2 per message)",
-    removeImage: "Remove the image",
     removeLesson: "Remove the lesson",
     stop: "Stop",
     send: "Send",
-    dropHere: "Drop your image here",
     disclaimer: "Soki AI can make mistakes. Check important answers with your course.",
     model: "Model",
-    usageTip: "{n} of {total} messages left today",
-    modelTags: {
-        soki: "Soki",
-        anthropic: "Anthropic",
-        google: "Google",
-        openai: "OpenAI"
-    },
     leftToday: "{n} left today",
     readyTitle: "Soki AI is getting ready",
     readyBody: "It will be available soon. Your chats stay here in the meantime.",
@@ -2347,215 +1272,15 @@ const en = {
     emptySub: "Soki AI explains your lessons step by step, solves exercises with you and quizzes you. Set for {track}.",
     emptyLessonTitle: "Let's go through this lesson",
     emptyLessonSub: "Soki AI has read the lesson. Ask a question, or pick a starting point.",
-    lessonChips: [
-      {
-        title: "Explain it simply",
-        sub: "The main ideas, step by step",
-        prompt: "Explain this lesson simply, step by step, with the main ideas first."
-      },
-      {
-        title: "The key formulas",
-        sub: "And when to use each one",
-        prompt: "List the key formulas and definitions of this lesson, and tell me when to use each one."
-      },
-      {
-        title: "A worked exercise",
-        sub: "In the Bac exam style",
-        prompt: "Give me one exercise on this lesson in the Bac exam style, then correct it step by step after I try."
-      },
-      {
-        title: "Quiz me",
-        sub: "Five quick questions",
-        prompt: "Quiz me on this lesson with 5 short questions, one at a time, and correct each answer."
-      }
-    ],
+    lessonChips: [{"title":"Explain it simply","sub":"The key ideas, step by step","prompt":"Explain this lesson to me simply, step by step, starting with the main ideas."},{"title":"The key formulas","sub":"And when to use each one","prompt":"Give me the essential formulas and definitions of this lesson, and tell me when to use each one."},{"title":"A worked exercise","sub":"Like in an S1 final","prompt":"Give me one exercise on this lesson, like in a first-semester university final, then correct it step by step after I try."},{"title":"Quiz me","sub":"Five quick questions","prompt":"Quiz me on this lesson with 5 short questions, one at a time, and correct each answer."}],
     chips: {
       general: [{"title":"Explain a lesson","sub":"Any subject, step by step","prompt":"Explain a lesson from my semester simply and step by step. Ask me which one."},{"title":"Solve a TD with me","sub":"One step at a time","prompt":"I want to solve a TD exercise with you step by step. Ask me to send it."},{"title":"Plan my revision","sub":"A calm weekly plan","prompt":"Help me build a calm weekly revision plan for my semester. Ask me how many hours I have."},{"title":"Quiz me","sub":"Five quick questions","prompt":"Quiz me with five short questions on one of my subjects. Ask me which subject."}],
-      "2bac-pc": [
-        {
-          title: "Explain a physics chapter",
-          sub: "Radioactive decay, step by step",
-          prompt: "Explain radioactive decay (décroissance radioactive) simply and step by step, the way it comes up in the 2 Bac PC exam."
-        },
-        {
-          title: "Solve an exercise with me",
-          sub: "Maths, physics or chemistry",
-          prompt: "I want to solve an exercise step by step with you, like a Bac correction. Ask me to send it."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the national exam",
-          prompt: "Make me a 4-week revision plan for the 2 Bac PC national exam, with short daily sessions for maths, physics-chemistry and SVT."
-        },
-        {
-          title: "Quiz me",
-          sub: "Newton's laws",
-          prompt: "Quiz me with 5 short questions on Newton's laws, one at a time, and correct each answer."
-        }
-      ],
-      "2bac-svt": [
-        {
-          title: "Explain an SVT chapter",
-          sub: "From DNA to protein",
-          prompt: "Explain how genetic information is expressed, from DNA to protein, step by step at the 2 Bac SVT level."
-        },
-        {
-          title: "Solve an exercise with me",
-          sub: "SVT, physics or maths",
-          prompt: "I want to solve an exercise step by step with you, like a Bac correction. Ask me to send it."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the national exam",
-          prompt: "Make me a 4-week revision plan for the 2 Bac SVT national exam, with short daily sessions for SVT, physics-chemistry and maths."
-        },
-        {
-          title: "Quiz me",
-          sub: "Muscle and energy",
-          prompt: "Quiz me with 5 short questions on how muscle cells use energy, one at a time, and correct each answer."
-        }
-      ],
-      "2bac-sm": [
-        {
-          title: "Explain a maths chapter",
-          sub: "Complex numbers",
-          prompt: "Explain the exponential form of complex numbers and how to use it in Bac exercises, step by step."
-        },
-        {
-          title: "Solve an exercise with me",
-          sub: "Maths or physics",
-          prompt: "I want to solve an exercise step by step with you, like a Bac correction. Ask me to send it."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the national exam",
-          prompt: "Make me a 4-week revision plan for the 2 Bac Sciences Maths national exam, with short daily sessions for maths and physics-chemistry."
-        },
-        {
-          title: "Quiz me",
-          sub: "Limits and continuity",
-          prompt: "Quiz me with 5 short questions on limits and continuity, one at a time, and correct each answer."
-        }
-      ],
-      "2bac-lettres": [
-        {
-          title: "Explain a philosophy notion",
-          sub: "The person",
-          prompt: "Explain the notion of the person in philosophy, with its main problems and the positions of the philosophers studied at the Bac."
-        },
-        {
-          title: "Analyse a subject with me",
-          sub: "With the Bac method",
-          prompt: "Help me analyse a philosophy subject (a question, a quotation or a text) with the Bac methodology. Ask me to send it."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the national exam",
-          prompt: "Make me a 4-week revision plan for the 2 Bac Literature national exam, with short daily sessions for philosophy, Arabic, history and geography, and English."
-        },
-        {
-          title: "Quiz me",
-          sub: "The State",
-          prompt: "Quiz me with 5 short questions on the notion of the State in philosophy, one at a time, and correct each answer."
-        }
-      ],
-      "2bac-sh": [
-        {
-          title: "Explain a philosophy notion",
-          sub: "The other",
-          prompt: "Explain the notion of the other in philosophy, with its main problems and the positions of the philosophers studied at the Bac."
-        },
-        {
-          title: "Analyse a subject with me",
-          sub: "With the Bac method",
-          prompt: "Help me analyse a philosophy subject (a question, a quotation or a text) with the Bac methodology. Ask me to send it."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the national exam",
-          prompt: "Make me a 4-week revision plan for the 2 Bac Human Sciences national exam, with short daily sessions for philosophy, history and geography, Arabic and English."
-        },
-        {
-          title: "Quiz me",
-          sub: "Happiness",
-          prompt: "Quiz me with 5 short questions on the notion of happiness in philosophy, one at a time, and correct each answer."
-        }
-      ],
-      "1bac-sx": [
-        {
-          title: "Explain a physics chapter",
-          sub: "Work and kinetic energy",
-          prompt: "Explain work and kinetic energy (travail et énergie cinétique) simply and step by step at the 1 Bac level."
-        },
-        {
-          title: "Solve an exercise with me",
-          sub: "Maths, physics or chemistry",
-          prompt: "I want to solve an exercise step by step with you, like an exam correction. Ask me to send it."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the regional exam",
-          prompt: "Make me a 4-week revision plan for the 1 Bac regional exam, with short daily sessions."
-        },
-        {
-          title: "Quiz me",
-          sub: "Amount of substance",
-          prompt: "Quiz me with 5 short questions on the amount of substance (quantité de matière), one at a time, and correct each answer."
-        }
-      ],
-      "1bac-sm": [
-        {
-          title: "Explain a maths chapter",
-          sub: "Sequences",
-          prompt: "Explain numerical sequences (suites numériques) simply and step by step at the 1 Bac Sciences Maths level."
-        },
-        {
-          title: "Solve an exercise with me",
-          sub: "Maths or physics",
-          prompt: "I want to solve an exercise step by step with you, like an exam correction. Ask me to send it."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the regional exam",
-          prompt: "Make me a 4-week revision plan for the 1 Bac regional exam, with short daily sessions."
-        },
-        {
-          title: "Quiz me",
-          sub: "Derivatives",
-          prompt: "Quiz me with 5 short questions on derivatives, one at a time, and correct each answer."
-        }
-      ],
-      "1bac-lsh": [
-        {
-          title: "Explain a philosophy notion",
-          sub: "Nature and culture",
-          prompt: "Explain the notion of nature and culture in philosophy simply, at the 1 Bac level."
-        },
-        {
-          title: "Help me write an essay",
-          sub: "With the right method",
-          prompt: "Help me plan and write an essay with the method expected at the exam. Ask me for the subject."
-        },
-        {
-          title: "Make a revision plan",
-          sub: "For the regional exam",
-          prompt: "Make me a 4-week revision plan for the 1 Bac regional exam, with short daily sessions."
-        },
-        {
-          title: "Quiz me",
-          sub: "Philosophy notions",
-          prompt: "Quiz me with 5 short questions on the philosophy notions of 1 Bac, one at a time, and correct each answer."
-        }
-      ]
+      
     },
     toasts: {
       loadFailed: "Couldn't open this chat.",
       tooMany: "You have too many chats. Delete a few to start a new one.",
       failed: "Something went wrong. Try again.",
-      imageType: "Only JPEG, PNG or WebP images can be added.",
-      imageSize: "This image is too big.",
-      twoImages: "You can add up to 2 images per message.",
-      convImages: "This chat already has 10 images. Start a new chat to send more.",
       tooLong: "Your message is too long ({n} characters max).",
       deleted: "Chat deleted",
       renamed: "Chat renamed"
@@ -2577,7 +1302,6 @@ const en = {
       none: "You have no Soki AI chats.",
       error: "Couldn't delete your chats. Try again."
     },
-    addKey: "Add a key in Settings",
     noModelTitle: "No AI model is ready",
     noModelBody: "Add your own API key in Settings to use this model.",
     openSettings: "Open Settings",
@@ -2653,16 +1377,13 @@ const en = {
         google: { s1: "Open Google AI Studio with the button below.", s2: "Sign in with your Google account and accept the terms.", s3: "Press \"Create API key\". If it asks for a project, keep the default one or create a new one.", s4: "Press the copy button next to your new key.", s5: "Come back here, press \"Add my key\", paste the key and press Save." },
         groq: { s1: "Open the Groq key page with the button below.", s2: "Sign up with your email, Google or GitHub.", s3: "Press \"Create API Key\" and give it any name.", s4: "Copy the key now: Groq shows it only once.", s5: "Come back here, press \"Add my key\", paste the key and press Save." },
         openrouter: { s1: "Open the OpenRouter key page with the button below.", s2: "Sign up or sign in.", s3: "Press \"Create Key\" and give it any name.", s4: "Copy the key now: it is shown only once.", s5: "Come back here, press \"Add my key\", paste the key and press Save." },
-        anthropic: { s1: "Open the Anthropic Console with the button below.", s2: "Create an account, then add credit in Billing.", s3: "Open \"API Keys\", press \"Create Key\" and give it any name.", s4: "Copy the key now: it is shown only once.", s5: "Come back here, press \"Add my key\", paste the key and press Save." },
-        openai: { s1: "Open the OpenAI key page with the button below.", s2: "Create an account, then add credit in Billing.", s3: "Press \"Create new secret key\" and give it any name.", s4: "Copy the key now: it is shown only once.", s5: "Come back here, press \"Add my key\", paste the key and press Save." },
+        drawn: "These are drawings. The real page can look a little different.", link: "See how to get a key",
       },
       title: "AI models",
       intro: "Add your own API key to use more models, some of them free. Keys are encrypted on the server, never shown again, and used only to send your questions to that provider.",
-      server: "Using Soki's key",
       saved: "Your key, ends in {last4}",
       none: "No key",
       dialogTitle: "{name} API key",
-      paste: "Paste your API key.",
       replace: "A key ending in {last4} is saved. Paste a new one to replace it.",
       field: "API key",
       test: "Test",
@@ -2680,9 +1401,7 @@ const en = {
       notes: {
         google: "Flash and Hydrogen have a free tier. On the free tier Google uses what you send and the answers to improve its products, so do not write personal details.",
         groq: "Groq has a free plan with small limits: about 10 questions a minute and 100 a day.",
-        openrouter: "Free models: 20 questions a minute and 50 a day. The list changes often, and the companies running them may keep what you send.",
-        anthropic: "Paid: Anthropic bills your account for each question.",
-        openai: "Paid: OpenAI bills your account for each question."
+        openrouter: "Free models: 20 questions a minute and 50 a day. The list changes often, and the companies running them may keep what you send."
       },
       adult: "I am 18 or older. Google only allows the Gemini API for adults.",
       codes: {
@@ -2698,123 +1417,12 @@ const en = {
         not_configured: "Soki AI is turned off for now.",
         network: "The connection was lost."
       }
-    }
-  },
-  filieres: {
-    groups: {
-      sciences: "Sciences",
-      technology: "Technology",
-      economics: "Economics",
-      letters: "Letters",
-      arts: "Arts",
-      original: "Original"
-    },
-    l1: {
-      exp: "Experimental Sciences",
-      sm: "Mathematical Sciences",
-      st: "Sciences and Technologies",
-      seg: "Economics and Management",
-      lsh: "Letters and Human Sciences",
-      arts: "Applied Arts",
-      charia: "Sharia Sciences",
-      arabic: "Arabic Language"
-    },
-    l2: {
-      "sm-a": "Mathematical Sciences A",
-      "sm-b": "Mathematical Sciences B",
-      pc: "Physical Sciences (PC)",
-      svt: "Life and Earth Sciences (SVT)",
-      agro: "Agronomic Sciences",
-      ste: "Electrical Sciences and Technologies",
-      stm: "Mechanical Sciences and Technologies",
-      seg: "Economic Sciences",
-      sgc: "Accounting Management Sciences",
-      lettres: "Letters",
-      sh: "Human Sciences",
-      arts: "Applied Arts",
-      charia: "Sharia Sciences",
-      arabic: "Arabic Language"
-    }
+    }, window: { open: "Ask Soki AI", ask: "Ask Soki", title: "What is unclear?", placeholder: "Ask a question", askQuote: "Your question about this passage", explainThis: "Explain this passage to me.", pen: "Pen", penHelp: "Draw over the text or the formula", penDone: "Cancel", penEmpty: "No text there. Try again on a sentence or a formula.", removeQuote: "Remove the passage", full: "Open the full page", share: "Share this chat", sharedBy: "A chat with Soki AI, shared by {name}", keep: "Continue this chat", needKey: "Add a free AI key to get answers.", addKey: "Add", viewLesson: "The lesson is open next to the chat", quick: { explain: { label: "Explain this page", say: "Explain this lesson to me, step by step." }, simple: { label: "Make it simple", say: "Explain the main idea very simply, with an example from everyday life." }, example: { label: "An example", say: "Give me a solved example on this lesson." }, quiz: { label: "Test me", say: "Ask me 5 short questions on this lesson, one at a time." } } }
   },
   filiere: {
-    confirmBodyEmpty: "You have no finished lessons or exams here, so nothing is frozen. Your streak and everything else stay as they are.",
     soon: "Soon",
     title: "Your semester",
-    notChosen: "Not chosen yet",
-    legacyHint: "Choose your semester",
-    choose: "Choose",
-    level: "Level",
-    frozenTitle: "Frozen filières",
-    frozenSub: "Your lesson progress and done exams from another branch are kept here. They come back when you switch back.",
-    frozenMeta: "{count} lessons done · {exams} exams done · frozen on {date}",
-    switchBack: "Switch back",
-    changeTitle: "Change your semester",
-    confirmTitle: "Change your semester?",
-    confirmBody: "Your lesson progress and done exams here go back to 0 and stay frozen in grey. Your streak and everything else stay as they are. Nothing is deleted: switch back and they return.",
-    confirmBodyRestore: "You were in this filière before. Your old progress and lessons will be unfrozen.",
-    confirm: "Yes, change it",
-    confirmRestore: "Yes, switch back",
-    changed: "Semester changed",
-    restored: "Semester restored with your old progress",
-    backTitle: "Switch back?",
-    backBody: "Go back to {name}? Your {count} finished lessons will be unfrozen and your current progress will be frozen."
-  },
-  devtools: {
-    theme: "Light or dark",
-    search: "Search a tool, project or author",
-    clearSearch: "Clear search",
-    count: "Showing {shown} of {total} projects",
-    categories: "Categories",
-    featured: "Featured model",
-    by: "by",
-    discover: "Explore it",
-    openModel: "Open on Hugging Face",
-    openRepo: "Open {name} on GitHub",
-    archived: "Archived",
-    stars: "stars",
-    also: "Also in this category:",
-    empty: "Nothing matches your search.",
-    reset: "Clear search and filters",
-    note: "These repositories are projects to study and learn from. Not each one is a ready-made tool for the job listed.",
-    totals: "{projects} projects for {tools} needs. GitHub figures as of {date}.",
-    back: "All projects",
-    onGithub: "Open on GitHub",
-    website: "Website",
-    otherLicense: "Own licence",
-    totalStars: "Stars in total",
-    forks: "Forks",
-    repos: "Repositories",
-    followers: "Followers",
-    language: "Language",
-    license: "Licence",
-    updated: "Last update",
-    about: "About",
-    build: "What you can build with it",
-    screenshots: "Screenshots",
-    enlarge: "Enlarge picture {n}",
-    previous: "Previous",
-    next: "Next",
-    close: "Close",
-    topRepos: "Most popular repositories",
-    readMore: "Read the rest on GitHub",
-    clone: "Get the code",
-    copy: "Copy",
-    copied: "Copied",
-    roles: "What it can do for you",
-    topics: "Topics",
-    contents: "In this README",
-    related: "Related projects",
-    pager: "Other projects",
-    cats: {
-      all: "All tools",
-      ai: "AI and intelligence",
-      assessment: "Assessment and exams",
-      pedagogy: "Pedagogy and learning science",
-      science: "Maths and science",
-      content: "Educational content and documents",
-      infra: "Developer infrastructure",
-      study: "Also worth studying",
-    },
+    
   },
   credits: {
     title: "Credits",
@@ -2826,7 +1434,7 @@ const en = {
       maths: "Maths",
       fonts: "Typeface",
       games: "Games and chess",
-      studio: "Studio tools",
+      studio: "Whiteboard",
       pictures: "Pictures and logos",
       built: "Built with"
     },
@@ -2847,103 +1455,14 @@ const en = {
       cburnett: "The chess piece pictures.",
       excalidraw: "The drawing engine of the whiteboard.",
       tauri: "The frame of the Windows app, written in Rust.",
-      devicon: "Logos of programming languages and tools in Skills.",
-      wikimedia: "Some logos and flat pictures in Skills (Python, SQL, C, AI, mental calculation).",
+      devicon: "Logos of programming languages and tools.",
+      wikimedia: "Some logos and flat pictures (Python, C).",
       simpleicons: "The Arduino logo in Skills.",
       icons8: "The flat calculator picture in Skills.",
       next: "The web framework behind Soki.",
       react: "The interface library.",
       motion: "Animations of the interface.",
-      material: "The design system behind the look of Soki."
-    }
-  },
-  grades: {
-    skipped: "Not counted",
-    title: "Grades",
-    subtitle: "Pick the exam and your filière, type your marks and see your average.",
-    examLabel: "Exam",
-    exam: {
-      cc: "Continuous assessment",
-      regional: "Regional exam",
-      national: "National exam"
-    },
-    examHint: {
-      cc: "The marks your school gives you during the year.",
-      regional: "The 1 Bac exam, called jihawi.",
-      national: "The 2 Bac exam, called watani."
-    },
-    yearLabel: "Year",
-    year: {
-      "1": "1 Bac",
-      "2": "2 Bac"
-    },
-    weight: "{n}% of the Bac",
-    ccNote: "Each subject starts with one control. Press plus to add more (up to {max}), or minus to remove it all if you do not have that subject: it is then left out of the average.",
-    subjectAvg: "Average {value}",
-    controlShort: "C{n}",
-    controlHint: "Control {n} mark out of 20 for {subject}",
-    addControl: "Add a control for {subject}",
-    removeControl: "Remove the last control for {subject}",
-    filiereLabel: "Your filière",
-    subject: "Subject",
-    coef: "Coef.",
-    mark: "Mark",
-    markHint: "Mark out of 20 for {subject}",
-    markError: "Between 0 and 20",
-    resultTitle: "Your average",
-    outOf: "out of 20",
-    filled: "{done} of {total} subjects filled",
-    partial: "This is the average of the subjects you filled in so far.",
-    empty: "Type your marks to see your average.",
-    points: "{points} points out of {max}",
-    reset: "Clear marks",
-    mention: {
-      fail: "Below 10",
-      passable: "Passable",
-      assezBien: "Assez bien",
-      bien: "Bien",
-      tresBien: "Très bien"
-    },
-    finalTitle: "Final Bac average",
-    finalLead: "Your Bac average is 25% continuous assessment, 25% regional exam and 50% national exam.",
-    finalCc: "Continuous assessment",
-    finalRegional: "Regional exam",
-    finalNational: "National exam",
-    use: "Use my result",
-    finalResult: "Bac average",
-    finalMissing: "Fill the three averages to see your final result.",
-    note: "The coefficients come from tawjih.info and 9raya.ma. The ministry does not confirm them and they can change each year. Nothing you type here is saved.",
-    subjects: {
-      math: "Mathematics",
-      pc: "Physics and Chemistry",
-      svt: "Life and Earth Sciences (SVT)",
-      philo: "Philosophy",
-      lv2: "Second foreign language",
-      lv1: "First foreign language (French)",
-      ar: "Arabic",
-      hg: "History and Geography",
-      isl: "Islamic education",
-      eng: "Engineering sciences",
-      plant: "Plant and animal sciences",
-      ges: "General economics and statistics",
-      cmf: "Accounting and financial maths",
-      eoae: "Economy and business organisation",
-      comm: "Communication design and multimedia",
-      env: "Environment design",
-      prod: "Product design",
-      tafsir: "Tafsir and Hadith",
-      fiqh: "Fiqh and Usul",
-      adab: "Literature (Adab)",
-      ling: "Language sciences",
-      farid: "Inheritance and timekeeping",
-      trans: "Translation",
-      pe: "Physical education",
-      beh: "Behaviour",
-      law: "Law",
-      info: "Management informatics",
-      doc: "Documentation",
-      ginfo: "Informatics and infographics",
-      art: "Visual culture and art history"
+      material: "The design system behind the look of Soki.", threejs: "The 3D views of the lab."
     }
   },
   whiteboard: {
@@ -2997,7 +1516,7 @@ const en = {
         private: "This board only accepts people the owner invited.",
         banned: "You cannot join this board.",
         full: "This board is full."
-      }
+      }, accessChanged: "Your access to this board changed."
     },
     subtitle: "Your boards are saved to your account. Open them any time, on any device.",
     new: "New board",
@@ -3108,9 +1627,6 @@ const en = {
   admin: {
     "title": "Admin",
     "lead": "Manage users, content and the site. Every action is logged.",
-    "mailOff": "Email is not configured: sign-in codes are not asked. Set POSTAL_URL and POSTAL_API_KEY (README, Postal setup).",
-    "mailDev": "Email is in development mode: codes are only written in the server console, nothing is sent.",
-    "mailOk": "Email sends through your Postal server.",
     "failed": "That did not work",
     "saved": "Saved",
     "removed": "Removed",
@@ -3125,25 +1641,14 @@ const en = {
     "prev": "Previous page",
     "next": "Next page",
     "remove": "Remove",
-    "removeTitle": "Remove this?",
     "removeBody": "“{name}” will be deleted for good. This cannot be undone.",
-    "log": "Recent admin actions",
-    "reports": "Open reports: {n}",
     "loading": "Loading",
     "username": "Username",
-    "email": "Email",
     "bio": "Bio",
-    "level": "Year",
     "filiere": "Semester",
     "removeAvatar": "Remove profile picture",
     "confirm": "Confirm",
     "typeName": "Type the username to confirm",
-    "tabs": {
-      "overview": "Overview",
-      "users": "Users",
-      "content": "Content",
-      "site": "Site"
-    },
     "stats": {
       "users": "Accounts",
       "newUsers": "New in 7 days",
@@ -3161,27 +1666,10 @@ const en = {
     },
     "types": {
       "posts": "Posts",
-      "communities": "Communities",
       "shared": "Discover items",
       "lessons": "Studio lessons",
       "boards": "Whiteboards",
       "rooms": "Rooms"
-    },
-    "site": {
-      "signupsOpen": "New accounts allowed",
-      "aiOn": "Soki AI switched on",
-      "announcement": "Show an announcement",
-      "note": {
-        "ar": "Announcement in Arabic",
-        "fr": "Announcement in French",
-        "en": "Announcement in English"
-      }
-    },
-    "levels": {
-      "1": "University",
-      "2": "2nd year Bac",
-      "free": "Free candidate",
-      "other": "Other"
     },
     "counts": {
       "streak": "day streak",
@@ -3212,101 +1700,41 @@ const en = {
       "block": "Block @{name}? They are signed out and cannot log in.",
       "unblock": "Let @{name} log in again?",
       "delete": "Delete @{name} and everything they made. This cannot be undone."
-    }, sections: { keys: "Activation keys", reports: "Reports" }, sectionHelp: { keys: "Make one-use keys. A person needs one to create an account.", reports: "Messages that people reported." }, keys: { failed: "That didn't work. Try again.", copied: "Copied", new: "New keys", newHelp: "Each key creates one account.", count: "How many", generate: "Generate", list: "Keys: {n}", copyAll: "Copy all", copy: "Copy", delete: "Delete", usedBy: "Used by {name}", unused: "Not used yet" }, actions_log: { keys_create: "Created activation keys", keys_delete: "Deleted an activation key" }, features: { names: { tds: "TDs", lab: "Lab" } }
+    }, sections: { keys: "Activation keys", reports: "Reports" }, sectionHelp: { keys: "Make one-use keys. A person needs one to create an account.", reports: "Messages that people reported." }, keys: { failed: "That didn't work. Try again.", copied: "Copied", new: "New keys", newHelp: "Each key creates one account.", count: "How many", generate: "Generate", list: "Keys: {n}", copyAll: "Copy all", copy: "Copy", delete: "Delete", usedBy: "Used by {name}", unused: "Not used yet" }, actions_log: { keys_create: "Created activation keys", keys_delete: "Deleted an activation key" }, features: { names: { tds: "TDs", lab: "Lab", finals: "Past finals", ai: "Soki AI", together: "Together", easy: "Very easy lessons", keys: "AI key tutorial", arena: "Quiz and live games" } }
   },
   home: {
     friends: {"online": "Online friends", "title": "Friends", "empty": "Your friends appear here once you chat or duel with someone. Start in", "now": "Online now"},
-    hello: "Hi {name}",
     ring: "Your program",
     ringDone: "{done} of {total} lessons",
     subjects: "Your subjects",
     stats: {"streak_done":"Studied today","streak_new":"Not studied yet today","title":"Your statistics","streak":"Day streak","best":"Best: {n}","lessons":"Lessons completed","program":"{n}% of your program","daily":"Challenge streak","daily_new":"Today's challenge is waiting","daily_started":"Finish today's challenge","daily_done":"Done for today","screen":"Time on Soki today"},
     title1: "Your university journey",
     title2: "starts here",
-    subtitle: "Lessons, TDs, labs and challenges for university students, all in one place. Soki is here to help.",
-    start: "Get started",
-  },
-  concours: {
-    kicker: "Entrance exams",
-    title: "Concours",
-    lead: "Past entrance exams of Moroccan schools and universities, written as Soki pages: answer, time yourself, open the Astuce for a hint, then check the correction.",
-    kind: "Entrance exam",
-    tipsCount: "{n} tips",
-    back: "Back to concours",
-    tip: "Astuce",
-    hideTip: "Hide the astuce",
-    tipTag: "Astuce",
-    tipSoki: "written by Soki",
-    marking: {
-      title: "Marking",
-      line: "Right {right}, wrong {wrong}, blank {blank}",
-      rightItem: "the question's points",
-      multi: "several answers ticked {n}",
-      noHalf: "No half mark.",
-      floor: "A part total never goes below {n}.",
-      perPart: "per part",
-      canadian: "Canadian system",
-      blank: "Blank",
-      right: "Right",
-      wrong: "Wrong",
-      negative: "A wrong answer removes points: the total can become negative.",
-    },
-    allSchools: "All schools",
-    schoolLabel: "School or university",
-    allSubjects: "All subjects",
-    allYears: "All years",
-    yearLabel: "Year",
-    progressLabel: "Progress",
-    progress: { all: "All", todo: "To do", started: "In progress", done: "Done" },
-    search: "Search a school, subject or year",
-    searchLabel: "Search concours",
-    emptyTitle: "No concours yet",
-    emptyBody: "Entrance exams are being written. Check back soon.",
-    schools: { ensam: "ENSAM", ensa: "ENSA", medecine: "FMP", ensck: "ENSCK", ispits: "ISPITS", fmd: "FMD", apesa: "APESA" },
-    schoolNames: { ensam: "National School of Arts and Crafts", ensa: "National School of Applied Sciences", medecine: "Faculties of Medicine, Dental Medicine and Pharmacy", ensck: "National School of Chemistry, Kénitra", ispits: "Higher Institutes of Nursing Professions and Health Techniques", fmd: "Faculty of Dental Medicine, Rabat", apesa: "APESA entrance competition (general admission test)" },
+    subtitle: "Lessons, TDs, old finals and a real code editor. Everything you need to pass your semester.",
+    start: "Get started", resume: "Continue", takeFinal: "Take an old final", quick: "Get to work", tiles: {"tds":"The sheets of your professors, corrected","finals":"{n} real questions, with the timer","editor":"Python, C and pseudo-code, step by step","ai":"Ask anything about your lessons", together: "Study with your friends"},
   },
   exams: {
-    showMore: "Show more ({n})",
-    showLess: "Show less",
-    title: "Exams",
-    leadNational: "Past national exams of your filière, written as Soki pages: answer, time yourself, then check the correction.",
-    leadRegional: "Past regional exams of your filière, written as Soki pages: answer, time yourself, then check the correction.",
-    sessionLabel: "Session",
-    search: "Search a year",
-    searchLabel: "Search exams",
-    countOne: "1 exam",
-    count: "{n} exams",
+    search: "Search a sheet",
+    searchLabel: "Search a sheet",
     doneOf: "{done} / {total} done",
-    done: "Done",
     markDone: "Mark as done",
     markUndone: "Mark as not done",
-    noMatch: "No exam matches your search.",
-    emptyTitle: "No exams for your filière yet",
-    emptyBody: "Exams for your filière are being written. Check back soon.",
-    otherTitle: "No Bac exams for your level",
-    otherBody: "Your account is set to Other, so there are no regional or national exams here.",
-    noFiliereTitle: "Choose your filière",
-    noFiliereBody: "Pick your filière in the settings to see its exams.",
-    openSettings: "Open settings",
-    national: "National exam",
-    regional: "Regional exam",
-    start: "Start the exam",
+    noMatch: "No sheet matches your search.",
+    start: "Start",
     resume: "Continue",
     hours: "{n} h",
     minutes: "{n} min",
-    points: "{n} pts",
     exercises: "{n} exercises",
     scored: "Score {score} / {total}",
-    share: "Share this exam",
+    share: "Share this sheet",
     inProgress: "In progress",
     notStarted: "Not started yet",
-    statAvailable: "Exams",
     statDone: "Done",
     statAverage: "Average /20",
     resumeTitle: "Continue where you left off",
     subjectLabel: "Subject",
     page: {
-      back: "All exams",
+      back: "All the sheets",
       coefficient: "Coefficient {n}",
       duration: "Duration",
       session: "Session",
@@ -3336,8 +1764,8 @@ const en = {
       showAll: "Show all corrections",
       hideAll: "Hide all corrections",
       clear: "Clear my answers",
-      clearTitle: "Clear this exam?",
-      clearBody: "Your answers, grades, highlights, drawings and timer for this exam will be erased from this device.",
+      clearTitle: "Clear this sheet?",
+      clearBody: "Your answers, marks, highlights, drawings and timer for this sheet will be erased from this device.",
       clearConfirm: "Clear",
       cancel: "Cancel",
       timer: "Timer",
@@ -3348,19 +1776,19 @@ const en = {
       reset: "Reset",
       timeUp: "Time is up",
       download: "Download PDF",
-      pdfTitle: "Download this exam",
+      pdfTitle: "Download this sheet",
       pdfBody: "A Soki PDF made from this page, ready to print.",
-      pdfSubject: "Subject only",
-      pdfFull: "Subject and correction",
+      pdfSubject: "Questions only",
+      pdfFull: "Questions and solutions",
       pdfGo: "Download",
       pdfBusy: "Preparing...",
       pdfFailed: "The PDF could not be made. Try again.",
       pdfUnavailable: "PDF downloads are not available on this server right now.",
       saved: "Your answers are saved on this device only.",
       jump: "Go to",
-      end: "End of the exam",
-      markDone: "Mark this exam as done",
-      isDone: "Exam done",
+      end: "End of the sheet",
+      markDone: "Mark this sheet as done",
+      isDone: "Sheet done",
       mathPlaceholder: "Write your answer",
       check: "Check",
       retry: "Try again",
@@ -3395,7 +1823,7 @@ const en = {
       left: "Move left",
       right: "Move right",
       backspace: "Delete",
-      newLine: "New line"
+      newLine: "New line", hold: "Hold Shift to use this keyboard with your real keys. Shift + Tab changes the page.", holdShort: "Hold Shift"
     },
     hl: {
       title: "Highlight",
@@ -3436,70 +1864,21 @@ const en = {
       undo: "Undo",
       clear: "Erase all drawings"
     },
-    variant: "Paper {n}",
-    session: {
-      all: "All",
-      normale: "Normale",
-      rattrapage: "Rattrapage"
-    },
-    lang: {
-      fr: "French",
-      ar: "Arabic",
-      en: "English",
-      de: "German",
-      es: "Spanish",
-      it: "Italian"
-    },
-    subjects: {
-      english: "English",
-      mathematics: "Mathematics",
-      "physics-chemistry": "Physics and Chemistry",
-      svt: "Life and Earth Sciences (SVT)",
-      "engineering-sciences": "Engineering sciences",
-      "plant-and-animal-sciences": "Plant and animal sciences",
-      "general-economics-and-statistics": "General economics and statistics",
-      "economy-and-organisation-of-firms": "Economy and business organisation",
-      "accounting-and-financial-mathematics": "Accounting and financial maths",
-      "communication-design-and-multimedia": "Communication design and multimedia",
-      "environment-design": "Environment design",
-      "product-design": "Product design",
-      "tafsir-and-hadith": "Tafsir and Hadith",
-      "fiqh-and-usul": "Fiqh and Usul",
-      adab: "Literature (Adab)",
-      "arabic-linguistics": "Language sciences",
-      "al-fara-id-wal-tawqit": "Inheritance and timekeeping",
-      arabic: "Arabic",
-      "history-geography": "History and Geography",
-      "islamic-education": "Islamic education",
-      philosophy: "Philosophy",
-      "first-foreign-language": "French",
-      general: "General admission test",
-      "second-foreign-language": "Second foreign language"
-    }
+    
   },
   share: {
     title: "Share",
-    action: "Share",
     copy: "Copy link",
     copied: "Link copied",
     more: "More",
     download: "Save image",
     failed: "The image could not be made. Try again.",
     close: "Close",
-    qr: "QR code",
     qrLabel: "QR code for {title}",
-    theme: "Colour",
-    themes: {
-      soki: "Soki",
-      ocean: "Ocean",
-      sunset: "Sunset",
-      grape: "Grape",
-      night: "Night"
-    },
     profile: "Share profile",
     kinds: {
       lesson: "Lesson on Soki",
-      room: "Study room on Soki"
+      
     }
   },
   nearby: {
@@ -3601,59 +1980,36 @@ const en = {
     main: "Main menu",
     home: "Home",
     courses: "Lessons",
-    exams: "Exams",
-    concours: "Concours",
     challenges: "Challenges",
-    community: "Community",
     profile: "Profile",
     settings: "Settings",
     notifications: "Notifications",
     noNotifications: "No notifications yet",
     planner: "Planner",
     whiteboard: "Whiteboard",
-    discover: "Discover",
     messages: "Messages",
     sokiAi: "Soki AI",
-    tawjih: "Tawjih",
-    grades: "Grades",
-    rooms: "Rooms",
-    arena: "Arena",
-    skills: "Skills",
-    studio: "Studio",
+    arena: "Quiz",
     download: "Download",
     collapse: "Collapse menu",
     expand: "Expand menu",
     group_study: "Study",
     group_social: "Social",
-    group_explore: "Explore",
     group_me: "Me",
     screenTime: "Screen time",
     hint_home: "Your day at a glance",
     hint_courses: "Read your lessons",
-    hint_exams: "Past national exams",
-    hint_concours: "Entrance exams of schools and universities",
     hint_sokiAi: "Ask your study helper",
     hint_planner: "Plan your week",
     hint_whiteboard: "Draw and solve",
     hint_challenges: "Quizzes and duels",
-    hint_community: "Ask and answer",
     hint_messages: "Chat with friends",
-    hint_rooms: "Study together live",
-    hint_arena: "Live quiz games",
-    hint_discover: "Things students shared",
-    hint_skills: "Learn new skills",
-    hint_studio: "Make lessons and labs",
-    hint_tawjih: "What to do after the Bac",
-    hint_grades: "Work out your average",
+    hint_arena: "20 questions per lesson",
     hint_download: "Get the Soki app",
     hint_profile: "You and your progress",
     hint_settings: "Look, language, privacy",
     hint_screenTime: "How long you studied",
-    hint_admin: "Manage the site", tds: "TDs", lab: "Lab", hint_tds: "Tutorial sheets", hint_lab: "Try experiments", group_tools: "Tools",
-  },
-  pages: {
-    comingTitle: "Coming soon",
-    comingSubtitle: "This page is empty for now. Soki is still getting it ready.",
+    hint_admin: "Manage the site", tds: "TDs", lab: "Lab", hint_tds: "Tutorial sheets", hint_lab: "Try experiments", group_tools: "Tools", finals: "Past finals", together: "Together", keys: "Get an AI key", easy: "Super easy", hint_easy: "Lessons explained very simply",
   },
   mascot: {
     idleLogin: "Welcome back!",
@@ -3663,14 +2019,6 @@ const en = {
     peeking: "Oops… I can see it",
     error: "Hmm, something's off!",
     happy: "Yay! Let's study!",
-  },
-  oauth: {
-    hint: "Continue with Google or Discord",
-    orSignUpWith: "or sign up with",
-    accountTitle: "Almost done",
-    accountSubtitle: "Your {provider} account will be used to log in. No password needed.",
-    linkedWith: "Linked with {provider}",
-    noEmail: "No e-mail shared",
   },
   notFound: {
     title: "This page got lost",
@@ -3684,11 +2032,10 @@ const en = {
     bio: "Bio",
     bioHint: "A few words about you ({count}/160)",
     memberSince: "Joined {date}",
-    level: "Year",
     stats: {
       streak: "Day streak",
       lessons: "Lessons done",
-      lessonsHint: "Lessons you finish in Courses and Skills.",
+      lessonsHint: "The lessons you finished.",
       screen: "Screen time",
     },
     publicInfo: "Public info",
@@ -3848,10 +2195,9 @@ const en = {
     oauth_expired: "This sign-up took too long. Start again with Google or Discord.",
     google_not_set_up: "Google sign-in isn't set up yet.",
     discord_not_set_up: "Discord sign-in isn't set up yet.", key_invalid: "This key is not valid or was already used.", key_format: "A key looks like SOKI-XXXXX-XXXXX-XXXXX.",
-  }, semesters: { level: "Semester", s1: "Semester 1", s2: "Semester 2", s3: "Semester 3", s4: "Semester 4", s5: "Semester 5", s6: "Semester 6" }, lab: { title: "Lab", lead: "Try the experiments that go with your lessons.", count: "Experiments: {n}", soon: "Soon", emptyTitle: "No experiments yet", emptyBody: "They are on the way. A lesson that has one will show a Lab tab.", labs: { mecanique: {"name":"Point mechanics lab","body":"Motion, forces and energy of a point."}, electrostatique: {"name":"Electrostatics lab","body":"Charges, fields and potential."}, programmation: {"name":"Programming lab","body":"Write algorithms and run them."}, fonctions: {"name":"Graphing calculator","body":"Plot functions, points and sliders on a live graph."} }, open: "Open" }, tds: { title: "TDs", lead: "Your tutorial sheets, subject by subject.", emptyTitle: "No TDs yet", emptyBody: "They will appear here soon.", count: "Exercises: {n}", back: "All TDs", note: "Proposed solutions: check them with your teacher." }, sim: { projectile: { title: "Projectile motion", lead: "Change the launch speed, angle and gravity, and follow the point along its path." }, collision: { title: "Collision of two carts", lead: "Momentum is always kept. Kinetic energy is kept only when the restitution is 1." }, cooling: { title: "Newton's law of cooling", lead: "The practical work on hot water: the temperature gap shrinks exponentially." }, field: { title: "Field of two charges", lead: "Field lines of two point charges, with the field and potential where you touch." }, refraction: { title: "Reflection and refraction", lead: "The Snell-Descartes practical work: find the critical angle and total reflection." }, lens: { title: "Thin lens", lead: "Move the object and change the focal length. A negative value gives a diverging lens." }, tracer: { title: "Run an algorithm step by step", lead: "Choose a program, give it values, and watch each variable change line by line." }, bits: { title: "8 bits", lead: "Switch the bits on and off and read the number in several bases." }, words: { trajectory: "Trajectory", speed: "Speed", angle: "Angle", gravity: "Gravity", instant: "Time", range: "Range", height: "Highest point", duration: "Flight time", collision: "Collision", restitution: "Restitution", momentum: "Momentum", kinetic: "Kinetic energy", temperature: "Temperature", startTemp: "Starting temperature", roomTemp: "Room temperature", coolingConstant: "Cooling constant", halfGap: "Half the gap after", field: "Field", potential: "Potential", distance: "Distance", tapProbe: "Touch or drag on the picture to move the test point.", refraction: "Refraction", incidence: "Angle of incidence", refracted: "Refracted angle", reflected: "Reflected angle", critical: "Critical angle", totalReflection: "Total reflection", lens: "Thin lens", objectDistance: "Object distance", objectSize: "Object height", magnification: "Magnification", nature: "Image", atInfinity: "At infinity", real: "real", virtual: "virtual", inverted: "upside down", upright: "upright", gcd: "GCD (Euclid)", factorial: "Factorial", prime: "Prime number", change: "Giving change", variables: "Variables", output: "Screen", restart: "Restart", previous: "Back", next: "Next step", decimal: "Decimal", binary: "Binary", hex: "Hexadecimal", octal: "Octal", signed: "Two's complement" } },
-};
+  }, semesters: { level: "Semester", s1: "Semester 1", s2: "Semester 2", s3: "Semester 3", s4: "Semester 4", s5: "Semester 5", s6: "Semester 6" }, lab: { title: "Lab", lead: "Pick a lab, touch the drawing, change the values and watch what happens.", labs: {"fonctions":{"name":"Graphing calculator","body":"Plot functions, points and sliders on a live graph."},"analyse":{"name":"Analysis lab","body":"Limits, sequences, derivatives and Taylor in motion."},"algebre":{"name":"Algebra lab","body":"Truth tables, sets, remainders and Euclid you can play with."},"electrostatique":{"name":"Electrostatics and optics lab","body":"Charges, Gauss, capacitor, light, lenses and mirrors."},"mecanique":{"name":"Thermodynamics lab","body":"Ideal gas, work, heat and calorimetry."},"architecture":{"name":"Computer architecture lab","body":"The processor, binary, logic gates and Karnaugh maps."},"programmation":{"name":"Programming lab","body":"A real editor for Python, C and pseudo-code: run, watch step by step, train."}}, open: "Open" }, tds: { title: "TDs", lead: "Your teachers' sheets, practice on the exam topics and mock exams, all corrected.", note: "Proposed solutions: check them with your teacher.", questions: "{n} questions", all: "All", statSheets: "Sheets", mockTitle: "Mock exam", mockBody: "Exercises picked at random from all the sheets of the subject. A new exam each time.", mockNote: "Subject built by Soki from the sheets of this subject. It is not an official exam.", mockAgain: "Another mock exam", kindLabel: "Type of sheet", fromTeachers: "Teachers' sheets", kind: {"td":"Teacher's sheet","practice":"Practice","homework":"Homework","mock":"Mock exam"}, stamp: {"td":"TD","practice":"Practice","homework":"DM"}, hint: "Ask Soki for a hint", askPrompt: "I'm stuck on this exercise. Give me a hint, not the whole answer:" }, finals: {"title":"Past finals","kicker":"FSSM Marrakech","lead":"Real final exams from previous years. Take them as on exam day, with the timer and the real penalties, then see what to review.","statExams":"Exams","statQuestions":"Questions","statBest":"Best mark /20","resumeTitle":"Exam in progress","mixTitle":"Random quiz","mixBody":"20 real exam questions picked at random in one subject. Different every time.","mixName":"Random quiz: {subject}","session":{"final":"Final","retake":"Retake","mock":"Mock exam","midterm":"Midterm","notes":"Revision notes","mix":"Random quiz"},"typeLabel":"Type","type":{"all":"All","qcm":"Interactive","paper":"Papers to read"},"open":"Open","take":"Take it","again":"Take it again","resume":"Continue","pages":"{n} pages","penalty":"{n} per wrong answer","penaltyShare":"-{n}% per wrong answer","noPenalty":"No penalty","bestNote":"Best mark {n} / 20","notTaken":"Not taken yet","inProgress":"In progress","read":"Read","unread":"Not read yet","noMatch":"No exam matches your search.","search":"Search a year or a topic","back":"All past finals","paper":"Original paper","subject":"Paper","correction":"Correction","sideBySide":"Side by side","pdfSubject":"Paper (PDF)","pdfCorrection":"Correction (PDF)","pageAlt":"Page {n} of {total}","zoomIn":"Zoom in","zoomOut":"Zoom out","onlyCorrected":"Only the corrected copy was kept: the answers are already written on it.","markDone":"Mark as read","isDone":"Read","showPaper":"See the original paper","hidePaper":"Hide the original paper","solvedBySoki":"This paper had no official correction. The answers were worked out by Soki.","mixNote":"Questions taken from the past finals of this subject. The penalty is 0.25 per wrong answer.","modeExam":"Exam conditions","modeExamBody":"{time} on the clock, no help, mark at the end.","modeTrain":"Practice","modeTrainBody":"No timer. Check each question and read why.","ruleRight":"A right answer gives 1 point.","ruleRightVaries":"The points of each question are written next to it.","ruleWrong":"A wrong answer takes away {n} point.","ruleShare":"A wrong answer takes away {n}% of the question.","ruleNone":"A wrong answer takes nothing away.","ruleBlank":"A question left blank gives 0.","ruleScale":"Total {max} points, brought back to 20.","best":"Best mark {note} / 20, taken {n} times","question":"Question {n}","answered":"answered","sheet":"Answer sheet","multi":"Several answers possible","out":"Not on the exam list","flag":"Come back later","figure":"Figure of the exercise","leaveBlank":"Leave blank","explain":"Ask Soki AI","state":{"right":"Right","wrong":"Wrong","partial":"Incomplete","blank":"Blank"},"timeLeft":"Time left","answeredOf":"{n} of {total} answered","trainCount":"{done} of {total} checked","redoTitle":"Questions to redo","submit":"Hand in","submitTitle":"Hand in your paper?","submitAll":"You answered every question.","submitBody":"You left {n} questions blank. They give 0 but take nothing away.","submitFlags":"{n} marked to come back to.","keepGoing":"Keep going","quit":"Give up","quitTitle":"Give up this exam?","stopTrain":"Stop practising","stopTitle":"Stop this practice?","quitBody":"Your answers here will be cleared. Your past marks are kept.","great":"Excellent work","passed":"You passed","failed":"Not yet, but you know what to review","resultLine":"{points} points out of {max}.","resultTime":"Done in {time}.","better":"{n} better than your best mark","lower":"{n} below your best mark","lost":"Wrong answers cost you {lost} points. By leaving them blank you would have {note} / 20.","toReview":"What to review","retake":"Take it again","redoWrong":"Redo the {n} missed","filter":"Show","show":{"all":"All","wrong":"Wrong","blank":"Blank"},"explainPrompt":"Explain this exam question step by step: why the right answer is right and why the others are wrong.","myAnswer":"My answer was {answer}.",}, crash: { title: "This page didn't open", body: "Something went wrong on our side. Try again in a moment.", retry: "Try again" }, live: { online: "Online", offline: "Offline", sayHint: "Say something…", say: "Write above your mouse ( / )", follow: "Follow their pages", leave: "Leave", stop: "Stop the visit", join: "Join", joinTitle: "See what {name} is doing", withYou: "{name} is with you", youWith: "You are with {name}", sees: "They see this page and your mouse", tip: "Press / to write above your mouse", away: "On a private page for now", ended: "The visit is over", ring: "Invites you to {name}", errors: { offline: "This person is not on the site right now.", private: "This person is on a private page. Try again in a moment.", forbidden: "This person does not accept visits.", alone: "This person wants to stay alone for a few minutes.", user: "Account not found.", self: "That is you." }, at: { site: "On the site", home: "On the home page", courses: "Choosing a lesson", subject: "Browsing {name}", lesson: "Reading {name}", easy: "Super easy: {name}", tds: "Choosing a tutorial sheet", sheet: "Working on {name}", mock: "Mock exam: {name}", finals: "Choosing an old exam", final: "Old exam: {name}", mix: "Mixed exam: {name}", lab: "In the {name} lab", editor: "Writing code", planner: "In the planner", challenges: "Playing challenges", arena: "Choosing a quiz", profile: "On a profile", people: "On a profile", settings: "In the settings", messages: "In messages", sokiAi: "Talking to Soki AI", whiteboard: "In the whiteboards", board: "Drawing on a whiteboard", together: "In a Together room", quiz: "Quiz: {name}", download: "On the apps page", keys: "Reading the key guide", nearby: "Nearby" }, privacy: { page: "Show which page I am on", pageSub: "Your friends see it next to your name. Private pages such as messages and settings are never named in detail.", join: "Let friends join my page", joinSub: "They appear as a mouse and can write above it. You always see who is there and can stop it. Site admins can also join." }, goTo: "Go to {name}" }, embed: { kind: { page: "Page on Soki", boardInvite: "Whiteboard invitation", room: "Together room", person: "Profile", chat: "Soki AI chat", countdown: "Countdown", code: "Code together", quiz: "Quiz", easy: "Super easy lesson", game: "Live quiz game" }, go: { joinBoard: "Open the board", joinRoom: "Join the room", seeProfile: "See the profile", readChat: "Read the chat", addCountdown: "Add to my planner", openCode: "Write with them", open: "Open", playQuiz: "Take the quiz", joinGame: "Join the game" }, gone: "No longer available", goneBody: "The link expired or was closed.", inside: "{n} inside right now", emptyRoom: "Nobody inside yet", left: "{d} d {h} h left", by: "From {name}", play: "Play the video", sendTitle: "Send to a friend", search: "Search for a friend", send: "Send", sent: "Sent", group: "Group", nobody: "Nobody with that name", noFriends: "Add friends in Messages, then you can send them anything from here.", sendFailed: "It was not sent. Try again.", link: "Link or QR code", preview: "Shared something" }, together: { title: "Study together", lead: "Open a room, call your friends, and work on the same page. You see each other, talk, and help each other.", can: { voice: "Voice", work: "Lessons, TD, exams", watch: "Videos in sync", draw: "Board and code" }, create: { title: "New room", name: "Room name", go: "Open the room" }, join: { title: "I have a code", code: "Room code", hint: "Six letters or digits, given by a friend.", goneTitle: "This room is closed", goneBody: "The code changed or the room was ended.", empty: "Nobody inside right now." }, friendsRooms: "Your friends are studying", myRooms: "My rooms", noRooms: "Your rooms stay here: notes, chat and highlights are kept.", live: "Live", noActivity: "Nothing open yet", inside: "{n} inside", members: "{n} members", back: "All rooms", quit: "Leave this room for good", closed: "The room was closed, or you were removed.", reconnecting: "Reconnecting…", quoted: "Sent to the chat", tabs: { page: "Page", chat: "Chat", people: "People", watch: "Watch", notes: "Notes" }, ws: { label: "Workspaces", group: "Together", mine: "Me", mineHint: "Your own copy. The others can open it to help you.", openHint: "Open {name}'s work and help" }, bring: "Bring everyone here", rejoin: "Back to the group", change: "Open something else", browse: "Browse", following: "You follow {name}", stopFollow: "Stop", hand: "Raise my hand", react: "React", chat: { write: "Write to the room", failed: "The chat did not load." }, notes: { hint: "Write together: a plan, formulas to remember, questions for the teacher…", shared: "Everyone writes on the same page", save: "Save" }, people: { you: "you", owner: "Owner", group: "Working with the group", own: "Working alone", helping: "Helping {name}", away: "Not here", notHere: "Not in the room", follow: "Follow {name}", open: "Open their work", kick: "Remove from the room", kicked: "{name} was removed" }, invite: { button: "Invite", title: "Invite friends · code {code}" }, settings: { title: "Room settings", save: "Rename", end: "Delete the room", open: "Open to my friends", openSub: "They see it in their list, and the code works. Off: only people you invite.", lead: "Everyone can change the page", leadSub: "Off: only you choose the page and the video.", ptt: "Push to talk", pttSub: "Mics stay off until you hold the space bar or the button.", newCode: "New code" }, timer: { title: "Focus timer", lead: "One timer for the whole room.", focus: "Focus", break: "Break", stop: "Stop the timer", focusOver: "Focus time is over. Take a break!", breakOver: "The break is over. Back to work!" }, voice: { bar: "Voice and reactions", join: "Join voice", leave: "Leave voice", mute: "Mute", unmute: "Unmute", ptt: "Push to talk (space bar)", hold: "Hold to talk", deaf: "Mute everyone for me", camera: "Camera", screen: "Share my screen", denied: "The browser blocked the mic. You can listen; allow the mic to talk.", noMic: "No mic found. You can still listen.", insecure: "Voice needs a secure address (https).", shareFailed: "Sharing did not start." }, watch: { video: "Videos", web: "Websites", find: "Search", findVideo: "Search or paste a YouTube link", findSite: "Search or paste an address", results: "Results", nothing: "Nothing found.", noKey: "Paste the link of the video here. To find one:", onYoutube: "search on YouTube", slow: "The search did not answer. Try again.", now: "On screen", show: "Show", next: "Next", stop: "Close", queue: "Up next ({n})", up: "Move up", play: "Play now", drop: "Remove", empty: "Watch a course video or a website together. Play, pause and jumps are the same for everyone.", queued: "Added to the queue", started: "The video starts for everyone", siteBlocked: "This site refuses to be shown inside another page. It opens in a new tab.", unmute: "Turn the sound on", blocked: "The author does not allow this video outside YouTube.", error: "The video does not load.", big: "Enlarge", small: "Shrink" }, pick: { title: "What do we open?", search: "Search everywhere", lessons: "Lessons", tds: "TD", finals: "Past CF", quiz: "Quizzes", lab: "Experiments", board: "Whiteboard", code: "Code editor", graph: "Graphs" }, welcome: { title: "The room is ready", lead: "Choose what you do first. Everyone follows you there.", wait: "The owner chooses the page. You can already talk and write.", study: "Lesson, TD or CF", studySub: "Same page, shared answers", code: "Code", codeSub: "Everyone types in the same file", board: "Whiteboard", boardSub: "Draw and explain", watch: "Watch", watchSub: "Videos and websites" }, mark: { mine: "You", add: "Highlight", drop: "Remove", quote: "Send to chat" }, errors: { network: "That did not work. Try again.", notFound: "No room with this code.", closed: "This room is by invitation only.", full: "This room is full.", banned: "You were removed from this room.", limit: "You have too many rooms. Delete one first.", rate: "Too many tries. Wait a few minutes.", notFriends: "You can only invite your friends.", forbidden: "Only the owner can do this." } }, quiz: { title: "Quiz", lead: "{n} questions, sorted by lesson. 20 at a time, with the explanation after each answer.", done: "{done} of {total} done", start: "Start", continue: "Next quiz", lesson: "Read the lesson", part: "Part {n}", one: "Quiz", count: "{n} questions", best: "best score {n}/{total}", hint: "Give me a hint", why: "Explain it to me", explain: "Explain the right answer step by step, simply.", next: "Next", finish: "See my score", again: "Start again", redoWrong: "Redo my mistakes ({n})", nextPart: "Next part", review: "To review", friends: "Your friends' scores", challenge: "Challenge a friend", together: "Do it together", notSaved: "Your score could not be saved.", end: { top: "Excellent, you master this lesson.", good: "Well done. Look at your mistakes and try again.", retry: "Read the lesson again, then redo your mistakes." }, live: { title: "Live game", body: "Everyone answers at the same time, the fastest wins.", code: "Code", join: "Join", host: "Create a game", play: "Play it live", cannot: "This quiz can't be played live.", invite: "Invite friends", first: "Start a game first: its code appears on the screen, then invite." } }, easy: { title: "Super easy", lead: "Each lesson told in a few short cards, with things from everyday life. No big words.", keep: "Remember this", right: "Yes, that's it!", wrong: "Not this one. Try another.", prev: "Previous card", next: "Next", nextLesson: "Next lesson", listen: "Listen", lost: "I still don't get it", full: "The full lesson", ask: "Explain this to me even more simply, with an example from everyday life: {title}" }, };
 
-en.admin = { ...en.admin, ...adminExtra };
+en.admin = merge(en.admin, adminExtra);
 en.siteStatus = siteExtra;
 
 export default en;

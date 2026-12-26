@@ -6,8 +6,9 @@ import { aiStatus } from "@/backend/ai/access.js";
 import { cleanLessonRef, lessonInfo } from "@/backend/ai/lessons.js";
 import { getConversation, listConversations } from "@/backend/ai/store.js";
 import SokiAiScreen from "@/frontend/features/soki-ai/SokiAiScreen";
+import { pageTitle } from "@/frontend/site/title";
 
-export const metadata = { title: "Soki · Soki AI" };
+export const generateMetadata = pageTitle("nav.sokiAi");
 
 export default async function SokiAiPage({ searchParams }) {
   const auth = await getAuth();

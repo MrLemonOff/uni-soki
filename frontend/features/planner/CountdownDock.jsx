@@ -10,6 +10,8 @@ import { ctx } from "../../components/ContextMenu";
 import Icon from "../../components/Icon";
 import IconButton from "../../components/IconButton";
 import MoreMenu from "../../components/MoreMenu";
+import SendTo from "../embeds/SendTo";
+import { countdownLink } from "../embeds/links";
 import SokiMascot from "../../mascot/SokiMascot";
 import { Pop, PopItem } from "./parts";
 import { COLORS, countdownLeft, dateTarget, splitMs } from "./plannerUtils";
@@ -74,6 +76,7 @@ function Units({ parts, timer, t }) {
 
 function Card({ c, now, engine, onEdit, drag }) {
   const { t, locale } = useI18n();
+  const [send, setSend] = useState(false);
   const left = now ? countdownLeft(c, now) : null;
   const timer = c.kind === "timer";
   const running = timer && Boolean(c.endsAt);
@@ -92,6 +95,7 @@ function Card({ c, now, engine, onEdit, drag }) {
     timer && { icon: running ? "pause" : "play", label: playLabel, onSelect: () => engine.startPause(c) },
     timer && (running || c.remaining < c.duration) && { icon: "restart", label: t("planner.cd.reset"), onSelect: () => engine.reset(c) },
     { icon: "edit", label: t("planner.cd.edit"), onSelect: () => onEdit(c) },
+    ...(c.kind === "date" ? [{ icon: "send", label: t("planner.share.menu"), onSelect: () => setSend(true) }] : []),
     { icon: "pin", label: c.pinned ? t("planner.unpin") : t("planner.pin"), onSelect: () => engine.pin(c.id) },
     { icon: c.notify ? "notificationsOff" : "notifications", label: c.notify ? t("planner.cd.mute") : t("planner.cd.unmute"), onSelect: () => engine.edit(c.id, (x) => ({ ...x, notify: !x.notify })) },
     "-",
@@ -119,11 +123,13 @@ function Card({ c, now, engine, onEdit, drag }) {
             label={t("planner.options")}
             items={[
               { icon: "edit", label: t("planner.cd.edit"), onSelect: () => onEdit(c) },
+              ...(c.kind === "date" ? [{ icon: "send", label: t("planner.share.menu"), onSelect: () => setSend(true) }] : []),
               { icon: "pin", label: c.pinned ? t("planner.unpin") : t("planner.pin"), onSelect: () => engine.pin(c.id) },
               { icon: c.notify ? "notificationsOff" : "notifications", label: c.notify ? t("planner.cd.mute") : t("planner.cd.unmute"), onSelect: () => engine.edit(c.id, (x) => ({ ...x, notify: !x.notify })) },
               { icon: "delete", label: t("planner.cd.delete"), danger: true, onSelect: () => engine.remove(c.id) },
             ]}
           />
+          {send && <SendTo open onClose={() => setSend(false)} url={`${window.location.origin}${countdownLink(c)}`} title={t("planner.share.menu")} />}
         </div>
         <div className={styles.cdBottom}>
           {!parts ? (

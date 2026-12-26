@@ -16,6 +16,7 @@ import { COURSES_AREA } from "./areas";
 import OfflineButton from "../offline/OfflineButton";
 import { guess, inApp, later } from "../offline/sync";
 import { keepEntry } from "../offline/store";
+import { openAi } from "../soki-ai/aiWindow";
 import styles from "./Courses.module.css";
 
 export default function LessonPage({ view, area = COURSES_AREA, renderBlock }) {
@@ -128,10 +129,10 @@ export default function LessonPage({ view, area = COURSES_AREA, renderBlock }) {
               </AnimatePresence>
               {(area.api === "/api/skills" || area.api === "/api/courses") && <OfflineButton ids={[offlineId]} />}
               {area.ai && (
-                <Link href={`/soki-ai?lesson=${area.ai}:${course.slug}:${lesson.id}`} className={styles.askAi} data-needs-net="">
+                <button type="button" onClick={() => openAi()} className={styles.askAi} data-needs-net="" data-part="ai">
                   <Icon name="sparkle" size={18} />
                   {t("sokiAi.askButton")}
-                </Link>
+                </button>
               )}
             </div>
           </motion.header>

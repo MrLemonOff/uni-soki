@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { isAdmin } from "./backend/admin/admins.js";
-import { featureOfPath } from "./backend/admin/features.js";
+import { FEATURES, featureOfPath } from "./backend/admin/features.js";
 import { SESSION_COOKIE } from "./backend/config.js";
 
 const DATA = path.join(process.cwd(), "data");
@@ -60,6 +60,7 @@ function crossSite(request) {
   return !host || !own.includes(host);
 }
 
+const OFF_AT_START = FEATURES.filter((f) => f.off).map((f) => f.key);
 const isApi = (p) => p.startsWith("/api/") || p.startsWith("/arena-app");
 
 export async function proxy(request) {
@@ -67,13 +68,12 @@ export async function proxy(request) {
   const secure = process.env.SITE_URL?.startsWith("https://");
   if (secure && request.headers.get("cf-visitor")?.includes('"scheme":"http"')) return NextResponse.redirect(new URL(`${pathname}${search}`, process.env.SITE_URL), 308);
   if (crossSite(request)) return NextResponse.json({ ok: false, message: "cross_site" }, { status: 403, headers: { "Cache-Control": "no-store" } });
-  const site = await readSite();
-  if (!site) return NextResponse.next();
+  const site = (await readSite()) ?? {};
 
   const m = site.maintenance;
   const maintenance = Boolean(m?.on) && (!m.until || Date.parse(m.until) > Date.now()) && !OPEN.some((p) => within(pathname, p));
   const feature = featureOfPath(pathname);
-  const off = !maintenance && feature && (feature === "ai" ? site.aiOn === false : site.features?.[feature] === false);
+  const off = !maintenance && feature && (feature === "ai" ? site.aiOn === false : (site.features?.[feature] ?? !OFF_AT_START.includes(feature)) === false);
   if (!maintenance && !off) return NextResponse.next();
   if (maintenance && (await fromAdmin(request))) return NextResponse.next();
 

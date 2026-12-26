@@ -8,6 +8,7 @@ import { useToast } from "./Providers";
 import { spring } from "../motion/springs";
 import Icon from "./Icon";
 import SokiQr, { QR_PAD, useQrGeometry } from "./SokiQr";
+import SendTo from "../features/embeds/SendTo";
 import styles from "./ShareSheet.module.css";
 
 const INK = ["#0b0d10", "#0b0d10"];
@@ -72,7 +73,7 @@ ${subtitle ? `<text x="${W / 2}" y="${tile.y + tile.h + 160}" text-anchor="middl
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 }
 
-function Sheet({ onClose, url, title, subtitle }) {
+function Sheet({ onClose, onSend, url, title, subtitle }) {
   const { t } = useI18n();
   const toast = useToast();
   const link = useMemo(() => absolute(url), [url]);
@@ -154,6 +155,10 @@ function Sheet({ onClose, url, title, subtitle }) {
           <span>{pretty(link)}</span>
         </button>
         <div className={styles.actions}>
+          <button type="button" onClick={() => onSend(link)} data-main="">
+            <Icon name="send" size={18} />
+            {t("embed.sendTitle")}
+          </button>
           <button type="button" onClick={copy}>
             <Icon name="copy" size={18} />
             {t("share.copy")}
@@ -176,9 +181,19 @@ function Sheet({ onClose, url, title, subtitle }) {
 
 export default function ShareSheet({ open, onClose, url, title, subtitle }) {
   const [mounted, setMounted] = useState(false);
+  const [sending, setSending] = useState(null);
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
-  return createPortal(<AnimatePresence>{open && <Sheet key="share" onClose={onClose} url={url} title={title} subtitle={subtitle} />}</AnimatePresence>, document.body);
+  const send = (link) => {
+    onClose();
+    setSending(link);
+  };
+  return (
+    <>
+      {createPortal(<AnimatePresence>{open && <Sheet key="share" onClose={onClose} onSend={send} url={url} title={title} subtitle={subtitle} />}</AnimatePresence>, document.body)}
+      {sending && <SendTo open onClose={() => setSending(null)} url={sending} />}
+    </>
+  );
 }
 
 export function ShareButton({ url, title, subtitle, className, label, icon = "share", children }) {

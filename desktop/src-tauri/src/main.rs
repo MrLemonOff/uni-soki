@@ -29,10 +29,7 @@ use tauri_plugin_window_state::StateFlags;
 const BAR_HEIGHT: f64 = 40.0;
 const OFFLINE_PAGE: &str = "http://tauri.localhost/offline.html";
 const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disk-cache-size=33554432 --media-cache-size=33554432 --disable-gpu-shader-disk-cache --disable-component-update";
-const DEFAULT_SERVER: &str = match option_env!("SOKI_SITE_URL") {
-    Some(url) => url,
-    None => "https://soki.awtadlabs.com",
-};
+const DEFAULT_SERVER: &str = env!("SOKI_SITE_URL");
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]

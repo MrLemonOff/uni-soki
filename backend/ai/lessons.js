@@ -6,8 +6,8 @@ const REF = /^(courses):([a-z0-9-]{1,80}):([a-z0-9-]{1,80})$/;
 const COURSE_SUBJECTS = {
   analyse: "Real analysis",
   algebre: "Linear and general algebra",
-  electrostatique: "Electrostatics",
-  mecanique: "Point mechanics",
+  electrostatique: "Electrostatics and geometrical optics",
+  mecanique: "Thermodynamics",
   architecture: "Computer architecture",
   programmation: "Algorithms and programming",
 };

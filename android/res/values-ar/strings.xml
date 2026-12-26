@@ -10,4 +10,6 @@
     <string name="update_now">تحديث</string>
     <string name="open_anyway">افتح على أي حال</string>
     <string name="retry">أعد المحاولة</string>
+    <string name="stay_channel">الاتصال لاستقبال الرسائل</string>
+    <string name="stay_title">سوكي يستقبل رسائلك</string>
 </resources>

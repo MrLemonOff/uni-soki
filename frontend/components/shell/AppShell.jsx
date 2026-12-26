@@ -12,7 +12,7 @@ import { spring } from "../../motion/springs";
 import Avatar from "../Avatar";
 import Icon from "../Icon";
 import Logo from "../Logo";
-import { ACCOUNT_NAV, ADMIN_NAV, FULL_PAGE, LEGAL_LINKS, ME_EXTRA, ME_GROUP } from "../../site/routes";
+import { ACCOUNT_NAV, ADMIN_NAV, FULL_PAGE, LEGAL_LINKS, ME_EXTRA, ME_GROUP, ROOM_PAGE } from "../../site/routes";
 import { SiteProvider, useNavGroups, useSite } from "../../site/SiteContext";
 import SiteNotices from "../../features/status/SiteNotices";
 import useInApp from "../../features/offline/native";
@@ -25,7 +25,10 @@ import { worksOffline } from "../../features/offline/paths";
 import { ensureShell, forgetAccount, framed, purgeWeb, register, supported } from "../../features/offline/store";
 import { flush, forgetQueue } from "../../features/offline/sync";
 import styles from "./AppShell.module.css";
-import { refreshNotify, showNotification } from "../../lib/notify";
+import { showNotification, startNotify } from "../../lib/notify";
+import LiveProvider from "../../live/LiveProvider";
+import { getLive } from "../../live/live";
+import AiWindow from "../../features/soki-ai/AiWindow";
 
 const isActive = (pathname, href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -343,11 +346,13 @@ function Notifications() {
     };
     load();
     const id = setInterval(load, 60_000);
+    const offNote = getLive().on("note", load);
     const onVis = () => document.visibilityState === "visible" && load();
     document.addEventListener("visibilitychange", onVis);
     return () => {
       live = false;
       clearInterval(id);
+      offNote();
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [router, t]);
@@ -516,7 +521,7 @@ function Announcement({ note }) {
 
 function useOfflineSetup(online) {
   useEffect(() => {
-    purgeWeb().then(refreshNotify);
+    purgeWeb().then(startNotify);
   }, []);
   useEffect(() => {
     if (!online || framed() || !supported()) return;
@@ -527,7 +532,7 @@ function useOfflineSetup(online) {
   }, [online]);
 }
 
-export default function AppShell({ user, announcement, site, notices, children }) {
+export default function AppShell({ user, announcement, site, notices, embedded = false, children }) {
   const pathname = usePathname();
   const { t } = useI18n();
   const app = useInApp();
@@ -540,7 +545,8 @@ export default function AppShell({ user, announcement, site, notices, children }
   const account = user.isAdmin ? [...ACCOUNT_NAV, ADMIN_NAV] : ACCOUNT_NAV;
   useScreenTime();
   const unread = useUnreadMessages();
-  const full = FULL_PAGE.some((p) => pathname.startsWith(p));
+  const inRoom = ROOM_PAGE.test(pathname);
+  const full = inRoom || FULL_PAGE.some((p) => pathname.startsWith(p));
   const [collapsed, setCollapsed] = useState(false);
   useLayoutEffect(() => {
     try {
@@ -554,10 +560,26 @@ export default function AppShell({ user, announcement, site, notices, children }
       } catch {}
       return !c;
     });
+  if (embedded)
+    return (
+      <SiteProvider value={site}>
+        <LiveProvider user={user}>
+          <div className={styles.embed} data-off={site?.off?.join(" ") || undefined}>
+            <main data-ai-room={full ? "full" : ""} className={`${styles.main} ${styles.mainEmbed} ${full ? styles.mainFull : ""}`}>
+              <div className={styles.content}>{children}</div>
+            </main>
+            <div data-ai-embed="">
+              <AiWindow />
+            </div>
+          </div>
+        </LiveProvider>
+      </SiteProvider>
+    );
   return (
     <SiteProvider value={site}>
-      <div className={styles.shell} data-collapsed={collapsed || undefined} data-full={full || undefined} data-offline={online ? undefined : ""}>
-        <Sidebar pathname={pathname} account={account} unread={unread} collapsed={collapsed} onToggle={toggle} online={online} />
+      <LiveProvider user={user}>
+      <div className={styles.shell} data-collapsed={collapsed || inRoom || undefined} data-full={full || undefined} data-room={inRoom || undefined} data-off={site?.off?.join(" ") || undefined} data-offline={online ? undefined : ""}>
+        <Sidebar pathname={pathname} account={account} unread={unread} collapsed={collapsed || inRoom} onToggle={inRoom ? undefined : toggle} online={online} />
         <div className={styles.column}>
           {!full && (
             <header className={styles.topBar}>
@@ -570,7 +592,7 @@ export default function AppShell({ user, announcement, site, notices, children }
               </div>
             </header>
           )}
-          <main className={`${styles.main} ${full ? styles.mainFull : ""}`}>
+          <main data-ai-room={full ? "full" : ""} className={`${styles.main} ${full ? styles.mainFull : ""}`}>
             {!full && <Announcement note={announcement} />}
             {!full && <SiteNotices {...notices} />}
             {!online && (
@@ -586,7 +608,9 @@ export default function AppShell({ user, announcement, site, notices, children }
           </main>
         </div>
         <BottomNav pathname={pathname} account={account} user={user} unread={unread} online={online} />
+        {!inRoom && !blocked && <AiWindow />}
       </div>
+      </LiveProvider>
     </SiteProvider>
   );
 }

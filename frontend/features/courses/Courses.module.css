@@ -1741,6 +1741,11 @@
   transition: background 0.2s var(--ease-emphasized), color 0.2s var(--ease-emphasized);
 }
 
+.codeCopy[data-open] {
+  margin-inline-start: auto;
+  color: var(--md-sys-color-primary);
+}
+
 .codeCopy:hover {
   background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
   color: var(--md-sys-color-on-surface);
@@ -2503,4 +2508,86 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.moreRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.moreRow > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.moreRow > a:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 10%, var(--md-sys-color-secondary-container));
+}
+
+.exDone {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.exDone[aria-pressed="true"] {
+  background: color-mix(in srgb, #2e966c 26%, var(--md-sys-color-surface));
+  color: color-mix(in srgb, #2e966c 65%, var(--md-sys-color-on-surface));
+}
+
+.moreQuiz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 14px;
+}
+
+.moreQuiz span {
+  flex-basis: 100%;
+  order: -1;
+  text-align: center;
+}
+
+.moreQuiz a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.exCard,
+.exCard > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.exCard > div {
+  align-self: stretch;
 }

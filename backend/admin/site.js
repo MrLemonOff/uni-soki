@@ -17,7 +17,7 @@ const defaults = () => ({
   aiOn: true,
   providers: Object.fromEntries(AI_PROVIDERS.map((p) => [p, true])),
   announcement: { on: false, ar: "", fr: "", en: "" },
-  features: Object.fromEntries(FEATURES.map((f) => [f.key, true])),
+  features: Object.fromEntries(FEATURES.map((f) => [f.key, !f.off])),
   maintenance: { on: false, until: "", ar: "", fr: "", en: "" },
   identity: { siteName: "Soki", links: { website: "", instagram: "", discord: "", other: "" } },
   legal: {},

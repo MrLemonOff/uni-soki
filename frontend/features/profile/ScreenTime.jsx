@@ -12,16 +12,19 @@ import SegmentedButton from "../../components/SegmentedButton";
 import SokiMascot from "../../mascot/SokiMascot";
 import styles from "./ScreenTime.module.css";
 
-const SECTIONS = {
+export const SECTIONS = {
   home: ["home", "#3b82f6"],
   courses: ["courses", "#8b5cf6"],
   tds: ["tds", "#ec4899"],
+  finals: ["finals", "#7c5cd6"],
   "soki-ai": ["sokiAi", "#d946ef"],
   planner: ["planner", "#14b8a6"],
   whiteboard: ["whiteboard", "#6366f1"],
   challenges: ["challenges", "#1faa5a"],
   messages: ["messages", "#06b6d4"],
   arena: ["arena", "#e11d48"],
+  together: ["together", "#2f6fd6"],
+  easy: ["easy", "#c98a0e"],
   lab: ["lab", "#f4791f"],
   profile: ["profile", "#64748b"],
   settings: ["settings", "#94a3b8"],
